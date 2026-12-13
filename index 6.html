@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Webster Chill Place — Official Community</title>
+  <style>
+    :root {
+      --bg: #0b0a14;
+      --panel: #151326;
+      --panel-hover: #1c1933;
+      --ink: #f8f6ff;
+      --muted: #b3add1;
+      --accent: #8b75ff;
+      --discord: #5865F2;
+      --pink: #ff7eb6;
+      --mint: #6ee7b7;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(88, 101, 242, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 30%, rgba(255, 126, 182, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: auto; padding: 20px 24px; }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 20px;
+      background: rgba(21, 19, 38, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+    }
+    .brand { font-weight: 900; font-size: 1.05rem; letter-spacing: .04em; margin-right: auto; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 22px; color: var(--muted); font-size: .95rem; font-weight: 500; }
+    .navlinks a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      background: var(--discord);
+      color: #fff;
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: .95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn.mint {
+      background: var(--mint);
+      color: #0b0a14;
+    }
+    .btn.small { padding: 8px 16px; font-size: .85rem; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(110, 231, 183, 0.12);
+      color: var(--mint);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 4.8rem);
+      line-height: 1.02;
+      margin: 18px 0 20px;
+      letter-spacing: -.04em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 520px; color: var(--muted); font-size: 1.1rem; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+    /* Hero Visual Card */
+    .showcase {
+      background: linear-gradient(160deg, #1e1b38, #121024);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    .server-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .server-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--discord), var(--pink));
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+    .channel-list { display: grid; gap: 10px; }
+    .channel {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: .92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+    }
+    .channel strong { color: var(--ink); }
+    .pill-tag {
+      font-size: .72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(139, 117, 255, 0.2);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Sections & Grids */
+    .section { padding: 40px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { margin: 6px 0 4px; font-size: 2rem; letter-spacing: -.02em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      transition: background .2s ease, transform .2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover { background: var(--panel-hover); transform: translateY(-3px); }
+    .icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .dl-meta { font-size: .8rem; color: var(--mint); margin: 12px 0 14px; font-weight: 600; }
+
+    /* Banner */
+    .join-banner {
+      margin: 36px 0;
+      background: linear-gradient(120deg, rgba(88, 101, 242, 0.25), rgba(255, 126, 182, 0.15));
+      border: 1px solid rgba(139, 117, 255, 0.35);
+      border-radius: 26px;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .join-banner h2 { margin: 0 0 6px; font-size: 1.7rem; }
+    .join-banner p { margin: 0; color: var(--muted); }
+
+    /* Owner Tools & Footer */
+    .owner-tools {
+      margin: 24px 0 36px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+    }
+    .owner-tools summary { font-weight: 700; cursor: pointer; color: var(--muted); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    .owner-tools summary::-webkit-details-marker { display: none; }
+    .owner-inner { padding-top: 16px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 14px; }
+    .owner-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .owner-box h4 { margin: 0 0 8px; color: var(--ink); font-size: 1rem; }
+    .owner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; align-items: center; }
+    .owner-inner input[type="text"],
+    .owner-inner input[type="password"],
+    .owner-inner input[type="url"],
+    .owner-inner input[type="file"] {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--ink);
+      font: inherit;
+    }
+    .auth-error {
+      color: var(--pink);
+      font-size: .9rem;
+      margin: 10px 0 0;
+      font-weight: 600;
+    }
+    .chip-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .chip-list li {
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: .9rem;
+    }
+    .remove-btn {
+      background: transparent;
+      color: var(--pink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-size: .8rem;
+    }
+    .footer {
+      padding: 24px 0 36px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: .9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .navlinks { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 48px 0 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .join-banner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top">THE WEBSTER <span>CHILL PLACE</span></a>
+      <div class="navlinks">
+        <a href="#vibes">Community</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#events">Events</a>
+        <a href="#rules">Rules</a>
+      </div>
+      <a class="btn small" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener noreferrer">Join Discord</a>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="badge"><span class="dot"></span> Discord Open</div>
+          <h1>Welcome to <span>The Webster Chill Place.</span></h1>
+          <p>A relaxed space to hang out, share art, play games, and meet new friends.</p>
+          <div class="actions">
+            <a class="btn" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener noreferrer">Join Discord ✦</a>
+            <button class="btn secondary" id="copyInvite" type="button" onclick="copyDiscordInvite()">Copy Invite</button>
+          </div>
+        </div>
+
+        <div class="showcase">
+          <div class="server-header">
+            <div class="server-icon">W</div>
+            <div>
+              <strong style="font-size:1.1rem; display:block;">THE WEBSTER CHILL PLACE</strong>
+              <span style="color:var(--mint); font-size:.85rem;">● Owned by @Cozy and @GJ</span>
+            </div>
+          </div>
+          <div class="channel-list">
+            <div class="channel"><span><strong># general</strong> — Daily chat</span><span class="pill-tag">Live</span></div>
+            <div class="channel"><span><strong># showcase</strong> — Share creations</span><span class="pill-tag">Art</span></div>
+            <div class="channel"><span><strong># game-night</strong> — Group lobbies</span><span class="pill-tag">Play</span></div>
+            <div class="channel"><span><strong># weekly-poll</strong> — Community votes</span><span class="pill-tag">Vote</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="vibes">
+        <div class="section-head">
+          <h2>Server Highlights</h2>
+          <p>What you will find inside.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="icon">💬</div>
+              <h3>Relaxed Chat</h3>
+              <p>Hang out, share memes, and talk with members anytime.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="icon">🎨</div>
+              <h3>Creative Wall</h3>
+              <p>Post drawings, edits, and builds for feedback.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="icon">💡</div>
+              <h3>Polls & Ideas</h3>
+              <p>Vote on server themes and suggest upcoming events.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="downloads">
+        <div class="section-head">
+          <h2>Downloads</h2>
+          <p>Files and packs shared by the staff.</p>
+        </div>
+        <div class="grid" id="downloadGrid"></div>
+      </section>
+
+      <section class="section" id="events">
+        <div class="section-head">
+          <h2>Events</h2>
+          <p>Join in whenever you are free.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="icon">🏆</div>
+              <h3>Weekly Showcase</h3>
+              <p>Share what you made this week in voice or chat.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="icon">🎮</div>
+              <h3>Game Night</h3>
+              <p>Multiplayer matches and party games with the crew.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="icon">🗳️</div>
+              <h3>Question of the Week</h3>
+              <p>Reply to the weekly prompt and see others' answers.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="rules">
+        <div class="section-head">
+          <h2>Server Rules</h2>
+          <p>Keep the community welcoming for everyone.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="icon">🤝</div>
+              <h3>Be Kind</h3>
+              <p>Respect all members and avoid drama or harassment.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="icon">🚫</div>
+              <h3>No Spam</h3>
+              <p>Keep channels clean and use designated promo threads.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="icon">✨</div>
+              <h3>Stay Chill</h3>
+              <p>Have fun and help welcome new members.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="join-banner">
+        <div>
+          <h2>Come hang out with us</h2>
+          <p>Click below to join the Discord server.</p>
+        </div>
+        <a class="btn" id="joinBtn" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener noreferrer" onclick="document.getElementById('status').textContent='Opening Discord invite...'">Join the Crew ✦</a>
+      </section>
+
+      <section class="owner-tools">
+        <details id="ownerDetails">
+          <summary>
+            <span>🔒 Owner Panel</span>
+            <span id="authBadge" style="font-size:.8rem; color:var(--pink);">Locked</span>
+          </summary>
+
+          <div class="owner-inner" id="authGate">
+            <p>Enter Owner ID and PIN to unlock.</p>
+            <div class="owner-actions">
+              <input id="ownerIdInput" type="text" autocomplete="off" autocapitalize="none" placeholder="Owner ID">
+              <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+              <button class="btn small" type="button" onclick="unlockOwnerPanel()">Unlock Panel</button>
+            </div>
+            <p id="authError" class="auth-error"></p>
+          </div>
+
+          <div class="owner-inner" id="ownerDashboard" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <span style="color:var(--mint); font-weight:700;">● Owner Panel Unlocked</span>
+              <div class="owner-actions" style="margin:0;">
+                <button class="btn secondary small" type="button" onclick="changeOwnerPin()">Change PIN</button>
+                <button class="btn secondary small" type="button" onclick="lockOwnerPanel()">Lock Panel</button>
+              </div>
+            </div>
+
+            <div class="owner-box">
+              <h4>1. Edit Page Text</h4>
+              <p style="margin:0; font-size:.88rem;">Turn on edit mode to click and edit any heading or paragraph.</p>
+              <div class="owner-actions">
+                <button class="btn small" id="editToggle" type="button" onclick="togglePageEdit()">Turn on edit mode</button>
+                <button class="btn mint small" id="saveEdits" type="button" style="display:none;" onclick="savePageEdits()">Save edits</button>
+                <button class="btn secondary small" id="resetEdits" type="button" style="display:none;" onclick="resetPageEdits()">Reset text</button>
+              </div>
+            </div>
+
+            <div class="owner-box" style="margin-bottom:0;">
+              <h4>2. Add a Download File</h4>
+              <p style="margin:0; font-size:.88rem;">Pick a file under 2 MB or paste an external download URL.</p>
+              <div style="margin-top:10px;">
+                <div class="owner-actions">
+                  <input id="dlTitle" type="text" placeholder="File title">
+                  <input id="dlDesc" type="text" placeholder="Short description">
+                </div>
+                <div class="owner-actions">
+                  <input id="dlFile" type="file">
+                  <span style="font-size:.85rem;">OR</span>
+                  <input id="dlUrl" type="url" placeholder="https://link-to-file.com">
+                  <button class="btn mint small" type="button" onclick="addDownloadItem()">Add Download</button>
+                </div>
+              </div>
+              <ul class="chip-list" id="adminDlList"></ul>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>THE WEBSTER CHILL PLACE · Owned by @Cozy and @GJ</span>
+      <span id="status">Be kind. Have fun. Stay chill.</span>
+    </footer>
+  </div>
+
+  <script>
+    var INVITE_URL = 'https://discord.gg/FnWvE38GE';
+    var PIN_STORAGE = 'webster_pin_v7';
+    var DL_STORAGE = 'webster_downloads_v7';
+    var editOn = false;
+
+    function readStore(key, fallback) {
+      try {
+        var val = window.localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function writeStore(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (err) {}
+    }
+
+    function copyDiscordInvite() {
+      var btn = document.getElementById('copyInvite');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(INVITE_URL).then(function() {
+          btn.textContent = 'Copied ✓';
+          setTimeout(function() { btn.textContent = 'Copy Invite'; }, 2000);
+        });
+      }
+    }
+
+    function unlockOwnerPanel() {
+      var idField = document.getElementById('ownerIdInput');
+      var pinField = document.getElementById('pinInput');
+      var errBox = document.getElementById('authError');
+
+      var cleanId = (idField.value || '').replace(/\s+/g, '').replace(/^@+/, '').toLowerCase();
+      var cleanPin = (pinField.value || '').replace(/\s+/g, '');
+      var savedPin = readStore(PIN_STORAGE, '201426');
+
+      errBox.textContent = '';
+
+      if (!cleanId || !cleanPin) {
+        errBox.textContent = 'Please type both the Owner ID and PIN.';
+        return;
+      }
+
+      if (cleanId === 'cozytable6553' && cleanPin === savedPin) {
+        document.getElementById('authGate').style.display = 'none';
+        document.getElementById('ownerDashboard').style.display = 'block';
+        var badge = document.getElementById('authBadge');
+        badge.textContent = 'Unlocked';
+        badge.style.color = 'var(--mint)';
+        pinField.value = '';
+        renderDownloads();
+      } else {
+        errBox.textContent = 'Wrong Owner ID or PIN. Check spelling and try again.';
+      }
+    }
+
+    function lockOwnerPanel() {
+      if (editOn) togglePageEdit();
+      document.getElementById('ownerDashboard').style.display = 'none';
+      document.getElementById('authGate').style.display = 'block';
+      var badge = document.getElementById('authBadge');
+      badge.textContent = 'Locked';
+      badge.style.color = 'var(--pink)';
+    }
+
+    function changeOwnerPin() {
+      var next = prompt('Enter a new numeric PIN:');
+      if (next && next.trim()) {
+        writeStore(PIN_STORAGE, next.trim());
+        alert('PIN updated!');
+      }
+    }
+
+    var editableEls = document.querySelectorAll('main h1, main h2, main h3, main p, .brand');
+    for (var i = 0; i < editableEls.length; i++) {
+      var key = 'webster_txt_' + i;
+      editableEls[i].setAttribute('data-edit-key', key);
+      var savedTxt = readStore(key, null);
+      if (savedTxt !== null) {
+        editableEls[i].innerHTML = savedTxt;
+      }
+    }
+
+    function togglePageEdit() {
+      editOn = !editOn;
+      for (var i = 0; i < editableEls.length; i++) {
+        editableEls[i].contentEditable = editOn ? 'true' : 'false';
+        editableEls[i].style.outline = editOn ? '1px dashed #8b75ff' : '';
+      }
+      document.getElementById('editToggle').textContent = editOn ? 'Turn off edit mode' : 'Turn on edit mode';
+      document.getElementById('saveEdits').style.display = editOn ? 'inline-flex' : 'none';
+      document.getElementById('resetEdits').style.display = editOn ? 'inline-flex' : 'none';
+    }
+
+    function savePageEdits() {
+      for (var i = 0; i < editableEls.length; i++) {
+        writeStore(editableEls[i].getAttribute('data-edit-key'), editableEls[i].innerHTML);
+      }
+      var saveBtn = document.getElementById('saveEdits');
+      saveBtn.textContent = 'Saved ✓';
+      setTimeout(function() { saveBtn.textContent = 'Save edits'; }, 1200);
+    }
+
+    function resetPageEdits() {
+      if (confirm('Reset saved page text in this browser?')) {
+        for (var i = 0; i < editableEls.length; i++) {
+          try { window.localStorage.removeItem(editableEls[i].getAttribute('data-edit-key')); } catch (e) {}
+        }
+        window.location.reload();
+      }
+    }
+
+    var downloads = [];
+    try {
+      var parsed = JSON.parse(readStore(DL_STORAGE, '[]'));
+      if (Array.isArray(parsed)) downloads = parsed;
+    } catch (e) {}
+
+    if (!downloads.length) {
+      downloads = [{
+        title: 'Server Welcome Guide',
+        desc: 'Starter info and channel overview.',
+        fileName: 'Webster-Guide.txt',
+        href: 'data:text/plain;charset=utf-8,' + encodeURIComponent('Welcome to The Webster Chill Place!\nOwned by @Cozy and @GJ\nInvite: ' + INVITE_URL)
+      }];
+    }
+
+    function renderDownloads() {
+      var grid = document.getElementById('downloadGrid');
+      var adminList = document.getElementById('adminDlList');
+      grid.innerHTML = '';
+      adminList.innerHTML = '';
+
+      for (var i = 0; i < downloads.length; i++) {
+        (function(idx) {
+          var item = downloads[idx];
+          var card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = '<div><div class="icon">📦</div><h3></h3><p></p></div><div><div class="dl-meta"></div><a class="btn mint small">Download ⬇</a></div>';
+          card.querySelector('h3').textContent = item.title;
+          card.querySelector('p').textContent = item.desc;
+          card.querySelector('.dl-meta').textContent = 'File: ' + item.fileName;
+          var link = card.querySelector('a');
+          link.href = item.href;
+          link.setAttribute('download', item.fileName);
+          if (item.href.indexOf('http') === 0) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          }
+          grid.appendChild(card);
+
+          var li = document.createElement('li');
+          var span = document.createElement('span');
+          span.textContent = item.title + ' (' + item.fileName + ')';
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'remove-btn';
+          del.textContent = 'Delete';
+          del.onclick = function() {
+            downloads.splice(idx, 1);
+            writeStore(DL_STORAGE, JSON.stringify(downloads));
+            renderDownloads();
+          };
+          li.appendChild(span);
+          li.appendChild(del);
+          adminList.appendChild(li);
+        })(i);
+      }
+    }
+
+    function addDownloadItem() {
+      var titleInput = document.getElementById('dlTitle');
+      var descInput = document.getElementById('dlDesc');
+      var fileInput = document.getElementById('dlFile');
+      var urlInput = document.getElementById('dlUrl');
+
+      var title = titleInput.value.trim();
+      var desc = descInput.value.trim();
+      var url = urlInput.value.trim();
+
+      if (!title || !desc) {
+        alert('Enter both a file title and description.');
+        return;
+      }
+
+      if (fileInput.files && fileInput.files[0]) {
+        var file = fileInput.files[0];
+        if (file.size > 2 * 1024 * 1024) {
+          alert('File exceeds 2 MB. Paste an external download URL instead.');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function() {
+          downloads.push({ title: title, desc: desc, fileName: file.name, href: reader.result });
+          writeStore(DL_STORAGE, JSON.stringify(downloads));
+          renderDownloads();
+          titleInput.value = '';
+          descInput.value = '';
+          fileInput.value = '';
+          urlInput.value = '';
+        };
+        reader.readAsDataURL(file);
+      } else if (url) {
+        downloads.push({ title: title, desc: desc, fileName: 'External Link', href: url });
+        writeStore(DL_STORAGE, JSON.stringify(downloads));
+        renderDownloads();
+        titleInput.value = '';
+        descInput.value = '';
+        urlInput.value = '';
+      } else {
+        alert('Select a file or paste a download link.');
+      }
+    }
+
+    renderDownloads();
+  </script>
+</body>
+</html>
