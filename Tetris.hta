@@ -1,0 +1,884 @@
+<html>
+<head>
+<title>Coffee Jukebox</title>
+<HTA:APPLICATION ID="oHTA" APPLICATIONNAME="CoffeeJukebox" BORDER="thin" BORDERSTYLE="normal" CAPTION="yes" MAXIMIZEBUTTON="no" MINIMIZEBUTTON="yes" SCROLL="yes" SINGLEINSTANCE="yes" SYSMENU="yes" WINDOWSTATE="normal" />
+<style>
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; user-select: none; }
+body { margin: 0; padding: 8px; background-color: #E6C79C; color: #4A3222; transition: background-color 0.3s, color 0.3s; overflow-y: auto; background-size: cover; background-position: center; background-repeat: no-repeat; image-rendering: pixelated; }
+.card { position: relative; z-index: 2; background-color: #F7EBDC; border: 2px solid #8C6249; border-radius: 12px; padding: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: bold; font-size: 14px; }
+.eq { display: inline-block; margin-left: 6px; height: 12px; }
+.bar { display: inline-block; width: 3px; height: 4px; background-color: #8C6249; margin-right: 1px; transition: height 0.15s; }
+input[type="text"], textarea { background-color: #FFF8F0; border: 1px solid #8C6249; border-radius: 6px; padding: 3px 6px; font-size: 11px; outline: none; }
+select { font-size: 11px; padding: 2px 4px; }
+button { background-color: #5C3D2E; color: #FFF8F0; border: none; border-radius: 6px; padding: 4px 7px; font-size: 11px; font-weight: bold; cursor: pointer; margin: 1px; }
+button:hover { filter: brightness(1.15); }
+.cbtn { padding: 3px 6px; font-size: 10px; }
+.pet-box { background-color: rgba(0,0,0,0.08); border: 1px dashed #8C6249; border-radius: 8px; padding: 5px 8px; margin: 5px 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.pet-sprite { font-family: consolas, monospace; font-size: 13px; font-weight: bold; }
+.pet-info { font-size: 10px; text-align: right; opacity: 0.9; }
+#pixelScene { font-family: consolas, monospace; font-size: 10px; line-height: 1.05; text-align: center; opacity: 0.75; margin: 3px 0; white-space: pre; letter-spacing: 1px; }
+#minititle { font-size: 12px; font-weight: bold; margin: 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#searchBox { width: 100%; margin-bottom: 5px; }
+.track-row { margin-bottom: 6px; white-space: nowrap; }
+.progress-wrap { margin-bottom: 6px; }
+.bar-bg { width: 100%; height: 8px; background-color: #FFF8F0; border-radius: 4px; overflow: hidden; cursor: pointer; border: 1px solid #8C6249; }
+.bar-fill { width: 0%; height: 100%; background-color: #5C3D2E; }
+#timetext { font-size: 10px; text-align: right; margin-top: 2px; }
+.controls, .row2, .corners, .vibe-row, .pomo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-bottom: 5px; align-items: center; }
+.pomo-row { background-color: rgba(0,0,0,0.08); border-radius: 6px; padding: 4px; font-size: 11px; }
+#pomoDisplay { font-family: consolas, monospace; font-weight: bold; font-size: 12px; margin: 0 6px; }
+.secret-box { display: none; background-color: rgba(0,0,0,0.12); border: 1px solid #8C6249; border-radius: 8px; padding: 7px; margin-top: 6px; font-size: 11px; }
+.studio-msg { margin: 5px 0; padding: 4px; background: rgba(255,255,255,0.2); border-radius: 4px; font-style: italic; text-align: center; }
+textarea { width: 100%; height: 65px; resize: none; user-select: text; margin-top: 4px; }
+</style>
+<script language="VBScript">
+Option Explicit
+Dim fso, scriptFolder, allSongs(), songPaths(), favSongs(), songCount, currentIndex
+Dim isPaused, isShuffle, isRepeat, isDucked, isPinned, isMini
+Dim opacityLevels, opacityIdx, speedLevels, speedIdx, fxMode, fxTick, catMode, sleepSeconds
+Dim queueList(), queueCount, petXP, petLevel, petMood, petFrame, pomoSeconds, pomoRunning, pomoIsBreak, pomoCups
+Dim customThemes(), customCount
+Dim ambPaths(), ambNames(), ambCount, fadeActive, fadeOrigVol
+Dim currentPetType, currentBgType, unlockedAll, sceneTick
+
+Sub Window_OnLoad
+window.resizeTo 375, 640
+Set fso = CreateObject("Scripting.FileSystemObject")
+scriptFolder = fso.GetParentFolderName(Replace(document.location.pathname, "/", "\"))
+If Left(scriptFolder, 1) = "\" And Mid(scriptFolder, 3, 1) = ":" Then scriptFolder = Mid(scriptFolder, 2)
+isPaused = True : isShuffle = False : isRepeat = False : isDucked = False : isPinned = True : isMini = False
+opacityLevels = Array(100, 85, 70, 50) : opacityIdx = 0
+speedLevels = Array(1.0, 1.25, 1.5, 0.85) : speedIdx = 0
+fxMode = "none" : fxTick = 0 : catMode = False : sleepSeconds = 0 : queueCount = 0 : ReDim queueList(0)
+petXP = 0 : petLevel = 1 : petMood = "Chilling" : petFrame = 0
+pomoSeconds = 1500 : pomoRunning = False : pomoIsBreak = False : pomoCups = 0
+fadeActive = False : currentPetType = "blob" : currentBgType = "none" : unlockedAll = False : sceneTick = 0
+Sound.settings.volume = 80
+LoadSongsFromFolder : LoadCustomThemes : LoadScratchpad : ChangeTheme : LoadJukeboxSave
+ApplyTopmost True
+window.setInterval "MainLoop", 500
+End Sub
+
+Sub LoadSongsFromFolder
+Dim folder, file, ext, bname
+Set folder = fso.GetFolder(scriptFolder)
+songCount = 0 : ReDim allSongs(0) : ReDim songPaths(0) : ReDim favSongs(0)
+ambCount = 0 : ReDim ambNames(0) : ReDim ambPaths(0)
+For Each file In folder.Files
+ext = LCase(fso.GetExtensionName(file.Name))
+bname = LCase(fso.GetBaseName(file.Name))
+If ext = "mp3" Or ext = "wav" Or ext = "wma" Or ext = "m4a" Or ext = "ogg" Or ext = "flac" Or ext = "aac" Or ext = "mid" Or ext = "midi" Or ext = "aiff" Then
+If Left(bname, 8) = "ambient_" Or Left(bname, 4) = "sfx_" Then
+ReDim Preserve ambNames(ambCount) : ReDim Preserve ambPaths(ambCount)
+ambNames(ambCount) = fso.GetBaseName(file.Name)
+ambPaths(ambCount) = file.Path
+ambCount = ambCount + 1
+Else
+ReDim Preserve allSongs(songCount) : ReDim Preserve songPaths(songCount) : ReDim Preserve favSongs(songCount)
+allSongs(songCount) = fso.GetBaseName(file.Name)
+songPaths(songCount) = file.Path
+favSongs(songCount) = False
+songCount = songCount + 1
+End If
+End If
+Next
+PopulateTrackDropdown ""
+If songCount > 0 Then
+currentIndex = 0 : trackSelect.selectedIndex = 0 : minititle.innerText = "Ready: " & allSongs(0)
+Else
+minititle.innerText = "Put audio files in this folder!"
+End If
+End Sub
+Sub PopulateTrackDropdown(filterStr)
+Dim i, star, htmlStr, w
+w = "230px" : If isMini Then w = "325px"
+htmlStr = "<select id='trackSelect' style='width:" & w & ";' language='vbscript' onchange='SelectTrack'>"
+For i = 0 To songCount - 1
+If filterStr = "" Or InStr(1, allSongs(i), filterStr, 1) > 0 Then
+star = "" : If favSongs(i) Then star = "&#9733; "
+htmlStr = htmlStr & "<option value='" & i & "'>" & star & allSongs(i) & "</option>"
+End If
+Next
+htmlStr = htmlStr & "</select>"
+trackSelect.outerHTML = htmlStr
+End Sub
+
+Sub FilterSongs
+Dim q : q = LCase(Trim(searchBox.value))
+If q = "secret" Or q = "studio" Then ClosePanels : cheatPanel.style.display = "block" : searchBox.value = "" : Exit Sub
+If q = "/cozy" Or q = "cozy" Then OpenCozyPanel : searchBox.value = "" : Exit Sub
+PopulateTrackDropdown Trim(searchBox.value)
+End Sub
+
+Sub SelectTrack
+If trackSelect.selectedIndex >= 0 Then PlaySongByIndex CInt(trackSelect.value)
+End Sub
+
+Sub PlaySongByIndex(idx)
+If songCount = 0 Or idx < 0 Or idx >= songCount Then Exit Sub
+fadeActive = False : currentIndex = idx : Sound.URL = songPaths(idx) : Ctrl.play
+isPaused = False : btnToggle.innerText = "Pause" : minititle.innerText = "Playing: " & allSongs(idx)
+UpdateFavButton
+End Sub
+
+Sub UpdateFavButton
+If songCount = 0 Then Exit Sub
+If favSongs(currentIndex) Then btnFav.innerHTML = "&#9733;" Else btnFav.innerHTML = "&#9734;"
+End Sub
+
+Sub ToggleFavorite
+If songCount = 0 Then Exit Sub
+favSongs(currentIndex) = Not favSongs(currentIndex) : UpdateFavButton : PopulateTrackDropdown Trim(searchBox.value)
+End Sub
+
+Sub AddToQueue
+If songCount = 0 Then Exit Sub
+ReDim Preserve queueList(queueCount) : queueList(queueCount) = currentIndex : queueCount = queueCount + 1
+btnQueue.innerText = "+Q (" & queueCount & ")" : studioOut.innerText = "Queued: " & allSongs(currentIndex)
+End Sub
+
+Function PopNextFromQueue
+Dim nextIdx, i
+If queueCount = 0 Then PopNextFromQueue = -1 : Exit Function
+nextIdx = queueList(0)
+For i = 0 To queueCount - 2 : queueList(i) = queueList(i + 1) : Next
+queueCount = queueCount - 1
+If queueCount > 0 Then ReDim Preserve queueList(queueCount - 1) Else ReDim queueList(0)
+btnQueue.innerText = "+Q (" & queueCount & ")" : PopNextFromQueue = nextIdx
+End Function
+
+Sub PausePlay
+If songCount = 0 Then Exit Sub
+fadeActive = False
+If Sound.playState = 3 Then
+isPaused = True : Ctrl.pause : btnToggle.innerText = "Resume"
+Else
+isPaused = False
+If Sound.URL = "" Then PlaySongByIndex currentIndex Else Ctrl.play : btnToggle.innerText = "Pause"
+End If
+End Sub
+
+Sub NextTrack
+Dim qNext, nextIdx
+If songCount = 0 Then Exit Sub
+qNext = PopNextFromQueue() : If qNext <> -1 Then PlaySongByIndex qNext : Exit Sub
+If isShuffle Then Randomize : nextIdx = Int(Rnd * songCount) Else nextIdx = (currentIndex + 1) Mod songCount
+PlaySongByIndex nextIdx
+End Sub
+
+Sub PrevTrack
+Dim prevIdx
+If songCount = 0 Then Exit Sub
+prevIdx = currentIndex - 1 : If prevIdx < 0 Then prevIdx = songCount - 1
+PlaySongByIndex prevIdx
+End Sub
+
+Sub SeekTrack
+Dim clickX, barW
+If songCount = 0 Or Sound.currentMedia Is Nothing Then Exit Sub
+If Sound.currentMedia.duration > 0 Then
+clickX = window.event.offsetX : barW = progBg.offsetWidth
+If barW > 0 Then Ctrl.currentPosition = Sound.currentMedia.duration * (clickX / barW)
+End If
+End Sub
+
+Sub StartFadeOut
+If isPaused Or songCount = 0 Then Exit Sub
+fadeOrigVol = Sound.settings.volume : fadeActive = True : minititle.innerText = "Fading out..."
+End Sub
+Sub ToggleDuck
+isDucked = Not isDucked
+If isDucked Then Sound.settings.volume = 20 : btnDuck.innerText = "Call: On" : volDisplay.innerText = "20%" Else Sound.settings.volume = 80 : btnDuck.innerText = "Call: Off" : volDisplay.innerText = "80%"
+End Sub
+
+Sub ToggleShuffle
+isShuffle = Not isShuffle
+If isShuffle Then btnShuffle.innerText = "Shuffle: On" Else btnShuffle.innerText = "Shuffle: Off"
+End Sub
+
+Sub ToggleRepeat
+isRepeat = Not isRepeat
+If isRepeat Then btnRepeat.innerText = "Repeat: On" Else btnRepeat.innerText = "Repeat: Off"
+End Sub
+
+Sub ChangeVol(delta)
+Dim newVol : isDucked = False : btnDuck.innerText = "Call: Off"
+newVol = Sound.settings.volume + delta
+If newVol > 100 Then newVol = 100
+If newVol < 0 Then newVol = 0
+Sound.settings.volume = newVol : volDisplay.innerText = newVol & "%"
+End Sub
+
+Sub StopMusic
+SaveScratchpad : SaveJukeboxSave : isPaused = True : Ctrl.stop : AmbSound.controls.stop : window.close
+End Sub
+
+Sub ApplyTopmost(pinState)
+Dim sh, flag, cmd
+On Error Resume Next
+If pinState Then flag = "-1" Else flag = "-2"
+Set sh = CreateObject("WScript.Shell")
+cmd = "powershell -NoProfile -WindowStyle Hidden -Command ""Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public class W{[DllImport(\""user32.dll\"")]public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int cx,int cy,uint f);}';$p=Get-Process mshta -ErrorAction SilentlyContinue|Where-Object{$_.MainWindowTitle -like '*Coffee*'}|Select-Object -First 1;if($p){[W]::SetWindowPos($p.MainWindowHandle,[IntPtr](" & flag & "),0,0,0,0,3)}"""
+sh.Run cmd, 0, False
+On Error GoTo 0
+End Sub
+
+Sub TogglePin
+isPinned = Not isPinned
+If isPinned Then btnPin.innerText = "Pin: On" : ApplyTopmost True Else btnPin.innerText = "Pin: Off" : ApplyTopmost False
+End Sub
+
+Sub CycleOpacity
+opacityIdx = (opacityIdx + 1) Mod 4
+btnAlpha.innerText = "See: " & opacityLevels(opacityIdx) & "%"
+document.body.style.filter = "alpha(opacity=" & opacityLevels(opacityIdx) & ")"
+End Sub
+
+Sub SnapCorner(corner)
+Dim sw, sh, ww, wh
+sw = window.screen.availWidth : sh = window.screen.availHeight
+ww = document.body.offsetWidth + 16 : wh = document.body.offsetHeight + 38
+Select Case corner
+Case "TL" : window.moveTo 10, 10
+Case "TR" : window.moveTo sw - ww - 10, 10
+Case "BL" : window.moveTo 10, sh - wh - 10
+Case "BR" : window.moveTo sw - ww - 10, sh - wh - 10
+End Select
+End Sub
+
+Sub ToggleMini
+Dim els, el
+isMini = Not isMini
+Set els = document.getElementsByName("fullOnly")
+For Each el In els
+If isMini Then el.style.display = "none" Else el.style.display = ""
+Next
+If isMini Then
+ClosePanels : document.body.style.overflow = "hidden" : btnMini.innerText = "Full" : trackSelect.style.width = "325px"
+mainCard.appendChild petBox : isPinned = True : btnPin.innerText = "Pin: On" : ApplyTopmost True
+window.resizeTo 375, document.body.scrollHeight + 36
+Else
+document.body.style.overflowY = "auto" : btnMini.innerText = "Mini" : trackSelect.style.width = "230px"
+mainCard.insertBefore petBox, minititle : window.resizeTo 375, 640
+End If
+End Sub
+
+Sub ApplyVibe(vibe)
+Select Case vibe
+Case "cafe" : themeSelect.value = "0" : ChangeTheme : opacityIdx = 0 : btnAlpha.innerText = "See: 100%" : document.body.style.filter = "alpha(opacity=100)" : petMood = "Sipping Latte"
+Case "night" : themeSelect.value = "8" : ChangeTheme : SetFX "chill" : opacityIdx = 2 : btnAlpha.innerText = "See: 70%" : document.body.style.filter = "alpha(opacity=70)" : petMood = "Stargazing"
+Case "matrix" : themeSelect.value = "10" : ChangeTheme : SetFX "matrix" : petMood = "Hacking"
+Case "party" : themeSelect.value = "19" : ChangeTheme : SetFX "party" : petMood = "Vibing Hard!"
+End Select
+UpdatePetUI
+End Sub
+
+Sub PetCompanion
+petXP = petXP + 5
+If petXP >= petLevel * 25 Then petXP = 0 : petLevel = petLevel + 1 : petMood = "Leveled Up!" Else petMood = "Purring <3"
+UpdatePetUI : SaveJukeboxSave
+End Sub
+
+Sub UpdatePetUI
+petStats.innerText = "Lv." & petLevel & " (" & petXP & "/" & (petLevel * 25) & " XP) - " & petMood
+End Sub
+
+Sub TogglePomo
+pomoRunning = Not pomoRunning
+If pomoRunning Then btnPomoStart.innerText = "Pause" Else btnPomoStart.innerText = "Start"
+End Sub
+
+Sub ResetPomo
+pomoRunning = False : pomoIsBreak = False : pomoSeconds = 1500 : btnPomoStart.innerText = "Start" : pomoDisplay.innerText = "25:00"
+End Sub
+Sub ToggleNotes
+If notePanel.style.display = "block" Then notePanel.style.display = "none" Else ClosePanels : notePanel.style.display = "block"
+End Sub
+
+Sub SaveScratchpad
+Dim ts : On Error Resume Next
+Set ts = fso.CreateTextFile(scriptFolder & "\jukebox_notes.txt", True) : ts.Write scratchArea.value : ts.Close
+End Sub
+
+Sub LoadScratchpad
+Dim ts : On Error Resume Next
+If fso.FileExists(scriptFolder & "\jukebox_notes.txt") Then
+Set ts = fso.OpenTextFile(scriptFolder & "\jukebox_notes.txt", 1) : scratchArea.value = ts.ReadAll : ts.Close
+End If
+End Sub
+
+Sub ToggleStudio
+If cheatPanel.style.display = "block" Then cheatPanel.style.display = "none" Else ClosePanels : cheatPanel.style.display = "block"
+End Sub
+
+Sub SetFX(mode)
+fxMode = mode
+If mode = "none" Then ChangeTheme
+End Sub
+
+Sub ActivateCatMode
+catMode = Not catMode
+If catMode Then
+currentPetType = "cat" : titleText.innerHTML = "&#128049; Meow Jukebox" : petMood = "Meow! Purring Mode!" : petSprite.innerText = "(=^w^=)"
+ApplyColors "#FADADD", "#FFF0F5", "#FFFFFF", "#FF69B4", "#FFB6C1", "#5C2A3E" : studioOut.innerText = "Meow! Cat Mode Activated!"
+Else
+titleText.innerHTML = "&#9749; Coffee Jukebox" : petMood = "Chilling" : ChangeTheme
+End If
+UpdatePetUI
+End Sub
+
+Sub CycleSpeed
+speedIdx = (speedIdx + 1) Mod 4 : Sound.settings.rate = speedLevels(speedIdx) : btnSpeed.innerText = "Speed: " & speedLevels(speedIdx) & "x"
+End Sub
+
+Sub ToggleSleep
+If sleepSeconds = 0 Then
+sleepSeconds = 900 : btnSleep.innerText = "Sleep: 15m"
+ElseIf sleepSeconds > 600 Then
+sleepSeconds = 1800 : btnSleep.innerText = "Sleep: 30m"
+Else
+sleepSeconds = 0 : btnSleep.innerText = "Sleep: Off"
+End If
+End Sub
+
+Sub RollDice : Randomize : studioOut.innerText = "D20 Roll: " & (Int(Rnd * 20) + 1) : End Sub
+
+Sub AskOracle
+Dim ans : ans = Array("Yes, definitely!", "Ask again later.", "Signs point to yes.", "Take a coffee break first.", "100% vibes.")
+Randomize : studioOut.innerText = "8-Ball: " & ans(Int(Rnd * 5))
+End Sub
+
+Sub SetAmbience(modeName)
+Dim i, foundPath : foundPath = ""
+If modeName = "off" Then AmbSound.controls.stop : studioOut.innerText = "Ambience: Off" : Exit Sub
+For i = 0 To ambCount - 1
+If InStr(LCase(ambNames(i)), LCase(modeName)) > 0 Then foundPath = ambPaths(i) : Exit For
+Next
+If foundPath <> "" Then
+AmbSound.URL = foundPath : AmbSound.settings.setMode "loop", True : AmbSound.settings.volume = 45 : AmbSound.controls.play
+studioOut.innerText = "Ambience: " & modeName
+Else
+studioOut.innerText = "Drop ambient_" & modeName & ".mp3 in folder!"
+End If
+End Sub
+
+Sub SetCafeWeather(w)
+Select Case w
+Case "sunny" : themeSelect.value = "0" : ChangeTheme : SetAmbience "cafe" : SelectPixelBg "steam"
+Case "rain" : themeSelect.value = "4" : ChangeTheme : SetAmbience "rain" : SelectPixelBg "rain"
+Case "hearth" : themeSelect.value = "17" : ChangeTheme : SetAmbience "fire" : SelectPixelBg "steam"
+Case "midnight" : themeSelect.value = "8" : ChangeTheme : SetAmbience "night" : SelectPixelBg "stars"
+End Select
+End Sub
+
+Sub SelectPet(pType, reqCups)
+If Not unlockedAll And pomoCups < reqCups Then cozyStatus.innerText = "Need " & reqCups & " Cups for " & pType & "!" : Exit Sub
+currentPetType = pType : SaveJukeboxSave : cozyStatus.innerText = "Pet switched to: " & pType
+End Sub
+
+Sub UpdatePetSpriteVisual
+Dim singing : singing = (Sound.playState = 3 And Not isPaused)
+Select Case currentPetType
+Case "cat"
+If singing Then
+If petFrame = 0 Then petSprite.innerText = "(=^o^=) ~" Else petSprite.innerText = "(=^.^=) *"
+Else
+If petFrame = 0 Then petSprite.innerText = "(=-.-=) zZ" Else petSprite.innerText = "(=-.-=) Zz"
+End If
+Case "frog"
+If singing Then
+If petFrame = 0 Then petSprite.innerText = "(^o^) ~" Else petSprite.innerText = "(o_o) *"
+Else
+petSprite.innerText = "(-_-) zZ"
+End If
+Case "bunny"
+If singing Then
+If petFrame = 0 Then petSprite.innerText = "(\(\ (^o^)" Else petSprite.innerText = "(/)/ (^.^)"
+Else
+petSprite.innerText = "(\(\ (-.-)"
+End If
+Case "bot"
+If singing Then
+If petFrame = 0 Then petSprite.innerText = "[^o^] ~" Else petSprite.innerText = "[o_o] *"
+Else
+petSprite.innerText = "[-_-] zZ"
+End If
+Case "ghost"
+If singing Then
+If petFrame = 0 Then petSprite.innerText = "~(^o^)~" Else petSprite.innerText = "~(o.o)~"
+Else
+petSprite.innerText = "~(-.-)~"
+End If
+End Select
+End Sub
+Sub SelectPixelBg(bgName)
+Dim req, imgFile : req = 0
+If bgName = "rain" Then req = 2
+If bgName = "stars" Then req = 5
+If bgName = "cat" Then req = 8
+If bgName = "aurora" Then req = 12
+If Not unlockedAll And pomoCups < req Then cozyStatus.innerText = "Need " & req & " Cups for " & bgName & " BG!" : Exit Sub
+currentBgType = bgName : document.body.style.backgroundImage = ""
+imgFile = scriptFolder & "\bg_" & bgName & ".gif"
+If Not fso.FileExists(imgFile) Then imgFile = scriptFolder & "\bg_" & bgName & ".png"
+If fso.FileExists(imgFile) Then
+document.body.style.backgroundImage = "url('" & Replace(imgFile, "\", "/") & "')" : pixelScene.style.display = "none"
+Else
+If bgName = "none" Then pixelScene.style.display = "none" Else pixelScene.style.display = "block"
+End If
+SaveJukeboxSave
+End Sub
+
+Sub UpdatePixelBackdrop
+If pixelScene.style.display = "none" Then Exit Sub
+sceneTick = (sceneTick + 1) Mod 2
+Select Case currentBgType
+Case "steam"
+If sceneTick = 0 Then pixelScene.innerText = " ( ) ( ) " & vbCrLf & " ) ( ) ( " Else pixelScene.innerText = " ) ( ) ( " & vbCrLf & " ( ) ( ) "
+Case "rain"
+If sceneTick = 0 Then pixelScene.innerText = "/ / / / / /" & vbCrLf & " / / / / / " Else pixelScene.innerText = " / / / / / " & vbCrLf & "/ / / / / /"
+Case "stars"
+If sceneTick = 0 Then pixelScene.innerText = "* . + . * " & vbCrLf & " . * . + " Else pixelScene.innerText = "+ * . * . " & vbCrLf & " * . + . "
+Case "cat"
+If sceneTick = 0 Then pixelScene.innerText = "/\_/\ * /\_/\ " & vbCrLf & "( ^.^ ) ( -.- )" Else pixelScene.innerText = "/\_/\ + /\_/\ " & vbCrLf & "( -.- ) ( ^.^ )"
+Case "aurora"
+If sceneTick = 0 Then pixelScene.innerText = "~*~*~*~*~*~*~*~*" & vbCrLf & "*~*~*~*~*~*~*~*~" Else pixelScene.innerText = "*~*~*~*~*~*~*~*~" & vbCrLf & "~*~*~*~*~*~*~*~*"
+End Select
+End Sub
+
+Sub OpenCozyPanel
+ClosePanels : unlockedAll = True
+If pomoCups < 99 Then pomoCups = 99
+pomoCupsSpan.innerText = pomoCups : cozyPanel.style.display = "block" : SaveJukeboxSave
+End Sub
+
+Sub ApplyCustomAnimeBg
+Dim rawPath, fullPath
+rawPath = Trim(animeBgInput.value) : If rawPath = "" Then Exit Sub
+If InStr(rawPath, ":") = 0 And Left(rawPath, 2) <> "\\" Then fullPath = scriptFolder & "\" & rawPath Else fullPath = rawPath
+If fso.FileExists(fullPath) Then
+currentBgType = "custom:" & fullPath : pixelScene.style.display = "none"
+document.body.style.backgroundImage = "url('" & Replace(fullPath, "\", "/") & "')"
+document.body.style.backgroundSize = "cover" : document.body.style.backgroundPosition = "center"
+cozyStatus.innerText = "Loaded custom background!" : SaveJukeboxSave
+Else
+cozyStatus.innerText = "File not found! Check path or put image in Jukebox folder."
+End If
+End Sub
+
+Sub PickAnimeBgFile
+If animeFilePicker.value <> "" Then animeBgInput.value = animeFilePicker.value : ApplyCustomAnimeBg
+End Sub
+
+Sub ClearCustomBg
+currentBgType = "none" : document.body.style.backgroundImage = "" : pixelScene.style.display = "none" : cozyStatus.innerText = "Background cleared." : SaveJukeboxSave
+End Sub
+
+Sub SaveJukeboxSave
+Dim ts : On Error Resume Next
+Set ts = fso.CreateTextFile(scriptFolder & "\jukebox_save.txt", True)
+ts.WriteLine pomoCups & "|" & petLevel & "|" & petXP & "|" & currentPetType & "|" & currentBgType & "|" & CInt(unlockedAll)
+ts.Close : On Error GoTo 0
+End Sub
+
+Sub LoadJukeboxSave
+Dim ts, line, p, customImg
+On Error Resume Next
+If fso.FileExists(scriptFolder & "\jukebox_save.txt") Then
+Set ts = fso.OpenTextFile(scriptFolder & "\jukebox_save.txt", 1) : line = Trim(ts.ReadLine) : ts.Close
+p = Split(line, "|")
+If UBound(p) >= 5 Then
+pomoCups = CInt(p(0)) : pomoCupsSpan.innerText = pomoCups : petLevel = CInt(p(1)) : petXP = CInt(p(2))
+currentPetType = p(3) : currentBgType = p(4) : unlockedAll = CBool(CInt(p(5)))
+UpdatePetUI
+If Left(currentBgType, 7) = "custom:" Then
+customImg = Mid(currentBgType, 8)
+If fso.FileExists(customImg) Then document.body.style.backgroundImage = "url('" & Replace(customImg, "\", "/") & "')"
+Else
+SelectPixelBg currentBgType
+End If
+End If
+End If
+On Error GoTo 0
+End Sub
+Sub OpenThemeMaker : ClosePanels : makerPanel.style.display = "block" : End Sub
+
+Sub OpenSongEditor
+Dim i, htmlStr : ClosePanels
+htmlStr = "<select id='editSelect' language='vbscript' onchange='PickEditSong' style='width:100%; margin:3px 0;'>"
+For i = 0 To songCount - 1 : htmlStr = htmlStr & "<option value='" & i & "'>" & allSongs(i) & "</option>" : Next
+htmlStr = htmlStr & "</select>" : editSelect.outerHTML = htmlStr : songPanel.style.display = "block"
+End Sub
+
+Sub ClosePanels
+cheatPanel.style.display = "none" : makerPanel.style.display = "none" : songPanel.style.display = "none" : notePanel.style.display = "none" : cozyPanel.style.display = "none"
+End Sub
+
+Sub PreviewCustomTheme : ApplyColors mkBg.value, mkCard.value, mkCard.value, mkBtn.value, mkBtn.value, mkTxt.value : End Sub
+
+Sub SaveCustomThemeFile
+Dim ts, fn : fn = Trim(mkName.value) : If fn = "" Then fn = "CustomTheme"
+Set ts = fso.CreateTextFile(scriptFolder & "\" & fn & ".theme", True) : ts.WriteLine fn & "|" & mkBg.value & "|" & mkCard.value & "|" & mkBtn.value & "|" & mkTxt.value : ts.Close
+LoadCustomThemes : studioOut.innerText = "Saved " & fn & ".theme!" : ClosePanels : cheatPanel.style.display = "block"
+End Sub
+
+Sub CopyThemeShareCode
+window.clipboardData.setData "Text", mkBg.value & "|" & mkCard.value & "|" & mkBtn.value & "|" & mkTxt.value : studioOut.innerText = "Theme code copied!"
+End Sub
+
+Sub PickEditSong
+If editSelect.selectedIndex >= 0 Then renameInput.value = allSongs(CInt(editSelect.value))
+End Sub
+
+Sub DoRenameSong
+Dim idx, newName, oldPath, newPath, ext
+If editSelect.selectedIndex < 0 Then Exit Sub
+idx = CInt(editSelect.value) : newName = Trim(renameInput.value) : If newName = "" Then Exit Sub
+oldPath = songPaths(idx) : ext = fso.GetExtensionName(oldPath) : newPath = scriptFolder & "\" & newName & "." & ext
+On Error Resume Next : fso.MoveFile oldPath, newPath
+If Err.Number = 0 Then allSongs(idx) = newName : songPaths(idx) = newPath : PopulateTrackDropdown Trim(searchBox.value) : ClosePanels
+End Sub
+
+Sub LoadCustomThemes
+Dim folder, file, ts, line, p, tName, baseOpts, extraOpts
+baseOpts = "<option value='0'>Latte</option><option value='1'>Matcha</option><option value='2'>Berry</option><option value='3'>Galaxy</option>" & _
+"<option value='4'>Ocean</option><option value='5'>Sunset</option><option value='6'>Lemon</option><option value='7'>Mint</option>" & _
+"<option value='8'>Midnight</option><option value='9'>Light</option><option value='10'>Dark</option><option value='11'>Lilac</option>" & _
+"<option value='12'>Lavender</option><option value='13'>Sakura</option><option value='14'>Velvet</option><option value='15'>Forest</option>" & _
+"<option value='16'>Honey</option><option value='17'>Cinnamon</option><option value='18'>Cloud</option><option value='19'>Neon</option>"
+extraOpts = "" : Set folder = fso.GetFolder(scriptFolder) : customCount = 0 : ReDim customThemes(0)
+For Each file In folder.Files
+If LCase(fso.GetExtensionName(file.Name)) = "theme" Then
+On Error Resume Next
+Set ts = fso.OpenTextFile(file.Path, 1) : line = Trim(ts.ReadLine) : ts.Close
+If Err.Number = 0 And InStr(line, "|") > 0 Then
+ReDim Preserve customThemes(customCount) : customThemes(customCount) = line : p = Split(line, "|")
+If Left(Trim(p(0)), 1) <> "#" And Trim(p(0)) <> "" Then tName = Trim(p(0)) Else tName = fso.GetBaseName(file.Name)
+extraOpts = extraOpts & "<option value='" & (20 + customCount) & "'>" & tName & "</option>" : customCount = customCount + 1
+End If
+On Error GoTo 0
+End If
+Next
+themeSelect.outerHTML = "<select id='themeSelect' language='vbscript' onchange='ChangeTheme'>" & baseOpts & extraOpts & "</select>"
+End Sub
+
+Sub ChangeTheme
+Dim tIndex, cIdx, p : fxMode = "none"
+If catMode Then catMode = False : titleText.innerHTML = "&#9749; Coffee Jukebox"
+If themeSelect.value = "" Then tIndex = 0 Else tIndex = CInt(themeSelect.value)
+If tIndex >= 20 Then
+cIdx = tIndex - 20
+If cIdx < customCount Then
+p = Split(customThemes(cIdx), "|")
+If Left(Trim(p(0)), 1) <> "#" And UBound(p) >= 4 Then
+ApplyColors p(1), p(2), p(2), p(3), p(3), p(4)
+ElseIf UBound(p) >= 5 Then
+ApplyColors p(0), p(1), p(2), p(3), p(4), p(5)
+ElseIf UBound(p) >= 3 Then
+ApplyColors p(0), p(1), p(1), p(2), p(2), p(3)
+End If
+End If
+Exit Sub
+End If
+Select Case tIndex
+Case 0 : ApplyColors "#E6C79C", "#F7EBDC", "#FFF8F0", "#5C3D2E", "#8C6249", "#4A3222"
+Case 1 : ApplyColors "#B7C9B5", "#EEF5EE", "#FFFFFF", "#3E593C", "#688765", "#2A3D29"
+Case 2 : ApplyColors "#F2C6CE", "#FFF2F4", "#FFFFFF", "#8F4A58", "#B86E7D", "#592A34"
+Case 3 : ApplyColors "#141124", "#231E3D", "#2F2852", "#7C5CE6", "#523A9E", "#EAE6FF"
+Case 4 : ApplyColors "#B5D4E6", "#EDF6FA", "#FFFFFF", "#2B5B78", "#648BA6", "#1B3B4F"
+Case 5 : ApplyColors "#F5C4A6", "#FFF3EB", "#FFFFFF", "#8B522E", "#D67754", "#5C2512"
+Case 6 : ApplyColors "#F2E3A0", "#FFFBE6", "#FFFFFF", "#8F7419", "#B59735", "#4D3D0A"
+Case 7 : ApplyColors "#B3E0D2", "#EBFAF5", "#FFFFFF", "#286E59", "#4A9680", "#154234"
+Case 8 : ApplyColors "#121212", "#222222", "#303030", "#555555", "#3D3D3D", "#F0F0F0"
+Case 9 : ApplyColors "#DCE3EA", "#FFFFFF", "#F2F5F9", "#4A607A", "#8CA0B5", "#1C2938"
+Case 10 : ApplyColors "#000000", "#141414", "#222222", "#383838", "#292929", "#FFFFFF"
+Case 11 : ApplyColors "#D0B8D6", "#F3EBF5", "#FFFFFF", "#6A4278", "#9B70A8", "#3B2145"
+Case 12 : ApplyColors "#D4C2E8", "#F5EFFC", "#FFFFFF", "#684E88", "#9F7DB5", "#382654"
+Case 13 : ApplyColors "#F7CBD8", "#FFF0F5", "#FFFFFF", "#B84872", "#D96C94", "#5E1D35"
+Case 14 : ApplyColors "#7B0D1E", "#451021", "#5E1F2E", "#A62C49", "#701E35", "#FFE6EC"
+Case 15 : ApplyColors "#0D2418", "#163828", "#1F5237", "#3A8F63", "#296B48", "#E3FAEE"
+Case 16 : ApplyColors "#E1A918", "#2B2027", "#3B3835", "#D49B35", "#9C7022", "#FFF7E6"
+Case 17 : ApplyColors "#E1C19D", "#FAF0E4", "#FFFFFF", "#9E5820", "#C2794A", "#4F270E"
+Case 18 : ApplyColors "#C7E3EB", "#F0FAFC", "#FFFFFF", "#3E7B8C", "#629EB5", "#1C424F"
+Case 19 : ApplyColors "#1F002E", "#33164A", "#471F66", "#E05297", "#AB366E", "#FFEBFF"
+End Select
+End Sub
+
+Sub ApplyColors(bg, cardBg, panelBg, btnBg, borderCol, txtCol)
+Dim btns, b, inps, inp
+On Error Resume Next
+bg = Trim(bg) : cardBg = Trim(cardBg) : panelBg = Trim(panelBg) : btnBg = Trim(btnBg) : borderCol = Trim(borderCol) : txtCol = Trim(txtCol)
+If Left(bg, 1) <> "#" And Len(bg) = 6 Then bg = "#" & bg
+If Left(cardBg, 1) <> "#" And Len(cardBg) = 6 Then cardBg = "#" & cardBg
+If Left(panelBg, 1) <> "#" And Len(panelBg) = 6 Then panelBg = "#" & panelBg
+If Left(btnBg, 1) <> "#" And Len(btnBg) = 6 Then btnBg = "#" & btnBg
+If Left(borderCol, 1) <> "#" And Len(borderCol) = 6 Then borderCol = "#" & borderCol
+If Left(txtCol, 1) <> "#" And Len(txtCol) = 6 Then txtCol = "#" & txtCol
+document.body.style.backgroundColor = bg : document.body.style.color = txtCol
+mainCard.style.backgroundColor = cardBg : mainCard.style.borderColor = borderCol
+progBg.style.backgroundColor = panelBg : progBg.style.borderColor = borderCol : progFill.style.backgroundColor = btnBg
+Set btns = document.getElementsByTagName("button") : For Each b In btns : b.style.backgroundColor = btnBg : b.style.color = panelBg : Next
+Set inps = document.getElementsByTagName("input") : For Each inp In inps : inp.style.backgroundColor = panelBg : inp.style.color = txtCol : inp.style.borderColor = borderCol : Next
+scratchArea.style.backgroundColor = panelBg : scratchArea.style.color = txtCol : scratchArea.style.borderColor = borderCol
+On Error GoTo 0
+End Sub
+
+Sub MainLoop
+Dim cur, dur, bgCols, cardCols, btnCols, idxR, pBg, pCard, pBtn, idxP
+fxTick = fxTick + 1
+If Sound.playState = 3 And Not (Sound.currentMedia Is Nothing) Then
+cur = Ctrl.currentPosition : dur = Sound.currentMedia.duration
+If dur > 0 Then progFill.style.width = ((cur / dur) * 100) & "%" : timetext.innerText = FormatTime(cur) & " / " & FormatTime(dur)
+Randomize
+b1.style.height = (Int(Rnd * 10) + 3) & "px" : b2.style.height = (Int(Rnd * 10) + 3) & "px" : b3.style.height = (Int(Rnd * 10) + 3) & "px"
+b4.style.height = (Int(Rnd * 10) + 3) & "px" : b5.style.height = (Int(Rnd * 10) + 3) & "px"
+ElseIf Sound.playState = 1 And Not isPaused Then
+If isRepeat Then PlaySongByIndex currentIndex Else NextTrack
+End If
+
+If fxTick Mod 2 = 0 Then
+petFrame = (petFrame + 1) Mod 2
+If Sound.playState = 3 Then
+If petFrame = 0 Then petSprite.innerText = "(^o^) ~" & ChrW(9835) Else petSprite.innerText = "(^o^) *" & ChrW(9834)
+If fxTick Mod 10 = 0 Then
+petXP = petXP + 1
+If petXP >= petLevel * 25 Then petXP = 0 : petLevel = petLevel + 1 : petMood = "Leveled Up!"
+UpdatePetUI
+End If
+Else
+If petFrame = 0 Then petSprite.innerText = "(-.-) zZ" Else petSprite.innerText = "(-.-) Zz"
+End If
+End If
+
+If pomoRunning Then
+pomoSeconds = pomoSeconds - 1
+If pomoSeconds <= 0 Then
+pomoRunning = False : btnPomoStart.innerText = "Start"
+If Not pomoIsBreak Then
+pomoCups = pomoCups + 1 : pomoCupsSpan.innerText = pomoCups : pomoIsBreak = True : pomoSeconds = 300 : minititle.innerText = "Focus Done! 5m Break!" : SaveJukeboxSave
+Else
+pomoIsBreak = False : pomoSeconds = 1500 : minititle.innerText = "Break Over! Back to Focus!"
+End If
+End If
+pomoDisplay.innerText = FormatTime(pomoSeconds)
+End If
+
+If sleepSeconds > 0 Then
+sleepSeconds = sleepSeconds - 1 : If sleepSeconds <= 0 Then StopMusic
+End If
+
+If fadeActive Then
+If Sound.settings.volume > 5 Then
+Sound.settings.volume = Sound.settings.volume - 6 : volDisplay.innerText = Sound.settings.volume & "%"
+Else
+fadeActive = False : Ctrl.pause : isPaused = True : btnToggle.innerText = "Resume" : Sound.settings.volume = fadeOrigVol : volDisplay.innerText = fadeOrigVol & "%"
+End If
+End If
+
+UpdatePetSpriteVisual : UpdatePixelBackdrop
+
+If fxMode = "rainbow" Then
+bgCols = Array("#FFADAD", "#FFD6A5", "#FDFFB6", "#CAFFBF", "#9BF6FF", "#BDB2FF", "#FFC6FF")
+cardCols = Array("#FFF0F0", "#FFF7EB", "#FFFFF0", "#F2FFF0", "#F0FEFF", "#F4F0FF", "#FFF0FF")
+btnCols = Array("#E63946", "#F4A261", "#D4A373", "#2A9D8F", "#0077B6", "#7209B7", "#D81159")
+idxR = fxTick Mod 7 : ApplyColors bgCols(idxR), cardCols(idxR), "#FFFFFF", btnCols(idxR), btnCols(idxR), "#222222"
+ElseIf fxMode = "party" Then
+pBg = Array("#1A0033", "#33001B", "#001F33", "#0F3300") : pCard = Array("#2B0050", "#55002E", "#003859", "#1B5900") : pBtn = Array("#FF007F", "#00F5D4", "#FEE440", "#9B5DE5")
+idxP = fxTick Mod 4 : ApplyColors pBg(idxP), pCard(idxP), "#111111", pBtn(idxP), pBtn(idxP), "#FFFFFF"
+ElseIf fxMode = "matrix" Then
+ApplyColors "#000000", "#051405", "#001A00", "#00FF41", "#008F11", "#00FF41"
+ElseIf fxMode = "chill" Then
+ApplyColors "#0D1321", "#1D2D44", "#3E5C76", "#859DB5", "#4F6D8A", "#F0EBD8"
+End If
+End Sub
+
+Function FormatTime(sec)
+Dim m, s : m = Int(sec / 60) : s = Int(sec Mod 60) : If s < 10 Then s = "0" & s
+FormatTime = m & ":" & s
+End Function
+</script>
+</head>
+<body>
+<OBJECT ID="Sound" WIDTH="0" HEIGHT="0" CLASSID="CLSID:6BF52A52-394A-11d3-B153-00C04F79FAA6">
+<PARAM NAME="autoStart" VALUE="False">
+<PARAM NAME="uiMode" VALUE="Invisible">
+</OBJECT>
+<OBJECT ID="AmbSound" WIDTH="0" HEIGHT="0" CLASSID="CLSID:6BF52A52-394A-11d3-B153-00C04F79FAA6">
+<PARAM NAME="autoStart" VALUE="False">
+<PARAM NAME="uiMode" VALUE="Invisible">
+</OBJECT>
+<SCRIPT LANGUAGE="VBScript">
+Dim Ctrl : Set Ctrl = Sound.controls
+</SCRIPT>
+
+<div id="mainCard" class="card" tabindex="-1">
+<div class="header">
+<div>
+<span id="titleText">&#9749; Coffee Jukebox</span>
+<span class="eq"><span id="b1" class="bar"></span><span id="b2" class="bar"></span><span id="b3" class="bar"></span><span id="b4" class="bar"></span><span id="b5" class="bar"></span></span>
+</div>
+<div>
+<select id="themeSelect" language="vbscript" onchange="ChangeTheme"></select>
+<button id="btnMini" class="cbtn" language="vbscript" onclick="ToggleMini">Mini</button>
+</div>
+</div>
+
+<div id="petBox" class="pet-box" language="vbscript" onclick="PetCompanion" title="Click to pet!">
+<span id="petSprite" class="pet-sprite">(-.-) zZ</span>
+<span id="petStats" class="pet-info">Lv.1 (0/25 XP) - Chilling</span>
+</div>
+
+<div id="pixelScene" style="display:none;"></div>
+
+<div id="minititle" name="fullOnly">Playing: ---</div>
+<input type="text" id="searchBox" placeholder="Search songs (or type secret / /cozy)..." language="vbscript" onkeyup="FilterSongs" />
+
+<div class="track-row">
+<select id="trackSelect" style="width:230px;" language="vbscript" onchange="SelectTrack"></select>
+<button id="btnFav" name="fullOnly" class="cbtn" language="vbscript" onclick="ToggleFavorite" title="Favorite">&#9734;</button>
+<button id="btnQueue" name="fullOnly" class="cbtn" language="vbscript" onclick="AddToQueue" title="Add to Up Next Queue">+Q (0)</button>
+</div>
+
+<div class="progress-wrap">
+<div id="progBg" class="bar-bg" language="vbscript" onclick="SeekTrack"><div id="progFill" class="bar-fill"></div></div>
+<div id="timetext">0:00 / 0:00</div>
+</div>
+
+<div class="controls">
+<button language="vbscript" onclick="PrevTrack">&#9664;&#9664;</button>
+<button id="btnToggle" language="vbscript" onclick="PausePlay">Play</button>
+<button language="vbscript" onclick="NextTrack">&#9654;&#9654;</button>
+<button id="btnDuck" name="fullOnly" class="cbtn" language="vbscript" onclick="ToggleDuck">Call: Off</button>
+<button name="fullOnly" class="cbtn" language="vbscript" onclick="StartFadeOut">Fade</button>
+<button language="vbscript" onclick="StopMusic">Stop</button>
+</div>
+
+<div class="row2">
+<button id="btnShuffle" language="vbscript" onclick="ToggleShuffle">Shuffle: Off</button>
+<button id="btnRepeat" language="vbscript" onclick="ToggleRepeat">Repeat: Off</button>
+<button language="vbscript" onclick="ChangeVol(-10)">-</button>
+<span id="volDisplay" style="font-size:11px; margin:0 3px;">80%</span>
+<button language="vbscript" onclick="ChangeVol(10)">+</button>
+</div>
+
+<div class="vibe-row" name="fullOnly">
+<span style="font-size:10px; font-weight:bold;">Vibes:</span>
+<button class="cbtn" language="vbscript" onclick="ApplyVibe 'cafe'">&#9749; Cafe</button>
+<button class="cbtn" language="vbscript" onclick="ApplyVibe 'night'">&#127769; Night</button>
+<button class="cbtn" language="vbscript" onclick="ApplyVibe 'matrix'">&#128187; Matrix</button>
+<button class="cbtn" language="vbscript" onclick="ApplyVibe 'party'">&#127881; Party</button>
+</div>
+
+<div class="vibe-row" name="fullOnly">
+<span style="font-size:10px; font-weight:bold;">Cafe:</span>
+<button class="cbtn" language="vbscript" onclick="SetCafeWeather 'sunny'">Patio</button>
+<button class="cbtn" language="vbscript" onclick="SetCafeWeather 'rain'">Rain</button>
+<button class="cbtn" language="vbscript" onclick="SetCafeWeather 'hearth'">Hearth</button>
+<button class="cbtn" language="vbscript" onclick="SetCafeWeather 'midnight'">Night</button>
+<button class="cbtn" language="vbscript" onclick="SetAmbience 'off'">Mute Amb</button>
+</div>
+
+<div class="pomo-row" name="fullOnly">
+<span>&#9200; Focus:</span>
+<span id="pomoDisplay">25:00</span>
+<button id="btnPomoStart" class="cbtn" language="vbscript" onclick="TogglePomo">Start</button>
+<button class="cbtn" language="vbscript" onclick="ResetPomo">Reset</button>
+<span style="margin-left:4px;">&#9749;<span id="pomoCupsSpan">0</span></span>
+</div>
+
+<div class="corners">
+<button id="btnPin" class="cbtn" language="vbscript" onclick="TogglePin">Pin: On</button>
+<button id="btnAlpha" name="fullOnly" class="cbtn" language="vbscript" onclick="CycleOpacity">See: 100%</button>
+<button class="cbtn" language="vbscript" onclick="SnapCorner 'TL'">Top-L</button>
+<button class="cbtn" language="vbscript" onclick="SnapCorner 'TR'">Top-R</button>
+<button class="cbtn" language="vbscript" onclick="SnapCorner 'BL'">Bot-L</button>
+<button class="cbtn" language="vbscript" onclick="SnapCorner 'BR'">Bot-R</button>
+<button name="fullOnly" class="cbtn" language="vbscript" onclick="ToggleNotes">&#128221; Notes</button>
+<button name="fullOnly" class="cbtn" language="vbscript" onclick="ToggleStudio">&#10024; Studio</button>
+</div>
+<div id="notePanel" class="secret-box">
+<div style="display:flex; justify-content:space-between;">
+<b>&#128221; Cozy Scratchpad (Auto-Saves)</b>
+<button class="cbtn" language="vbscript" onclick="ClosePanels">X</button>
+</div>
+<textarea id="scratchArea" placeholder="Jot down quick notes, lyrics, or tasks..." language="vbscript" onkeyup="SaveScratchpad"></textarea>
+</div>
+
+<div id="cheatPanel" class="secret-box">
+<b>&#10024; Cozy Secret Studio &#10024;</b><br/>
+<button class="cbtn" language="vbscript" onclick="SetFX 'rainbow'">Rainbow</button>
+<button class="cbtn" language="vbscript" onclick="SetFX 'party'">Party</button>
+<button class="cbtn" language="vbscript" onclick="SetFX 'matrix'">Matrix</button>
+<button class="cbtn" language="vbscript" onclick="SetFX 'none'">Normal</button>
+<button class="cbtn" language="vbscript" onclick="ActivateCatMode">=^.^= Cat</button><br/>
+<button id="btnSpeed" class="cbtn" language="vbscript" onclick="CycleSpeed">Speed: 1.0x</button>
+<button id="btnSleep" class="cbtn" language="vbscript" onclick="ToggleSleep">Sleep: Off</button>
+<button class="cbtn" language="vbscript" onclick="RollDice">&#127922; D20</button>
+<button class="cbtn" language="vbscript" onclick="AskOracle">&#128302; 8-Ball</button>
+<div id="studioOut" class="studio-msg">Welcome to Cozy Secret Studio!</div>
+<button class="cbtn" language="vbscript" onclick="OpenThemeMaker">Theme Maker</button>
+<button class="cbtn" language="vbscript" onclick="OpenSongEditor">Song Renamer</button>
+<button class="cbtn" language="vbscript" onclick="OpenCozyPanel">&#9749; Cozy Suite</button>
+<button class="cbtn" language="vbscript" onclick="ClosePanels">Close</button>
+</div>
+
+<div id="cozyPanel" class="secret-box">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<b>&#9749; Cozy Admin Suite (All Unlocked!)</b>
+<button class="cbtn" language="vbscript" onclick="ClosePanels">X</button>
+</div>
+<div style="margin-top:4px;">
+<b>Pets:</b>
+<button class="cbtn" language="vbscript" onclick="SelectPet 'blob', 0">Blob</button>
+<button class="cbtn" language="vbscript" onclick="SelectPet 'cat', 0">Cat</button>
+<button class="cbtn" language="vbscript" onclick="SelectPet 'frog', 0">Frog</button>
+<button class="cbtn" language="vbscript" onclick="SelectPet 'bunny', 0">Bunny</button>
+<button class="cbtn" language="vbscript" onclick="SelectPet 'bot', 0">Bot</button>
+<button class="cbtn" language="vbscript" onclick="SelectPet 'ghost', 0">Ghost</button>
+</div>
+<div style="margin-top:4px;">
+<b>Pixel Scenes:</b>
+<button class="cbtn" language="vbscript" onclick="SelectPixelBg 'steam'">Steam</button>
+<button class="cbtn" language="vbscript" onclick="SelectPixelBg 'rain'">Rain</button>
+<button class="cbtn" language="vbscript" onclick="SelectPixelBg 'stars'">Stars</button>
+<button class="cbtn" language="vbscript" onclick="SelectPixelBg 'cat'">Cats</button>
+<button class="cbtn" language="vbscript" onclick="SelectPixelBg 'aurora'">Aurora</button>
+<button class="cbtn" language="vbscript" onclick="ClearCustomBg">Clear BG</button>
+</div>
+<div style="margin-top:5px; border-top:1px dashed #8C6249; padding-top:4px;">
+<b>&#127912; Custom Anime / Image Background:</b><br/>
+<input type="file" id="animeFilePicker" accept="image/*" language="vbscript" onchange="PickAnimeBgFile" style="width:100%; font-size:10px; margin:2px 0;" /><br/>
+<input type="text" id="animeBgInput" placeholder="Or type filename (e.g. anime.gif)..." style="width:72%;" />
+<button class="cbtn" language="vbscript" onclick="ApplyCustomAnimeBg">Set BG</button>
+</div>
+<div style="margin-top:5px;">
+<b>Boosts:</b>
+<button class="cbtn" language="vbscript" onclick="pomoCups=pomoCups+10:pomoCupsSpan.innerText=pomoCups:SaveJukeboxSave">+10 Cups</button>
+<button class="cbtn" language="vbscript" onclick="petXP=petXP+25:PetCompanion:SaveJukeboxSave">+25 XP</button>
+<button class="cbtn" language="vbscript" onclick="ClosePanels:cheatPanel.style.display='block'">Studio</button>
+</div>
+<div id="cozyStatus" class="studio-msg">Cozy mode active—customize anything!</div>
+</div>
+
+<div id="makerPanel" class="secret-box">
+<b>&#127912; Custom .theme File Maker</b><br/>
+<input type="text" id="mkName" placeholder="Theme Name (e.g. CozyGold)" style="width:100%; margin:3px 0;" /><br/>
+BG: <input type="text" id="mkBg" value="#2B1B17" style="width:65px;" /> Card: <input type="text" id="mkCard" value="#4A2E26" style="width:65px;" /><br/>
+Btn: <input type="text" id="mkBtn" value="#D49B35" style="width:65px;" /> Txt: <input type="text" id="mkTxt" value="#FFF8F0" style="width:65px;" /><br/>
+<button class="cbtn" language="vbscript" onclick="PreviewCustomTheme">Preview</button>
+<button class="cbtn" language="vbscript" onclick="SaveCustomThemeFile">Save .theme</button>
+<button class="cbtn" language="vbscript" onclick="CopyThemeShareCode">Copy Code</button>
+<button class="cbtn" language="vbscript" onclick="ClosePanels">Close</button>
+</div>
+
+<div id="songPanel" class="secret-box">
+<b>&#9998; Song Name Editor</b><br/>
+<select id="editSelect" language="vbscript" onchange="PickEditSong" style="width:100%; margin:3px 0;"></select><br/>
+<input type="text" id="renameInput" placeholder="Enter new song name..." style="width:100%; margin-bottom:4px;" /><br/>
+<button class="cbtn" language="vbscript" onclick="DoRenameSong">Rename</button>
+<button class="cbtn" language="vbscript" onclick="ClosePanels">Close</button>
+</div>
+</div>
+</body>
+</html>
