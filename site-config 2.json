@@ -1,0 +1,51 @@
+{
+  "theme": "purple",
+  "heroTitle": "Welcome to <span>The Webster Chill Place.</span>",
+  "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
+  "inviteUrl": "https://discord.gg/FnWvE38GE",
+  "gameNightDay": 5,
+  "gameNightHour": 19,
+  "cozyAvatar": "",
+  "gjAvatar": "",
+  "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
+  "gjBio": "@gj06539",
+  "downloads": [
+    {
+      "title": "Server Welcome Guide",
+      "desc": "Starter info, rules, and channel overview for new members.",
+      "fileName": "Webster-Guide.txt",
+      "href": "data:text/plain;charset=utf-8,Welcome%20to%20The%20Webster%20Chill%20Place!%0AOwned%20by%20%40Cozy%20and%20%40GJ%0ADiscord%3A%20https%3A%2F%2Fdiscord.gg%2FFnWvE38GE"
+    }
+  ],
+  "customSections": [
+    {
+      "id": "sec-rules",
+      "title": "Server Rules & Info",
+      "subtitle": "Keep the community welcoming for everyone.",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "\ud83e\udd1d",
+          "title": "Be Kind",
+          "text": "Respect all members and avoid drama or harassment.",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "\ud83d\udeab",
+          "title": "No Spam",
+          "text": "Keep channels clean and use designated promo threads.",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "\u2728",
+          "title": "Stay Chill",
+          "text": "Have fun and help welcome new members to the crew.",
+          "btnText": "Join Discord",
+          "btnUrl": "https://discord.gg/FnWvE38GE"
+        }
+      ]
+    }
+  ]
+}
