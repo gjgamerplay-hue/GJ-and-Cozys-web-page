@@ -46,6 +46,35 @@
           "btnUrl": "https://discord.gg/FnWvE38GE"
         }
       ]
+    },
+    {
+      "id": "sec-1797203743427",
+      "title": "REMEMBER THESE",
+      "subtitle": "things to remember",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "📌",
+          "title": "DONT ASK TO JOIN",
+          "text": "We only join people when we say it.",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "📌",
+          "title": "DONT SHARE YOUR INFO",
+          "text": "We will never ask for your real name only your game name",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "📌",
+          "title": "IDK",
+          "text": "Dont be mean ok",
+          "btnText": "",
+          "btnUrl": ""
+        }
+      ]
     }
   ]
 }
