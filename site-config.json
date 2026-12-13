@@ -13,6 +13,12 @@
       "desc": "Starter info, rules, and channel overview for new members.",
       "fileName": "Webster-Guide.txt",
       "href": "data:text/plain;charset=utf-8,Welcome%20to%20The%20Webster%20Chill%20Place!%0AOwned%20by%20%40Cozy%20and%20%40GJ%0ADiscord%20Invite%3A%20https%3A%2F%2Fdiscord.gg%2FFnWvE38GE"
+    },
+    {
+      "title": "COZY JUKEBOX",
+      "desc": "message cozy for the private tutorial video",
+      "fileName": "Tetris.hta",
+      "href": "./downloads/Tetris.hta"
     }
   ]
 }
