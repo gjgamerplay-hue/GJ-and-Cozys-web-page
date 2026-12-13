@@ -5,10 +5,10 @@
   "inviteUrl": "https://discord.gg/FnWvE38GE",
   "gameNightDay": 5,
   "gameNightHour": 19,
-  "cozyAvatar": "",
-  "gjAvatar": "",
   "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
   "gjBio": "@gj06539",
+  "cozyAvatar": "./avatars/cozy-avatar-1797203309250.png",
+  "gjAvatar": "",
   "downloads": [
     {
       "title": "Server Welcome Guide",
@@ -25,21 +25,21 @@
       "columns": 3,
       "cards": [
         {
-          "icon": "\ud83e\udd1d",
+          "icon": "🤝",
           "title": "Be Kind",
           "text": "Respect all members and avoid drama or harassment.",
           "btnText": "",
           "btnUrl": ""
         },
         {
-          "icon": "\ud83d\udeab",
+          "icon": "🚫",
           "title": "No Spam",
           "text": "Keep channels clean and use designated promo threads.",
           "btnText": "",
           "btnUrl": ""
         },
         {
-          "icon": "\u2728",
+          "icon": "✨",
           "title": "Stay Chill",
           "text": "Have fun and help welcome new members to the crew.",
           "btnText": "Join Discord",
