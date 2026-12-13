@@ -1,4 +1,4 @@
-# Fan HQ
+# gj and cozys webby
 
 A fan-community website concept. The site is static; its edit and co-moderator demo is stored locally in each visitor's browser and does not grant real permissions.
 HELLO THIS IS COZY SAYS HI!!!!!!!!!!!
