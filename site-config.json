@@ -29,6 +29,12 @@
       "desc": "message cozy to get a tutorial video",
       "fileName": "Tetris.hta",
       "href": "./downloads/1797204348231-Tetris.hta"
+    },
+    {
+      "title": "Theme for COZY Jukebox",
+      "desc": "put this in the same folder with it",
+      "fileName": "WEBSTER.theme",
+      "href": "./downloads/1797219156307-WEBSTER.theme"
     }
   ],
   "customSections": [
