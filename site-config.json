@@ -1,5 +1,13 @@
 {
   "theme": "purple",
+  "customColors": {
+    "bg": "#0b0a14",
+    "panel": "#151326",
+    "ink": "#f8f6ff",
+    "accent": "#8b75ff",
+    "pink": "#ff7eb6",
+    "mint": "#6ee7b7"
+  },
   "heroTitle": "Welcome to <span>The Webster Chill Place.</span>",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
   "inviteUrl": "https://discord.gg/FnWvE38GE",
