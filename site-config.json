@@ -95,6 +95,21 @@
           "btnUrl": ""
         }
       ]
+    },
+    {
+      "id": "sec-1797278462072",
+      "title": "Forms",
+      "subtitle": "Just forms",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "✨",
+          "title": "Forms 1",
+          "text": "Form to be developer",
+          "btnText": "Click for form",
+          "btnUrl": ""
+        }
+      ]
     }
   ]
 }
