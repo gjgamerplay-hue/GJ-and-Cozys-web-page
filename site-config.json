@@ -110,6 +110,21 @@
           "btnUrl": "https://forms.gle/tW5pwsNLwwKFvdw29"
         }
       ]
+    },
+    {
+      "id": "sec-1797286152156",
+      "title": "Youtube",
+      "subtitle": "Just youtube",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "✨",
+          "title": "Youtube",
+          "text": "Watch the youtube channel!",
+          "btnText": "Youtube",
+          "btnUrl": "https://www.youtube.com/@gjgamerplay7287"
+        }
+      ]
     }
   ]
 }
