@@ -1,17 +1,17 @@
 {
-  "theme": "purple",
+  "theme": "custom",
   "customColors": {
-    "bg": "#0b0a14",
-    "panel": "#151326",
-    "ink": "#f8f6ff",
-    "accent": "#8b75ff",
-    "pink": "#ff7eb6",
-    "mint": "#6ee7b7"
+    "bg": "#1baada",
+    "panel": "#88a9dd",
+    "ink": "#5f3ddb",
+    "accent": "#75fdff",
+    "pink": "#8880ff",
+    "mint": "#cd6ee7"
   },
   "heroTitle": "Welcome to <span>The Webster Chill Place.</span>",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
   "inviteUrl": "https://discord.gg/FnWvE38GE",
-  "gameNightDay": 5,
+  "gameNightDay": 0,
   "gameNightHour": 19,
   "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
   "gjBio": "@gj06539",
