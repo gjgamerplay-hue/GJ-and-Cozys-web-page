@@ -125,6 +125,28 @@
           "btnUrl": "https://www.youtube.com/@gjgamerplay7287"
         }
       ]
+    },
+    {
+      "id": "sec-1797561963934",
+      "title": "COMING SOON",
+      "subtitle": "Stuff that will come soon hopefully or something that we hope to add",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "🔜",
+          "title": "MINECRAFT SERVER",
+          "text": "I (cozy) hope to add this in the next coming months ",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "🔜",
+          "title": "TWITCH",
+          "text": "This one is a big stretch but hopefully ",
+          "btnText": "",
+          "btnUrl": ""
+        }
+      ]
     }
   ],
   "formspreeUrl": ""
