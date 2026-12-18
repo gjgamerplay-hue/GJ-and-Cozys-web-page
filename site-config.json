@@ -1,5 +1,5 @@
 {
-  "theme": "forest",
+  "theme": "custom",
   "customColors": {
     "bg": "#1baada",
     "panel": "#88a9dd",
@@ -113,8 +113,8 @@
     },
     {
       "id": "sec-1797286152156",
-      "title": "Youtube",
-      "subtitle": "Just youtube",
+      "title": "Media Platforms ",
+      "subtitle": "Just youtube so far",
       "columns": 3,
       "cards": [
         {
