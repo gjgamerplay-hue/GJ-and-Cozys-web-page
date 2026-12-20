@@ -11,6 +11,7 @@
   "heroTitle": "Welcome to <span>The Webster Chill Place.</span>",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
   "inviteUrl": "https://discord.gg/FnWvE38GE",
+  "formspreeUrl": "",
   "eventTitle": "Next Community Game Night",
   "scheduleMode": "weekly",
   "gameNightDay": 5,
@@ -18,17 +19,6 @@
   "gameNightMinute": 0,
   "specificDate": "",
   "specificTime": "19:00",
-  "calendarEvents": [
-    {
-      "id": "ev-1797705261966",
-      "title": "DISCORD STREAM",
-      "category": "special",
-      "date": "2027-01-01",
-      "time": "19:00",
-      "host": "@Cozy",
-      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
-    }
-  ],
   "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
   "gjBio": "Bieh @gj06539",
   "cozyAvatar": "./avatars/cozy-avatar-1797203309250.png",
@@ -143,6 +133,24 @@
       ]
     }
   ],
-  "formspreeUrl": "",
-  "lastPublishedAt": 1797706173785
+  "calendarEvents": [
+    {
+      "id": "ev-1797705261966",
+      "title": "DISCORD STREAM",
+      "category": "special",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "host": "@Cozy",
+      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
+    }
+  ],
+  "discordLive": {
+    "active": false,
+    "streamer": "@Cozy",
+    "channelUrl": "",
+    "activity": ""
+  },
+  "featuredVideoUrl": "",
+  "hallOfFame": [],
+  "lastPublishedAt": 1797729320689
 }
