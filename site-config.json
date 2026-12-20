@@ -23,6 +23,33 @@
   "gjBio": "Bieh @gj06539",
   "cozyAvatar": "./avatars/cozy-avatar-1797203309250.png",
   "gjAvatar": "./avatars/gj-avatar-1797203724745.png",
+  "discordLive": {
+    "active": false,
+    "platform": "discord",
+    "host": "@Cozy",
+    "title": "",
+    "url": "",
+    "embed": false
+  },
+  "calendarEvents": [
+    {
+      "id": "ev-1797705261966",
+      "title": "DISCORD STREAM",
+      "category": "special",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "host": "@Cozy",
+      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
+    }
+  ],
+  "hallOfFame": [
+    {
+      "name": "@addi",
+      "badge": "🏆🥳NEW MEMBER🥳🏆",
+      "note": "Welcome to the discord",
+      "avatar": "./avatars/hof-1797729841941-Screenshot_2026-12-19_at_8.22.07_PM.png"
+    }
+  ],
   "downloads": [
     {
       "title": "Server Welcome Guide",
@@ -133,31 +160,6 @@
       ]
     }
   ],
-  "calendarEvents": [
-    {
-      "id": "ev-1797705261966",
-      "title": "DISCORD STREAM",
-      "category": "special",
-      "date": "2027-01-01",
-      "time": "19:00",
-      "host": "@Cozy",
-      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
-    }
-  ],
-  "discordLive": {
-    "active": false,
-    "streamer": "@Cozy",
-    "channelUrl": "",
-    "activity": "THIS IS FAKE"
-  },
-  "featuredVideoUrl": "",
-  "hallOfFame": [
-    {
-      "name": "@addi",
-      "badge": "🏆🥳NEW MEMBER🥳🏆",
-      "note": "Welcome to the discord",
-      "avatar": "./avatars/hof-1797729841941-Screenshot_2026-12-19_at_8.22.07_PM.png"
-    }
-  ],
-  "lastPublishedAt": 1797729932449
+  "lastPublishedAt": 1797793796248,
+  "featuredVideoUrl": ""
 }
