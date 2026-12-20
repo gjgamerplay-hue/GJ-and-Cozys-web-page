@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner Admin — The Webster Chill Place</title>
+  <style>
+    :root {
+      --bg: #0b0a14;
+      --panel: #151326;
+      --ink: #f8f6ff;
+      --muted: #b3add1;
+      --accent: #8b75ff;
+      --discord: #5865F2;
+      --pink: #ff7eb6;
+      --mint: #6ee7b7;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(139, 117, 255, 0.18), transparent 45%), var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .wrap { max-width: 960px; margin: auto; padding: 24px 20px 96px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; padding-bottom: 18px;
+      border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.4rem; }
+    .topbar h1 span { color: var(--accent); }
+    .btn {
+      border: 0; border-radius: 999px; background: var(--discord); color: #fff;
+      padding: 10px 18px; font-weight: 700; font-size: .9rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      transition: opacity .15s ease, transform .15s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.mint { background: var(--mint); color: #0b0a14; }
+    .btn.live { background: #ef4444; color: #fff; }
+    .btn.secondary { background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--border); }
+    .btn.danger { background: rgba(255,126,182,0.15); color: var(--pink); border: 1px solid rgba(255,126,182,0.35); }
+    .btn.small { padding: 6px 12px; font-size: .82rem; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .card p.sub { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    label { font-size: .84rem; font-weight: 600; color: var(--muted); }
+    input, select, textarea {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; color: var(--ink); font: inherit; width: 100%;
+    }
+    .masked-secret { -webkit-text-security: disc; text-security: disc; }
+    input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
+    textarea { min-height: 76px; resize: vertical; }
+    .swatch-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .swatch-btn {
+      background: rgba(0, 0, 0, 0.28); border: 2px solid var(--border);
+      border-radius: 14px; padding: 10px 12px; color: var(--ink);
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font: inherit;
+    }
+    .swatch-btn.active { border-color: var(--mint); background: rgba(110, 231, 183, 0.08); }
+    .swatch-dots { display: flex; gap: 6px; }
+    .swatch-dots span { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); }
+    .swatch-name { font-size: .85rem; font-weight: 700; }
+    .avatar-preview { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: #000; }
+    .list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+    .list li {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 12px; display: flex;
+      justify-content: space-between; align-items: center; gap: 10px; font-size: .9rem;
+    }
+    .sec-editor {
+      background: rgba(0,0,0,0.28); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .publish-bar {
+      position: sticky; bottom: 16px; z-index: 90;
+      background: rgba(21, 19, 38, 0.96); backdrop-filter: blur(12px);
+      border: 1px solid var(--mint); border-radius: 20px; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+    }
+    .status-msg { font-size: .9rem; font-weight: 600; color: var(--mint); margin: 0; }
+    @media (max-width: 720px) { .row, .row-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>THE WEBSTER <span>ADMIN PORTAL</span></h1>
+      <a class="btn secondary small" href="./index.html">← View Live Site</a>
+    </div>
+
+    <section class="card" id="loginCard">
+      <h2>🔒 Owner Authentication</h2>
+      <p class="sub">Enter your Owner ID and PIN to manage the live website.</p>
+      <form autocomplete="off" onsubmit="event.preventDefault(); unlockAdmin();">
+        <div class="row">
+          <div class="field" style="margin:0;">
+            <label for="loginId">Owner ID</label>
+            <input id="loginId" name="webster_owner_id" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="loginPin">Owner PIN</label>
+            <input id="loginPin" name="webster_owner_pin" type="text" inputmode="numeric" class="masked-secret" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+          </div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:12px;">Unlock Admin Portal</button>
+      </form>
+      <p id="loginErr" style="color:var(--pink); font-weight:600; margin:10px 0 0;" hidden></p>
+    </section>
+
+    <div id="adminApp" hidden>
+      <!-- 1. GitHub & Direct Inbox -->
+      <section class="card">
+        <h2>1. GitHub &amp; Direct Inbox Connection</h2>
+        <p class="sub">Paste your GitHub Fine-Grained Token (<code>github_pat_...</code>) or Classic Token (<code>ghp_...</code>) to publish directly to your repository.</p>
+        <div class="row">
+          <div class="field" style="margin:0;">
+            <label for="ghRepo">Repository (owner/repo)</label>
+            <input id="ghRepo" name="webster_gh_repo" type="text" value="gjgamerplay-hue/GJ-and-Cozys-web-page" autocomplete="off" spellcheck="false" data-lpignore="true">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="ghToken">GitHub Personal Access Token</label>
+            <input id="ghToken" name="webster_gh_pat" type="text" class="masked-secret" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+          <button class="btn secondary small" type="button" onclick="saveGhCreds()">Save Connection</button>
+          <button class="btn mint small" id="testConnBtn" type="button" onclick="testGhConnection()">Test Connection</button>
+          <button class="btn danger small" type="button" onclick="clearGhCreds()">Clear Saved Token</button>
+          <button class="btn secondary small" type="button" onclick="loadLiveConfig()">Reload Live Config</button>
+          <span id="connStatus" style="font-size:.85rem; color:var(--mint); font-weight:600;"></span>
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="cfgFormspree">Formspree Endpoint URL (Direct Suggestions &amp; Mod Applications)</label>
+          <input id="cfgFormspree" type="url" placeholder="https://formspree.io/f/your-form-id" autocomplete="off" data-lpignore="true">
+        </div>
+      </section>
+
+      <!-- 2. Discord Live Stream & Featured YouTube -->
+      <section class="card">
+        <h2>2. Discord Live Stream &amp; Featured Video Spotlight</h2>
+        <p class="sub">Toggle the pulsing red <strong>LIVE ON DISCORD</strong> alert banner on your homepage and optionally embed a featured YouTube clip.</p>
+        <div class="row-3">
+          <div class="field" style="margin:0;">
+            <label for="liveActive">Discord Stream Status</label>
+            <select id="liveActive">
+              <option value="false">Offline (Banner Hidden)</option>
+              <option value="true">🔴 LIVE ON DISCORD! (Show Banner)</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="liveStreamer">Who's Streaming?</label>
+            <select id="liveStreamer">
+              <option value="@Cozy">@Cozy</option>
+              <option value="@GJ">@GJ</option>
+              <option value="@Cozy &amp; @GJ">@Cozy &amp; @GJ</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="liveChannelUrl">Discord Channel/Stage Link (Optional)</label>
+            <input id="liveChannelUrl" type="url" placeholder="Defaults to your Discord invite">
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:0;">
+          <div class="field" style="margin:0;">
+            <label for="liveActivity">Current Game or Stage Activity</label>
+            <input id="liveActivity" type="text" placeholder="e.g. Chilling in 🔊 chill and talk • Roblox &amp; Music">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="cfgFeaturedVideo">Featured YouTube Video URL (Optional)</label>
+            <input id="cfgFeaturedVideo" type="url" placeholder="https://www.youtube.com/watch?v=...">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Stream & Events Calendar Manager -->
+      <section class="card">
+        <h2>3. Stream &amp; Events Calendar Manager</h2>
+        <p class="sub">Add scheduled Discord streams, game nights, tournaments, and special events to the interactive homepage calendar.</p>
+        <div class="row-3">
+          <div class="field" style="margin:0;">
+            <label for="evTitle">Event Title</label>
+            <input id="evTitle" type="text" placeholder="e.g. Friday Roblox &amp; Chill">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="evCat">Category / Vibe</label>
+            <select id="evCat">
+              <option value="game">🎮 Game Night</option>
+              <option value="stream">📺 Cozy Stream</option>
+              <option value="event">🎉 Special Event</option>
+              <option value="tourney">🏆 Tournament</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="evHost">Host</label>
+            <select id="evHost">
+              <option value="@Cozy">@Cozy</option>
+              <option value="@GJ">@GJ</option>
+              <option value="@Cozy &amp; @GJ">@Cozy &amp; @GJ</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-3">
+          <div class="field" style="margin:0;">
+            <label for="evDate">Calendar Date</label>
+            <input id="evDate" type="date">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="evTime">Start Time</label>
+            <input id="evTime" type="time" value="19:00">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="evNotes">Channel / Notes</label>
+            <input id="evNotes" type="text" placeholder="e.g. Join 🎙️ GUYS EVENTS ARE HERE">
+          </div>
+        </div>
+        <button class="btn mint small" type="button" onclick="addCalendarEvent()">+ Add Event to Calendar</button>
+        <ul class="list" id="calAdminList"></ul>
+      </section>
+
+      <!-- 4. Main Countdown & Hero Settings -->
+      <section class="card">
+        <h2>4. Main Countdown Banner &amp; Hero Settings</h2>
+        <p class="sub">Configure the primary countdown bar (Weekly recurring or Specific calendar date) and your hero welcome text.</p>
+        <div class="row">
+          <div class="field" style="margin:0;">
+            <label for="cfgEventTitle">Countdown Banner Title</label>
+            <input id="cfgEventTitle" type="text" value="🎮 Next Community Game Night">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="cfgSchedMode">Countdown Schedule Mode</label>
+            <select id="cfgSchedMode" onchange="toggleScheduleInputs()">
+              <option value="weekly">Weekly Recurring Day &amp; Time</option>
+              <option value="specific">Specific Calendar Date &amp; Time</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-3" id="weeklySchedBox">
+          <div class="field" style="margin:0;">
+            <label for="cfgDay">Day of Week</label>
+            <select id="cfgDay">
+              <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
+              <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="cfgHour">Hour (0–23)</label>
+            <input id="cfgHour" type="number" min="0" max="23" value="19">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="cfgMinute">Minute (0–59)</label>
+            <input id="cfgMinute" type="number" min="0" max="59" value="0">
+          </div>
+        </div>
+        <div class="row" id="specificSchedBox" hidden>
+          <div class="field" style="margin:0;">
+            <label for="cfgSpecDate">Specific Date</label>
+            <input id="cfgSpecDate" type="date">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="cfgSpecTime">Specific Time</label>
+            <input id="cfgSpecTime" type="time" value="19:00">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field" style="margin:0;">
+            <label for="cfgInvite">Discord Invite Link</label>
+            <input id="cfgInvite" type="url" value="https://discord.gg/FnWvE38GE">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="cfgHeroTitle">Hero Headline (HTML &lt;span&gt; supported)</label>
+            <input id="cfgHeroTitle" type="text" value="Welcome to <span>The Webster Chill Place.</span>">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="cfgHeroSub">Hero Welcome Subtitle</label>
+          <textarea id="cfgHeroSub"></textarea>
+        </div>
+      </section>
+
+      <!-- 5. Member Hall of Fame / Chill Spotlight -->
+      <section class="card">
+        <h2>5. Member Hall of Fame &amp; Chill Spotlight</h2>
+        <p class="sub">Feature standout community members, event winners, or top artists with a badge, avatar upload, and shoutout.</p>
+        <div class="row-3">
+          <div class="field" style="margin:0;">
+            <label for="hofName">Member Name / Tag</label>
+            <input id="hofName" type="text" placeholder="e.g. @ChillLegend">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="hofBadge">Award / Badge</label>
+            <input id="hofBadge" type="text" placeholder="e.g. 🌟 Member of the Week">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="hofAvatarFile">Avatar Image (Optional, up to 25 MB)</label>
+            <input id="hofAvatarFile" type="file" accept="image/*">
+          </div>
+        </div>
+        <div class="field">
+          <label for="hofNote">Shoutout Note</label>
+          <input id="hofNote" type="text" placeholder="Why they earned the spotlight...">
+        </div>
+        <button class="btn secondary small" id="addHofBtn" type="button" onclick="addHallOfFame()">+ Add Spotlight Member</button>
+        <ul class="list" id="hofAdminList"></ul>
+      </section>
+
+      <!-- 6. Themes & Custom Color Studio -->
+      <section class="card">
+        <h2>6. Themes &amp; Custom Color Studio</h2>
+        <p class="sub">Pick one of 8 preset palettes or select Custom Colors to design your own theme.</p>
+        <div class="swatch-grid" id="swatchGrid"></div>
+        <div id="customColorBox" style="margin-top:10px; padding:14px; background:rgba(0,0,0,0.25); border:1px solid var(--border); border-radius:14px;" hidden>
+          <strong style="display:block; margin-bottom:10px; font-size:.9rem; color:var(--mint);">🎨 Custom Color Pickers</strong>
+          <div class="row-3" style="margin-bottom:0;">
+            <div class="field" style="margin:0;"><label for="ccBg">Background (--bg)</label><input id="ccBg" type="color" value="#0b0a14"></div>
+            <div class="field" style="margin:0;"><label for="ccPanel">Card Panel (--panel)</label><input id="ccPanel" type="color" value="#151326"></div>
+            <div class="field" style="margin:0;"><label for="ccInk">Main Text (--ink)</label><input id="ccInk" type="color" value="#f8f6ff"></div>
+            <div class="field" style="margin:0;"><label for="ccAccent">Primary Accent (--accent)</label><input id="ccAccent" type="color" value="#8b75ff"></div>
+            <div class="field" style="margin:0;"><label for="ccPink">Secondary Pink (--pink)</label><input id="ccPink" type="color" value="#ff7eb6"></div>
+            <div class="field" style="margin:0;"><label for="ccMint">Mint Highlight (--mint)</label><input id="ccMint" type="color" value="#6ee7b7"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Founders -->
+      <section class="card">
+        <h2>7. Founders (@Cozy &amp; @GJ) — Avatars &amp; Bios</h2>
+        <p class="sub">Upload profile pictures directly to <code>avatars/</code> in your repository and update founder bios.</p>
+        <div class="row" style="margin-bottom:0;">
+          <div class="sec-editor" style="margin:0;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+              <img id="prevCozy" class="avatar-preview" alt="@Cozy preview">
+              <div>
+                <strong>@Cozy Profile Picture</strong>
+                <div id="cozyAvStatus" style="font-size:.8rem; color:var(--muted);">Default emblem active</div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fileCozyAv">Upload New @Cozy Avatar (up to 25 MB)</label>
+              <input id="fileCozyAv" type="file" accept="image/*" onchange="uploadAvatar('cozy', this)">
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="cfgCozyBio">@Cozy Bio</label>
+              <textarea id="cfgCozyBio"></textarea>
+            </div>
+          </div>
+          <div class="sec-editor" style="margin:0;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+              <img id="prevGj" class="avatar-preview" style="border-color:var(--mint);" alt="@GJ preview">
+              <div>
+                <strong>@GJ Profile Picture</strong>
+                <div id="gjAvStatus" style="font-size:.8rem; color:var(--muted);">Default emblem active</div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fileGjAv">Upload New @GJ Avatar (up to 25 MB)</label>
+              <input id="fileGjAv" type="file" accept="image/*" onchange="uploadAvatar('gj', this)">
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="cfgGjBio">@GJ Bio</label>
+              <textarea id="cfgGjBio"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Custom Sections & Cards -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;">8. Custom Sections &amp; Cards Builder</h2>
+            <p class="sub" style="margin:4px 0 0;">Create, reorder, and edit custom sections and cards that auto-populate your homepage navbar and layout.</p>
+          </div>
+          <button class="btn mint small" type="button" onclick="addSection()">+ New Section</button>
+        </div>
+        <div id="sectionsContainer"></div>
+      </section>
+
+      <!-- 9. Public Downloads -->
+      <section class="card">
+        <h2>9. Public Downloads Manager</h2>
+        <p class="sub">Upload files directly to <code>downloads/</code> (up to 25 MB) or add external download links.</p>
+        <div class="row">
+          <div class="field" style="margin:0;">
+            <label for="newDlTitle">Download Title</label>
+            <input id="newDlTitle" type="text" placeholder="e.g. Server Texture Pack">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="newDlDesc">Description</label>
+            <input id="newDlDesc" type="text" placeholder="Short description of the file">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field" style="margin:0;">
+            <label for="newDlFile">Upload File from Device (up to 25 MB)</label>
+            <input id="newDlFile" type="file">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="newDlUrl">OR External Link URL</label>
+            <input id="newDlUrl" type="url" placeholder="https://...">
+          </div>
+        </div>
+        <button class="btn secondary small" id="addDlBtn" type="button" onclick="addDownloadItem()">+ Add to Downloads List</button>
+        <ul class="list" id="dlAdminList"></ul>
+      </section>
+
+      <div class="publish-bar">
+        <p class="status-msg" id="pubStatus">Ready to publish permanent changes.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <a class="btn secondary small" id="watchDeployLink" href="./index.html?deploying=1" hidden>Watch 45s Update on Live Site ↗</a>
+          <button class="btn mint" id="publishBtn" type="button" onclick="publishAll()">🚀 Publish Changes Live Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REQUIRED_ID = 'cozytable6553';
+    const REQUIRED_PIN = '201426';
+    const GH_TOKEN_KEY = 'webster-gh-token';
+    const GH_REPO_KEY = 'webster-gh-repo';
+    const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+
+    const THEME_PRESETS = [
+      { id: 'purple',  name: 'Cosmic Purple',    colors: ['#0b0a14', '#151326', '#8b75ff', '#ff7eb6', '#6ee7b7'] },
+      { id: 'sunset',  name: 'Cozy Sunset',      colors: ['#160c12', '#24131c', '#ff7b54', '#ffb26b', '#ffd56b'] },
+      { id: 'forest',  name: 'Emerald Forest',   colors: ['#08140f', '#10241b', '#34d399', '#a7f3d0', '#6ee7b7'] },
+      { id: 'ocean',   name: 'Deep Ocean',       colors: ['#07111d', '#0f2036', '#38bdf8', '#818cf8', '#2dd4bf'] },
+      { id: 'crimson', name: 'Crimson Cyber',    colors: ['#14080d', '#241019', '#f43f5e', '#fb7185', '#22d3ee'] },
+      { id: 'sakura',  name: 'Cherry Blossom',   colors: ['#1a0f17', '#291724', '#f472b6', '#fbcfe8', '#a7f3d0'] },
+      { id: 'gold',    name: 'Midnight Gold',    colors: ['#0f0e0a', '#1c1a12', '#eab308', '#f97316', '#4ade80'] },
+      { id: 'light',   name: 'Clean Light Mode', colors: ['#f4f6fb', '#ffffff', '#6366f1', '#ec4899', '#10b981'] },
+      { id: 'custom',  name: 'Custom Colors',    colors: ['#8b75ff', '#ff7eb6', '#6ee7b7', '#38bdf8', '#facc15'] }
+    ];
+
+    const DEFAULT_COZY_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#07070c" stroke="#38bdf8" stroke-width="3"/><text x="60" y="65" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="14" fill="#fff">COZY</text></svg>');
+    const DEFAULT_GJ_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#18202c" stroke="#4ade80" stroke-width="3"/><text x="60" y="66" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="22" fill="#4ade80">GJ</text></svg>');
+
+    let config = {
+      theme: 'purple',
+      customColors: { bg: '#0b0a14', panel: '#151326', ink: '#f8f6ff', accent: '#8b75ff', pink: '#ff7eb6', mint: '#6ee7b7' },
+      heroTitle: 'Welcome to <span>The Webster Chill Place.</span>',
+      heroSubtitle: 'A relaxed space to hang out, share art, play games, and meet new friends.',
+      inviteUrl: 'https://discord.gg/FnWvE38GE',
+      formspreeUrl: '',
+      eventTitle: '🎮 Next Community Game Night',
+      scheduleMode: 'weekly',
+      gameNightDay: 5,
+      gameNightHour: 19,
+      gameNightMinute: 0,
+      specificDate: '',
+      specificTime: '19:00',
+      cozyBio: "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
+      gjBio: '@gj06539',
+      cozyAvatar: '',
+      gjAvatar: '',
+      downloads: [],
+      customSections: [],
+      calendarEvents: [],
+      discordLive: { active: false, streamer: '@Cozy', activity: '', channelUrl: '' },
+      featuredVideoUrl: '',
+      hallOfFame: [],
+      lastPublishedAt: 0
+    };
+
+    function renderThemeSwatches() {
+      const grid = document.getElementById('swatchGrid');
+      grid.replaceChildren();
+      THEME_PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch-btn' + (config.theme === p.id ? ' active' : '');
+        const dots = p.colors.map(c => `<span style="background:${c}"></span>`).join('');
+        btn.innerHTML = `<div class="swatch-dots">${dots}</div><div class="swatch-name">${p.name}</div>`;
+        btn.onclick = () => {
+          config.theme = p.id;
+          renderThemeSwatches();
+          document.getElementById('customColorBox').hidden = p.id !== 'custom';
+        };
+        grid.appendChild(btn);
+      });
+      document.getElementById('customColorBox').hidden = config.theme !== 'custom';
+    }
+
+    function toggleScheduleInputs() {
+      const mode = document.getElementById('cfgSchedMode').value;
+      document.getElementById('weeklySchedBox').hidden = mode !== 'weekly';
+      document.getElementById('specificSchedBox').hidden = mode !== 'specific';
+    }
+
+    function unlockAdmin() {
+      const id = document.getElementById('loginId').value.trim().replace(/^@/, '').toLowerCase();
+      const pin = document.getElementById('loginPin').value.trim();
+      const err = document.getElementById('loginErr');
+      err.hidden = true;
+      if (id === REQUIRED_ID && pin === REQUIRED_PIN) {
+        document.getElementById('loginCard').hidden = true;
+        document.getElementById('adminApp').hidden = false;
+        const savedRepo = localStorage.getItem(GH_REPO_KEY);
+        const savedTok = localStorage.getItem(GH_TOKEN_KEY);
+        if (savedRepo) document.getElementById('ghRepo').value = savedRepo;
+        if (savedTok) {
+          document.getElementById('ghToken').value = savedTok;
+          document.getElementById('connStatus').textContent = '● Token loaded from browser';
+        }
+        renderThemeSwatches();
+        loadLiveConfig();
+      } else {
+        err.textContent = 'Incorrect Owner ID or PIN.';
+        err.hidden = false;
+      }
+    }
+
+    function saveGhCreds() {
+      const repo = document.getElementById('ghRepo').value.trim();
+      const tok = document.getElementById('ghToken').value.trim();
+      if (!repo || !tok) return alert('Enter both Repository and Token.');
+      localStorage.setItem(GH_REPO_KEY, repo);
+      localStorage.setItem(GH_TOKEN_KEY, tok);
+      document.getElementById('connStatus').style.color = 'var(--mint)';
+      document.getElementById('connStatus').textContent = '● Saved locally ✓';
+    }
+
+    function clearGhCreds() {
+      localStorage.removeItem(GH_TOKEN_KEY);
+      document.getElementById('ghToken').value = '';
+      document.getElementById('connStatus').style.color = 'var(--pink)';
+      document.getElementById('connStatus').textContent = '● Saved token cleared.';
+    }
+
+    async function testGhConnection() {
+      const repo = document.getElementById('ghRepo').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      const status = document.getElementById('connStatus');
+      const btn = document.getElementById('testConnBtn');
+      if (!repo || !token) {
+        status.style.color = 'var(--pink)';
+        status.textContent = 'Enter repository and token first.';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Testing...';
+      try {
+        const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' };
+        const res = await fetch(`https://api.github.com/repos/${repo}`, { cache: 'no-store', headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+        const cfgCheck = await fetch(`https://api.github.com/repos/${repo}/contents/site-config.json?ref=main`, { cache: 'no-store', headers });
+        if (!cfgCheck.ok && cfgCheck.status !== 404) throw new Error(`Contents check failed (${cfgCheck.status})`);
+        saveGhCreds();
+        status.style.color = 'var(--mint)';
+        status.textContent = `✅ Connected to ${data.full_name}`;
+      } catch (e) {
+        status.style.color = 'var(--pink)';
+        status.textContent = '❌ Connection failed: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Test Connection';
+      }
+    }
+
+    async function loadLiveConfig() {
+      try {
+        const res = await fetch('./site-config.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          config = { ...config, ...data };
+          if (!config.customColors) config.customColors = { bg: '#0b0a14', panel: '#151326', ink: '#f8f6ff', accent: '#8b75ff', pink: '#ff7eb6', mint: '#6ee7b7' };
+          if (!config.discordLive) config.discordLive = { active: false, streamer: '@Cozy', activity: '', channelUrl: '' };
+          if (!Array.isArray(config.downloads)) config.downloads = [];
+          if (!Array.isArray(config.customSections)) config.customSections = [];
+          if (!Array.isArray(config.calendarEvents)) config.calendarEvents = [];
+          if (!Array.isArray(config.hallOfFame)) config.hallOfFame = [];
+        }
+      } catch (e) {}
+      syncFormFromConfig();
+    }
+
+    function syncFormFromConfig() {
+      renderThemeSwatches();
+      document.getElementById('ccBg').value = config.customColors.bg || '#0b0a14';
+      document.getElementById('ccPanel').value = config.customColors.panel || '#151326';
+      document.getElementById('ccInk').value = config.customColors.ink || '#f8f6ff';
+      document.getElementById('ccAccent').value = config.customColors.accent || '#8b75ff';
+      document.getElementById('ccPink').value = config.customColors.pink || '#ff7eb6';
+      document.getElementById('ccMint').value = config.customColors.mint || '#6ee7b7';
+
+      document.getElementById('cfgFormspree').value = config.formspreeUrl || '';
+      document.getElementById('liveActive').value = String(Boolean(config.discordLive?.active));
+      document.getElementById('liveStreamer').value = config.discordLive?.streamer || '@Cozy';
+      document.getElementById('liveChannelUrl').value = config.discordLive?.channelUrl || '';
+      document.getElementById('liveActivity').value = config.discordLive?.activity || '';
+      document.getElementById('cfgFeaturedVideo').value = config.featuredVideoUrl || '';
+
+      document.getElementById('cfgEventTitle').value = config.eventTitle || '🎮 Next Community Game Night';
+      document.getElementById('cfgSchedMode').value = config.scheduleMode || 'weekly';
+      document.getElementById('cfgDay').value = String(config.gameNightDay ?? 5);
+      document.getElementById('cfgHour').value = Number(config.gameNightHour ?? 19);
+      document.getElementById('cfgMinute').value = Number(config.gameNightMinute ?? 0);
+      document.getElementById('cfgSpecDate').value = config.specificDate || '';
+      document.getElementById('cfgSpecTime').value = config.specificTime || '19:00';
+      toggleScheduleInputs();
+
+      document.getElementById('cfgInvite').value = config.inviteUrl || 'https://discord.gg/FnWvE38GE';
+      document.getElementById('cfgHeroTitle').value = config.heroTitle || '';
+      document.getElementById('cfgHeroSub').value = config.heroSubtitle || '';
+
+      document.getElementById('cfgCozyBio').value = config.cozyBio || '';
+      document.getElementById('cfgGjBio').value = config.gjBio || '';
+      document.getElementById('prevCozy').src = config.cozyAvatar || DEFAULT_COZY_SVG;
+      document.getElementById('prevGj').src = config.gjAvatar || DEFAULT_GJ_SVG;
+      document.getElementById('cozyAvStatus').textContent = config.cozyAvatar ? 'Custom uploaded avatar active' : 'Default emblem active';
+      document.getElementById('gjAvStatus').textContent = config.gjAvatar ? 'Custom uploaded avatar active' : 'Default emblem active';
+
+      renderCalAdminList();
+      renderHofAdminList();
+      renderSectionsAdmin();
+      renderDlAdminList();
+    }
+
+    function addCalendarEvent() {
+      const title = document.getElementById('evTitle').value.trim();
+      const category = document.getElementById('evCat').value;
+      const host = document.getElementById('evHost').value;
+      const date = document.getElementById('evDate').value;
+      const time = document.getElementById('evTime').value;
+      const notes = document.getElementById('evNotes').value.trim();
+      if (!title || !date) return alert('Enter both an Event Title and Calendar Date.');
+      config.calendarEvents.push({ id: 'ev-' + Date.now(), title, category, host, date, time, notes });
+      config.calendarEvents.sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('evTitle').value = '';
+      document.getElementById('evNotes').value = '';
+      renderCalAdminList();
+    }
+
+    function renderCalAdminList() {
+      const ul = document.getElementById('calAdminList');
+      ul.replaceChildren();
+      config.calendarEvents.forEach((ev, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<div><strong>${ev.date} ${ev.time || ''} — ${ev.title}</strong> (${ev.host})<div style="font-size:.8rem;color:var(--muted);">${ev.notes || ''}</div></div>`;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn danger small';
+        del.textContent = 'Remove';
+        del.onclick = () => { config.calendarEvents.splice(i, 1); renderCalAdminList(); };
+        li.appendChild(del);
+        ul.appendChild(li);
+      });
+    }
+
+    async function addHallOfFame() {
+      const name = document.getElementById('hofName').value.trim();
+      const badge = document.getElementById('hofBadge').value.trim() || '🌟 Chill Spotlight';
+      const note = document.getElementById('hofNote').value.trim();
+      const fileInput = document.getElementById('hofAvatarFile');
+      const btn = document.getElementById('addHofBtn');
+      if (!name) return alert('Enter a Member Name or Tag.');
+
+      let avatarUrl = '';
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        if (file.size > MAX_UPLOAD_BYTES) return alert('Image exceeds 25 MB limit.');
+        btn.disabled = true;
+        btn.textContent = 'Uploading avatar...';
+        try {
+          const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+          const b64 = await fileToBase64(file);
+          await ghPutFile(`avatars/hof-${safeName}`, b64, `Upload Hall of Fame avatar for ${name}`);
+          avatarUrl = `./avatars/hof-${safeName}`;
+        } catch (e) {
+          alert('Upload failed: ' + e.message);
+          btn.disabled = false;
+          btn.textContent = '+ Add Spotlight Member';
+          return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '+ Add Spotlight Member';
+        }
+      }
+      config.hallOfFame.push({ name, badge, note, avatar: avatarUrl });
+      document.getElementById('hofName').value = '';
+      document.getElementById('hofBadge').value = '';
+      document.getElementById('hofNote').value = '';
+      fileInput.value = '';
+      renderHofAdminList();
+    }
+
+    function renderHofAdminList() {
+      const ul = document.getElementById('hofAdminList');
+      ul.replaceChildren();
+      config.hallOfFame.forEach((m, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<div><strong>${m.name}</strong> — <span style="color:var(--mint);">${m.badge}</span><div style="font-size:.8rem;color:var(--muted);">${m.note || ''}</div></div>`;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn danger small';
+        del.textContent = 'Remove';
+        del.onclick = () => { config.hallOfFame.splice(i, 1); renderHofAdminList(); };
+        li.appendChild(del);
+        ul.appendChild(li);
+      });
+    }
+
+    function addSection() {
+      config.customSections.push({
+        id: 'sec-' + Date.now(),
+        title: 'New Section',
+        subtitle: '',
+        columns: 3,
+        cards: [{ icon: '✨', title: 'New Card', text: 'Card details here.', btnText: '', btnUrl: '' }]
+      });
+      renderSectionsAdmin();
+    }
+
+    function renderSectionsAdmin() {
+      const root = document.getElementById('sectionsContainer');
+      root.replaceChildren();
+      config.customSections.forEach((sec, sIdx) => {
+        const box = document.createElement('div');
+        box.className = 'sec-editor';
+        box.innerHTML = `
+          <div class="sec-head">
+            <strong>Section #${sIdx + 1}: ${sec.title}</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn secondary small" type="button" onclick="moveSection(${sIdx}, -1)">↑</button>
+              <button class="btn secondary small" type="button" onclick="moveSection(${sIdx}, 1)">↓</button>
+              <button class="btn danger small" type="button" onclick="config.customSections.splice(${sIdx},1); renderSectionsAdmin();">Delete Section</button>
+            </div>
+          </div>
+          <div class="row-3">
+            <div class="field" style="margin:0;"><label>Section Title</label><input type="text" value="${sec.title.replace(/"/g,'&quot;')}" oninput="config.customSections[${sIdx}].title=this.value"></div>
+            <div class="field" style="margin:0;"><label>Subtitle</label><input type="text" value="${(sec.subtitle||'').replace(/"/g,'&quot;')}" oninput="config.customSections[${sIdx}].subtitle=this.value"></div>
+            <div class="field" style="margin:0;"><label>Columns</label>
+              <select onchange="config.customSections[${sIdx}].columns=Number(this.value)">
+                <option value="1" ${sec.columns===1?'selected':''}>1 Column</option>
+                <option value="2" ${sec.columns===2?'selected':''}>2 Columns</option>
+                <option value="3" ${sec.columns===3?'selected':''}>3 Columns</option>
+              </select>
+            </div>
+          </div>
+          <div id="cards-${sIdx}" style="margin-top:10px; display:grid; gap:8px;"></div>
+          <button class="btn secondary small" type="button" style="margin-top:10px;" onclick="config.customSections[${sIdx}].cards.push({icon:'✨',title:'Card',text:'',btnText:'',btnUrl:''}); renderSectionsAdmin();">+ Add Card</button>`;
+        root.appendChild(box);
+
+        const cardsBox = box.querySelector(`#cards-${sIdx}`);
+        (sec.cards || []).forEach((c, cIdx) => {
+          const crow = document.createElement('div');
+          crow.style.cssText = 'background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:12px; padding:10px;';
+          crow.innerHTML = `
+            <div class="row-3" style="margin-bottom:8px;">
+              <input type="text" placeholder="Icon" value="${(c.icon||'').replace(/"/g,'&quot;')}" oninput="config.customSections[${sIdx}].cards[${cIdx}].icon=this.value">
+              <input type="text" placeholder="Card Title" value="${(c.title||'').replace(/"/g,'&quot;')}" oninput="config.customSections[${sIdx}].cards[${cIdx}].title=this.value">
+              <button class="btn danger small" type="button" onclick="config.customSections[${sIdx}].cards.splice(${cIdx},1); renderSectionsAdmin();">Remove Card</button>
+            </div>
+            <div class="row-3" style="margin-bottom:0;">
+              <input type="text" placeholder="Card Text" value="${(c.text||'').replace(/"/g,'&quot;')}" oninput="config.customSections[${sIdx}].cards[${cIdx}].text=this.value">
+              <input type="text" placeholder="Button Label (optional)" value="${(c.btnText||'').replace(/"/g,'&quot;')}" oninput="config.customSections[${sIdx}].cards[${cIdx}].btnText=this.value">
+              <input type="url" placeholder="Button URL (optional)" value="${(c.btnUrl||'').replace(/"/g,'&quot;')}" oninput="config.customSections[${sIdx}].cards[${cIdx}].btnUrl=this.value">
+            </div>`;
+          cardsBox.appendChild(crow);
+        });
+      });
+    }
+
+    function moveSection(idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= config.customSections.length) return;
+      const tmp = config.customSections[idx];
+      config.customSections[idx] = config.customSections[next];
+      config.customSections[next] = tmp;
+      renderSectionsAdmin();
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result.split(',')[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function ghPutFile(path, base64Content, message) {
+      const repo = document.getElementById('ghRepo').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !token) throw new Error('Enter your GitHub Repository and Token first.');
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      let sha = undefined;
+      const getRes = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=main`, { cache: 'no-store', headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+      const body = { message, content: base64Content, branch: 'main' };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+        method: 'PUT', headers, body: JSON.stringify(body)
+      });
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub API error (${putRes.status})`);
+      }
+    }
+
+    async function uploadAvatar(who, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > MAX_UPLOAD_BYTES) return alert('Avatar exceeds 25 MB limit.');
+      const statusEl = document.getElementById(who === 'cozy' ? 'cozyAvStatus' : 'gjAvStatus');
+      statusEl.textContent = 'Uploading to avatars/...';
+      try {
+        const ext = (file.name.split('.').pop() || 'png').replace(/[^a-zA-Z0-9]/g, '');
+        const relPath = `avatars/${who}-avatar-${Date.now()}.${ext}`;
+        const b64 = await fileToBase64(file);
+        await ghPutFile(relPath, b64, `Update @${who} avatar`);
+        if (who === 'cozy') {
+          config.cozyAvatar = './' + relPath;
+          document.getElementById('prevCozy').src = URL.createObjectURL(file);
+        } else {
+          config.gjAvatar = './' + relPath;
+          document.getElementById('prevGj').src = URL.createObjectURL(file);
+        }
+        statusEl.textContent = 'Uploaded! Click Publish Changes Live Now to save.';
+      } catch (e) {
+        statusEl.textContent = 'Upload failed: ' + e.message;
+      }
+    }
+
+    async function addDownloadItem() {
+      const title = document.getElementById('newDlTitle').value.trim();
+      const desc = document.getElementById('newDlDesc').value.trim();
+      const fileInput = document.getElementById('newDlFile');
+      const extUrl = document.getElementById('newDlUrl').value.trim();
+      const btn = document.getElementById('addDlBtn');
+      if (!title) return alert('Enter a Download Title.');
+
+      btn.disabled = true;
+      btn.textContent = 'Uploading...';
+      try {
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          if (file.size > MAX_UPLOAD_BYTES) throw new Error('File exceeds 25 MB limit.');
+          const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+          const b64 = await fileToBase64(file);
+          await ghPutFile(`downloads/${safeName}`, b64, `Upload download ${file.name}`);
+          config.downloads.push({ title, desc, fileName: file.name, href: `./downloads/${safeName}` });
+        } else if (extUrl) {
+          config.downloads.push({ title, desc, fileName: '', href: extUrl });
+        } else {
+          throw new Error('Select a file or enter an external link URL.');
+        }
+        document.getElementById('newDlTitle').value = '';
+        document.getElementById('newDlDesc').value = '';
+        document.getElementById('newDlUrl').value = '';
+        fileInput.value = '';
+        renderDlAdminList();
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Add to Downloads List';
+      }
+    }
+
+    function renderDlAdminList() {
+      const ul = document.getElementById('dlAdminList');
+      ul.replaceChildren();
+      config.downloads.forEach((d, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<div><strong>${d.title}</strong> — <span style="color:var(--muted);">${d.fileName || d.href}</span></div>`;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn danger small';
+        del.textContent = 'Remove';
+        del.onclick = () => { config.downloads.splice(i, 1); renderDlAdminList(); };
+        li.appendChild(del);
+        ul.appendChild(li);
+      });
+    }
+
+    async function publishAll() {
+      const btn = document.getElementById('publishBtn');
+      const status = document.getElementById('pubStatus');
+      btn.disabled = true;
+      status.style.color = 'var(--muted)';
+      status.textContent = 'Publishing site-config.json to GitHub...';
+
+      try {
+        config.customColors = {
+          bg: document.getElementById('ccBg').value,
+          panel: document.getElementById('ccPanel').value,
+          ink: document.getElementById('ccInk').value,
+          accent: document.getElementById('ccAccent').value,
+          pink: document.getElementById('ccPink').value,
+          mint: document.getElementById('ccMint').value
+        };
+        config.formspreeUrl = document.getElementById('cfgFormspree').value.trim();
+        config.discordLive = {
+          active: document.getElementById('liveActive').value === 'true',
+          streamer: document.getElementById('liveStreamer').value,
+          channelUrl: document.getElementById('liveChannelUrl').value.trim(),
+          activity: document.getElementById('liveActivity').value.trim()
+        };
+        config.featuredVideoUrl = document.getElementById('cfgFeaturedVideo').value.trim();
+        config.eventTitle = document.getElementById('cfgEventTitle').value.trim() || '🎮 Next Community Game Night';
+        config.scheduleMode = document.getElementById('cfgSchedMode').value;
+        config.gameNightDay = Number(document.getElementById('cfgDay').value);
+        config.gameNightHour = Number(document.getElementById('cfgHour').value);
+        config.gameNightMinute = Number(document.getElementById('cfgMinute').value);
+        config.specificDate = document.getElementById('cfgSpecDate').value;
+        config.specificTime = document.getElementById('cfgSpecTime').value;
+        config.inviteUrl = document.getElementById('cfgInvite').value.trim() || 'https://discord.gg/FnWvE38GE';
+        config.heroTitle = document.getElementById('cfgHeroTitle').value;
+        config.heroSubtitle = document.getElementById('cfgHeroSub').value;
+        config.cozyBio = document.getElementById('cfgCozyBio').value;
+        config.gjBio = document.getElementById('cfgGjBio').value;
+        config.lastPublishedAt = Date.now();
+
+        const jsonStr = JSON.stringify(config, null, 2);
+        const utf8B64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        await ghPutFile('site-config.json', utf8B64, 'Update site-config.json via Owner Admin');
+
+        localStorage.setItem('webster-deploy-ts', String(config.lastPublishedAt));
+        status.style.color = 'var(--mint)';
+        status.textContent = '✅ Published to GitHub! Open Live Site to watch the 45s update timer.';
+        document.getElementById('watchDeployLink').hidden = false;
+      } catch (e) {
+        status.style.color = 'var(--pink)';
+        status.textContent = '❌ Publish failed: ' + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
