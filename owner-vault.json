@@ -2,7 +2,7 @@
   "v": 1,
   "alg": "AES-GCM-PBKDF2-SHA256",
   "iterations": 150000,
-  "salt": "Idh7n65Z855KopwAsE1qPA==",
-  "iv": "1nC1NZSPec7G8ZUm",
-  "ciphertext": "X1JPFvdD5m1g/0CwyH1ciejLIVTbpdPtBo+GjjoFrXQMSnjYthpId1ZwBWIs4nFwoVsdGHFYhw=="
+  "salt": "aL0CggzxLYuRF89eX/N1Sw==",
+  "iv": "NNYy4hkMYJUg8qRp",
+  "ciphertext": "dBFlzUEi50W899AAaO/zSjZQLubqtZZv19piQRhbhhoxkwRlxGvFq+7Ta3CzHhfNqHOvEe83KTg="
 }
