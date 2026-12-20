@@ -20,16 +20,16 @@
   "specificDate": "",
   "specificTime": "19:00",
   "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
-  "gjBio": "Bieh @gj06539",
+  "gjBio": "Bleh @gj06539",
   "cozyAvatar": "./avatars/cozy-avatar-1797203309250.png",
   "gjAvatar": "./avatars/gj-avatar-1797203724745.png",
   "discordLive": {
     "active": false,
-    "platform": "custom",
+    "platform": "discord",
     "host": "@Cozy",
     "title": "",
     "url": "",
-    "embed": true
+    "embed": false
   },
   "calendarEvents": [
     {
@@ -40,15 +40,6 @@
       "time": "19:00",
       "host": "@Cozy",
       "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
-    },
-    {
-      "id": "ev-1797793969157",
-      "title": "ADDED NEW SECURITY",
-      "category": "event",
-      "host": "@Cozy",
-      "date": "2026-12-20",
-      "time": "14:12",
-      "note": "HA HA THX TO ME"
     }
   ],
   "hallOfFame": [
@@ -169,6 +160,6 @@
       ]
     }
   ],
-  "lastPublishedAt": 1797793970837,
+  "lastPublishedAt": 1797794808175,
   "featuredVideoUrl": ""
 }
