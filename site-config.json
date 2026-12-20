@@ -25,11 +25,11 @@
   "gjAvatar": "./avatars/gj-avatar-1797203724745.png",
   "discordLive": {
     "active": false,
-    "platform": "discord",
+    "platform": "custom",
     "host": "@Cozy",
     "title": "",
     "url": "",
-    "embed": false
+    "embed": true
   },
   "calendarEvents": [
     {
@@ -40,6 +40,15 @@
       "time": "19:00",
       "host": "@Cozy",
       "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
+    },
+    {
+      "id": "ev-1797793969157",
+      "title": "ADDED NEW SECURITY",
+      "category": "event",
+      "host": "@Cozy",
+      "date": "2026-12-20",
+      "time": "14:12",
+      "note": "HA HA THX TO ME"
     }
   ],
   "hallOfFame": [
@@ -160,6 +169,6 @@
       ]
     }
   ],
-  "lastPublishedAt": 1797793796248,
+  "lastPublishedAt": 1797793970837,
   "featuredVideoUrl": ""
 }
