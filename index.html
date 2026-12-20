@@ -81,12 +81,18 @@
     .live-banner {
       margin-top: 20px;
       background: linear-gradient(90deg, rgba(239,68,68,0.22), rgba(88,101,242,0.25));
-      border: 1px solid rgba(239,68,68,0.6);
-      border-radius: 20px;
-      padding: 16px 22px;
+      border: 1px solid rgba(239,68,68,0.65);
+      border-radius: 22px;
+      padding: 18px 22px;
+    }
+    .live-banner-top {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
     }
     .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; display: inline-block; margin-right: 8px; animation: pulseLive 1.4s infinite; }
+    .platform-pill {
+      display: inline-block; font-size: .74rem; font-weight: 800; padding: 3px 10px;
+      border-radius: 999px; background: rgba(255,255,255,0.12); color: #fff; margin-left: 8px; text-transform: uppercase;
+    }
 
     .hero { padding: 48px 0 32px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
     .badge {
@@ -148,7 +154,7 @@
     .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
     .card p { margin: 0; color: var(--muted); font-size: .92rem; }
 
-    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: #000; margin-top: 12px; }
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: #000; margin-top: 14px; }
     .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
     .cal-layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; }
@@ -239,14 +245,22 @@
       </div>
     </nav>
 
-    <div class="live-banner" id="discordLiveBanner" hidden>
-      <div>
-        <div style="font-weight:800; font-size:1.05rem;"><span class="live-dot"></span><span id="liveStreamerName">@Cozy</span> IS LIVE ON DISCORD!</div>
-        <div id="liveActivityText" style="color:var(--muted); font-size:.9rem; margin-top:2px;">Hanging out in voice &amp; streaming now</div>
+    <div class="live-banner" id="liveStreamBanner" hidden>
+      <div class="live-banner-top">
+        <div>
+          <div style="font-weight:800; font-size:1.08rem;">
+            <span class="live-dot"></span><span id="liveStreamerName">@Cozy</span> IS LIVE!
+            <span class="platform-pill" id="livePlatformBadge">Discord</span>
+          </div>
+          <div id="liveActivityText" style="color:var(--ink); opacity:.9; font-size:.94rem; margin-top:4px;">Hanging out &amp; streaming now!</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button class="btn secondary small" type="button" onclick="launchConfetti()">🎉 Hype!</button>
+          <a class="btn live small" id="liveJoinBtn" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener noreferrer">📺 Watch Live Stream ↗</a>
+        </div>
       </div>
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <button class="btn secondary small" type="button" onclick="launchConfetti()">🎉 Hype!</button>
-        <a class="btn live small" id="liveJoinBtn" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener noreferrer">🎧 Jump Into Discord Stream ↗</a>
+      <div class="video-wrap" id="liveEmbedWrap" hidden>
+        <iframe id="liveEmbedFrame" allowfullscreen allow="autoplay; encrypted-media"></iframe>
       </div>
     </div>
 
@@ -307,7 +321,7 @@
         </div>
       </div>
       <div class="card">
-        <div class="video-wrap"><iframe id="featuredVideoFrame" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video-wrap" style="margin-top:0;"><iframe id="featuredVideoFrame" allowfullscreen loading="lazy"></iframe></div>
       </div>
     </section>
 
@@ -315,7 +329,7 @@
       <div class="section-head">
         <div>
           <h2>📅 Stream &amp; Events Calendar</h2>
-          <p class="lead">Click any date to inspect scheduled Discord streams, game nights, and special events.</p>
+          <p class="lead">Click any date to inspect scheduled streams, game nights, and special events.</p>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn secondary small" type="button" onclick="shiftMonth(-1)">← Prev</button>
@@ -485,7 +499,7 @@
       downloads: [],
       customSections: [],
       calendarEvents: [],
-      discordLive: { active: false, streamer: '@Cozy', activity: 'Chilling & streaming on Discord!', channelUrl: '' },
+      discordLive: { active: false, platform: 'Discord', streamer: '@Cozy', activity: 'Chilling & streaming now!', channelUrl: '', embedPlayer: false },
       featuredVideoUrl: '',
       hallOfFame: [],
       lastPublishedAt: 0
@@ -563,29 +577,54 @@
       document.getElementById('deployBanner').hidden = true;
     }
 
-    function parseYoutubeEmbed(url) {
+    function parseStreamEmbed(url) {
       if (!url) return '';
-      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
-      return m ? 'https://www.youtube.com/embed/' + m[1] : '';
+      const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+      if (yt) return 'https://www.youtube.com/embed/' + yt[1];
+      const tw = url.match(/twitch\.tv\/([A-Za-z0-9_]+)/i);
+      if (tw) return 'https://player.twitch.tv/?channel=' + tw[1] + '&parent=' + location.hostname;
+      return '';
     }
 
-    function renderDiscordLiveAndVideo() {
+    function renderLiveAndVideo() {
       const live = cfg.discordLive || {};
-      const banner = document.getElementById('discordLiveBanner');
+      const banner = document.getElementById('liveStreamBanner');
+      const embedWrap = document.getElementById('liveEmbedWrap');
+      const embedFrame = document.getElementById('liveEmbedFrame');
+
       if (live.active) {
         banner.hidden = false;
+        const plat = (live.platform || 'Discord').trim();
+        const platIcons = { Discord: '🎧', YouTube: '▶️', Twitch: '💜', Custom: '📡' };
+        const icon = platIcons[plat] || '📡';
+
         document.getElementById('liveStreamerName').textContent = live.streamer || '@Cozy';
-        document.getElementById('liveActivityText').textContent = live.activity || 'Streaming live on Discord right now!';
-        document.getElementById('liveJoinBtn').href = live.channelUrl || cfg.inviteUrl || 'https://discord.gg/FnWvE38GE';
+        document.getElementById('livePlatformBadge').textContent = `${icon} ${plat}`;
+        document.getElementById('liveActivityText').textContent = live.activity || `Streaming live on ${plat} right now!`;
+
+        const joinBtn = document.getElementById('liveJoinBtn');
+        joinBtn.href = live.channelUrl || cfg.inviteUrl || 'https://discord.gg/FnWvE38GE';
+        joinBtn.textContent = plat === 'Discord' ? '🎧 Jump Into Discord Stream ↗' : `📺 Watch on ${plat} ↗`;
+
+        const liveEmbed = live.embedPlayer ? parseStreamEmbed(live.channelUrl) : '';
+        if (liveEmbed) {
+          embedWrap.hidden = false;
+          embedFrame.src = liveEmbed;
+        } else {
+          embedWrap.hidden = true;
+          embedFrame.src = '';
+        }
       } else {
         banner.hidden = true;
+        embedWrap.hidden = true;
+        embedFrame.src = '';
       }
 
-      const embedUrl = parseYoutubeEmbed(cfg.featuredVideoUrl);
+      const featEmbed = parseStreamEmbed(cfg.featuredVideoUrl);
       const vidSec = document.getElementById('featuredVideoSection');
-      if (embedUrl) {
+      if (featEmbed) {
         vidSec.hidden = false;
-        document.getElementById('featuredVideoFrame').src = embedUrl;
+        document.getElementById('featuredVideoFrame').src = featEmbed;
       } else {
         vidSec.hidden = true;
       }
@@ -865,7 +904,7 @@
       document.getElementById('cozyBioText').textContent = cfg.cozyBio || '';
       document.getElementById('gjBioText').textContent = cfg.gjBio || '';
 
-      renderDiscordLiveAndVideo();
+      renderLiveAndVideo();
       renderCalendar();
       renderHallOfFame();
       renderDynamicSections();
