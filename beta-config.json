@@ -1,5 +1,5 @@
 {
-  "theme": "arctic-frost",
+  "theme": "ocean-breeze",
   "heroTitle": "Welcome to The Webster Chill Place.",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
   "discordInvite": "https://discord.gg/FnWvE38GE",
@@ -29,15 +29,6 @@
       "time": "19:00",
       "host": "@Cozy",
       "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
-    },
-    {
-      "id": "ev-1797897049515",
-      "title": "SUPRISE (also Christmas)",
-      "category": "🎉 Special Event",
-      "host": "@Cozy",
-      "date": "2026-12-24",
-      "time": "06:00",
-      "notes": "idk just me"
     }
   ],
   "hallOfFame": [
@@ -197,6 +188,6 @@
     "url": "",
     "embed": false
   },
-  "lastPublishedAt": 1797897071706,
+  "lastPublishedAt": 1797897101053,
   "featuredVideoUrl": ""
 }
