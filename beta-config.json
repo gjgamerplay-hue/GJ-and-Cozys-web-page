@@ -1,0 +1,202 @@
+{
+  "theme": "ocean-breeze",
+  "heroTitle": "Welcome to The Webster Chill Place.",
+  "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
+  "discordInvite": "https://discord.gg/FnWvE38GE",
+  "youtubeUrl": "https://www.youtube.com/@gjgamerplay7287",
+  "liveStream": {
+    "active": false,
+    "platform": "discord",
+    "streamer": "@Cozy & @GJ",
+    "title": "",
+    "url": "https://discord.gg/FnWvE38GE",
+    "embedPlayer": false
+  },
+  "countdown": {
+    "mode": "weekly",
+    "eventTitle": "Weekend Chill Stream & Game Night",
+    "weeklyDay": 6,
+    "weeklyTime": "18:00",
+    "specificDate": "",
+    "specificTime": "18:00"
+  },
+  "calendarEvents": [
+    {
+      "id": "ev-1797705261966",
+      "title": "DISCORD STREAM",
+      "category": "special",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "host": "@Cozy",
+      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
+    },
+    {
+      "id": "ev-1797897049515",
+      "title": "SUPRISE (also Christmas)",
+      "category": "🎉 Special Event",
+      "host": "@Cozy",
+      "date": "2026-12-24",
+      "time": "06:00",
+      "notes": "idk just me"
+    }
+  ],
+  "hallOfFame": [
+    {
+      "name": "@addi",
+      "badge": "🏆🥳NEW MEMBER🥳🏆",
+      "note": "Welcome to the discord",
+      "avatar": "./avatars/hof-1797729841941-Screenshot_2026-12-19_at_8.22.07_PM.png"
+    }
+  ],
+  "owners": {
+    "cozy": {
+      "avatar": "",
+      "bio": "Co-owner & chill community host."
+    },
+    "gj": {
+      "avatar": "",
+      "bio": "Co-owner & YouTube creator (@gjgamerplay7287)."
+    }
+  },
+  "downloads": [
+    {
+      "title": "Server Welcome Guide",
+      "desc": "Starter info, rules, and channel overview for new members.",
+      "fileName": "Webster-Guide.txt",
+      "href": "data:text/plain;charset=utf-8,Welcome%20to%20The%20Webster%20Chill%20Place!%0AOwned%20by%20%40Cozy%20and%20%40GJ%0ADiscord%3A%20https%3A%2F%2Fdiscord.gg%2FFnWvE38GE"
+    },
+    {
+      "title": "Cozy Jukebox",
+      "desc": "message cozy to get a tutorial video",
+      "fileName": "Tetris.hta",
+      "href": "./downloads/1797204348231-Tetris.hta"
+    },
+    {
+      "title": "Theme for COZY Jukebox",
+      "desc": "put this in the same folder with it",
+      "fileName": "WEBSTER.theme",
+      "href": "./downloads/1797219156307-WEBSTER.theme"
+    }
+  ],
+  "customSections": [
+    {
+      "id": "sec-rules",
+      "title": "Server Rules & Info",
+      "subtitle": "Keep the community welcoming for everyone.",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "🤝",
+          "title": "Be Kind",
+          "text": "Respect all members and avoid drama or harassment.",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "🚫",
+          "title": "No Spam",
+          "text": "Keep channels clean and use designated promo threads.",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "✨",
+          "title": "Stay Chill",
+          "text": "Have fun and help welcome new members to the crew.",
+          "btnText": "Join Discord",
+          "btnUrl": "https://discord.gg/FnWvE38GE"
+        }
+      ]
+    },
+    {
+      "id": "sec-1797203743427",
+      "title": "REMEMBER THESE",
+      "subtitle": "things to remember",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "📌",
+          "title": "DONT ASK TO JOIN",
+          "text": "We only join people when we say it.",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "📌",
+          "title": "DONT SHARE YOUR INFO",
+          "text": "We will never ask for your real name only your game name",
+          "btnText": "",
+          "btnUrl": ""
+        },
+        {
+          "icon": "📌",
+          "title": "IDK",
+          "text": "Dont be mean ok",
+          "btnText": "",
+          "btnUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "sec-1797286152156",
+      "title": "Media Platforms ",
+      "subtitle": "Just youtube so far",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "✨",
+          "title": "Youtube",
+          "text": "Watch the youtube channel!",
+          "btnText": "Youtube",
+          "btnUrl": "https://www.youtube.com/@gjgamerplay7287"
+        }
+      ]
+    },
+    {
+      "id": "sec-1797278462072",
+      "title": "Forms",
+      "subtitle": "Just forms",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "✨",
+          "title": "Forms 1",
+          "text": "Form to be developer",
+          "btnText": "Click for form",
+          "btnUrl": "https://forms.gle/tW5pwsNLwwKFvdw29"
+        }
+      ]
+    }
+  ],
+  "customColors": {
+    "bg": "#1baada",
+    "panel": "#88a9dd",
+    "ink": "#5f3ddb",
+    "accent": "#75fdff",
+    "pink": "#8880ff",
+    "mint": "#cd6ee7"
+  },
+  "inviteUrl": "https://discord.gg/FnWvE38GE",
+  "formspreeUrl": "",
+  "eventTitle": "Next Community Game Night",
+  "scheduleMode": "weekly",
+  "gameNightDay": 5,
+  "gameNightHour": 18,
+  "gameNightMinute": 0,
+  "specificDate": "",
+  "specificTime": "19:00",
+  "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
+  "gjBio": "Bleh @gj06539",
+  "cozyAvatar": "./avatars/cozy-avatar-1797203309250.png",
+  "gjAvatar": "./avatars/gj-avatar-1797203724745.png",
+  "discordLive": {
+    "active": false,
+    "platform": "discord",
+    "host": "@Cozy",
+    "title": "",
+    "url": "",
+    "embed": false
+  },
+  "lastPublishedAt": 1797897053483,
+  "featuredVideoUrl": ""
+}
