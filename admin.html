@@ -110,14 +110,14 @@
     <div class="topbar">
       <h1>THE WEBSTER <span id="portalTitle">ADMIN PORTAL</span></h1>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn secondary small" id="modeToggleBtn" type="button" onclick="toggleAdminMode()" hidden>⚡ Switch to Quick Mode</button>
+        <button class="btn danger small" id="lockBtn" type="button" onclick="lockAdmin()" hidden>🔒 Lock</button>
         <a class="btn secondary small" href="./index.html">← View Live Site</a>
       </div>
     </div>
 
     <section class="card" id="loginCard">
       <h2>🔒 Owner Authentication</h2>
-      <p class="sub">Enter your Owner credentials to manage the live website.</p>
+      <p class="sub">Enter your Owner ID and Password to unlock the portal.</p>
       <form autocomplete="off" onsubmit="event.preventDefault(); unlockAdmin();">
         <div class="row">
           <div class="field" style="margin:0;">
@@ -125,11 +125,11 @@
             <input id="loginId" name="webster_owner_id" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
           </div>
           <div class="field" style="margin:0;">
-            <label for="loginPin">Owner PIN / Quick Passcode</label>
+            <label for="loginPin">Password / PIN</label>
             <input id="loginPin" name="webster_owner_pin" type="text" class="masked-secret" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
           </div>
         </div>
-        <button class="btn" type="submit">Unlock Admin Portal</button>
+        <button class="btn" type="submit">Unlock Portal</button>
       </form>
       <p id="loginErr" style="color:var(--pink); font-weight:600; margin:10px 0 0;" hidden></p>
     </section>
@@ -146,7 +146,7 @@
           </div>
           <div style="display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap;">
             <button class="btn mint small" id="unlockVaultBtn" type="button" onclick="unlockVaultFromRepo()">🔓 Unlock from Repo</button>
-            <button class="btn secondary small" id="saveVaultBtn" type="button" onclick="encryptVaultToRepo()">🔒 Save Encrypted Vault</button>
+            <button class="btn secondary small full-only" id="saveVaultBtn" type="button" onclick="encryptVaultToRepo()">🔒 Save Encrypted Vault</button>
           </div>
         </div>
         <div class="row full-only">
@@ -337,7 +337,7 @@
         </div>
       </section>
 
-      <!-- 6. FULL-MODE ONLY: HALL OF FAME, FOUNDERS, SECTIONS, DOWNLOADS, FORMSPREE -->
+      <!-- 6. ADVANCED MODE ONLY: HALL OF FAME, FOUNDERS, SECTIONS, DOWNLOADS, FORMSPREE -->
       <div class="full-only">
         <section class="card">
           <h2>6. Member Hall of Fame &amp; Chill Spotlight</h2>
@@ -413,8 +413,8 @@
 
   <script>
     const REQUIRED_ID = 'cozytable6553';
-    const REQUIRED_PIN = '201426';
-    const QUICK_PASSCODE = 'gj201426';
+    const ADVANCED_PASS = '201426';
+    const SIMPLE_PASS = 'gj201426';
     const GH_TOKEN_KEY = 'webster-gh-token';
     const GH_REPO_KEY = 'webster-gh-repo';
     const DEPLOY_TS_KEY = 'webster-deploy-started-at';
@@ -435,7 +435,7 @@
     const DEFAULT_COZY_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#07070c" stroke="#38bdf8" stroke-width="3"/><text x="60" y="65" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="14" fill="#38bdf8">COZY</text></svg>');
     const DEFAULT_GJ_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#18202c" stroke="#4ade80" stroke-width="3"/><text x="60" y="65" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="14" fill="#4ade80">GJ</text></svg>');
 
-    let isQuickMode = false;
+    let lockedMode = null; // 'simple' | 'advanced'
     let liveActiveFlag = false;
 
     let config = {
@@ -464,48 +464,61 @@
       lastPublishedAt: 0
     };
 
-    function applyAdminMode(quick) {
-      isQuickMode = quick;
-      document.getElementById('portalTitle').textContent = quick ? 'QUICK ADMIN' : 'ADMIN PORTAL';
-      document.getElementById('modeToggleBtn').textContent = quick ? '🛠️ Switch to Full Admin' : '⚡ Switch to Quick Mode';
+    function applyLockedMode(mode) {
+      lockedMode = mode;
+      const isSimple = mode === 'simple';
+      document.getElementById('portalTitle').textContent = isSimple ? 'SIMPLE ADMIN' : 'ADVANCED ADMIN';
       document.querySelectorAll('.full-only').forEach(el => {
-        el.style.display = quick ? 'none' : '';
+        if (isSimple) {
+          el.remove();
+        } else {
+          el.style.display = '';
+        }
       });
-    }
-
-    function toggleAdminMode() {
-      applyAdminMode(!isQuickMode);
     }
 
     function unlockAdmin() {
       const id = document.getElementById('loginId').value.trim().replace(/^@/, '').toLowerCase();
-      const pin = document.getElementById('loginPin').value.trim();
-      const pinLower = pin.toLowerCase();
+      const pass = document.getElementById('loginPin').value.trim();
+      const passLower = pass.toLowerCase();
       const err = document.getElementById('loginErr');
       err.hidden = true;
 
-      const isQuickPass = (pinLower === QUICK_PASSCODE || id === QUICK_PASSCODE);
-      const isFullPass = (id === REQUIRED_ID && pin === REQUIRED_PIN);
-
-      if (isQuickPass || isFullPass) {
-        document.getElementById('loginCard').hidden = true;
-        document.getElementById('adminApp').hidden = false;
-        document.getElementById('modeToggleBtn').hidden = false;
-        applyAdminMode(isQuickPass);
-
-        const savedRepo = localStorage.getItem(GH_REPO_KEY);
-        const savedTok = localStorage.getItem(GH_TOKEN_KEY);
-        if (savedRepo) document.getElementById('ghRepo').value = savedRepo;
-        if (savedTok) {
-          document.getElementById('ghToken').value = savedTok;
-          document.getElementById('connStatus').textContent = '● Token loaded from browser ✓';
-        }
-        renderThemeSwatches();
-        loadLiveConfig();
-      } else {
-        err.textContent = 'Incorrect Owner ID or PIN.';
+      if (id !== REQUIRED_ID) {
+        err.textContent = 'Incorrect Owner ID or Password.';
         err.hidden = false;
+        return;
       }
+
+      if (passLower === SIMPLE_PASS) {
+        applyLockedMode('simple');
+      } else if (pass === ADVANCED_PASS) {
+        applyLockedMode('advanced');
+      } else {
+        err.textContent = 'Incorrect Owner ID or Password.';
+        err.hidden = false;
+        return;
+      }
+
+      document.getElementById('loginId').value = '';
+      document.getElementById('loginPin').value = '';
+      document.getElementById('loginCard').hidden = true;
+      document.getElementById('adminApp').hidden = false;
+      document.getElementById('lockBtn').hidden = false;
+
+      const savedRepo = localStorage.getItem(GH_REPO_KEY);
+      const savedTok = localStorage.getItem(GH_TOKEN_KEY);
+      if (savedRepo && document.getElementById('ghRepo')) document.getElementById('ghRepo').value = savedRepo;
+      if (savedTok && document.getElementById('ghToken')) {
+        document.getElementById('ghToken').value = savedTok;
+        document.getElementById('connStatus').textContent = '● Token loaded from browser ✓';
+      }
+      renderThemeSwatches();
+      loadLiveConfig();
+    }
+
+    function lockAdmin() {
+      location.reload();
     }
 
     function bytesToB64(bytes) {
@@ -519,6 +532,16 @@
       const out = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
       return out;
+    }
+
+    function getRepoValue() {
+      const el = document.getElementById('ghRepo');
+      return el ? el.value.trim() : (localStorage.getItem(GH_REPO_KEY) || 'gjgamerplay-hue/GJ-and-Cozys-web-page');
+    }
+
+    function getTokenValue() {
+      const el = document.getElementById('ghToken');
+      return el ? el.value.trim() : (localStorage.getItem(GH_TOKEN_KEY) || '');
     }
 
     async function unlockVaultFromRepo() {
@@ -551,7 +574,7 @@
           b64ToBytes(vault.ciphertext)
         );
         const token = new TextDecoder().decode(plainBuf).trim();
-        document.getElementById('ghToken').value = token;
+        if (document.getElementById('ghToken')) document.getElementById('ghToken').value = token;
         localStorage.setItem(GH_TOKEN_KEY, token);
         document.getElementById('vaultPass').value = '';
         status.style.color = 'var(--mint)';
@@ -565,8 +588,8 @@
     }
 
     async function encryptVaultToRepo() {
-      const repo = document.getElementById('ghRepo').value.trim();
-      const token = document.getElementById('ghToken').value.trim();
+      const repo = getRepoValue();
+      const token = getTokenValue();
       const pass = document.getElementById('vaultPass').value;
       const status = document.getElementById('connStatus');
       const btn = document.getElementById('saveVaultBtn');
@@ -629,8 +652,8 @@
     }
 
     function saveGhCreds() {
-      const repo = document.getElementById('ghRepo').value.trim();
-      const tok = document.getElementById('ghToken').value.trim();
+      const repo = getRepoValue();
+      const tok = getTokenValue();
       if (!repo || !tok) return;
       localStorage.setItem(GH_REPO_KEY, repo);
       localStorage.setItem(GH_TOKEN_KEY, tok);
@@ -640,14 +663,14 @@
 
     function clearGhCreds() {
       localStorage.removeItem(GH_TOKEN_KEY);
-      document.getElementById('ghToken').value = '';
+      if (document.getElementById('ghToken')) document.getElementById('ghToken').value = '';
       document.getElementById('connStatus').style.color = 'var(--pink)';
       document.getElementById('connStatus').textContent = '● Saved token cleared.';
     }
 
     async function testGhConnection() {
-      const repo = document.getElementById('ghRepo').value.trim();
-      const token = document.getElementById('ghToken').value.trim();
+      const repo = getRepoValue();
+      const token = getTokenValue();
       const status = document.getElementById('connStatus');
       const btn = document.getElementById('testConnBtn');
       if (!repo || !token) {
@@ -692,6 +715,7 @@
       const grid = document.getElementById('swatchGrid');
       grid.replaceChildren();
       THEME_PRESETS.forEach(p => {
+        if (lockedMode === 'simple' && p.id === 'custom') return;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'swatch-btn' + (config.theme === p.id ? ' active' : '');
@@ -699,11 +723,13 @@
         btn.onclick = () => {
           config.theme = p.id;
           renderThemeSwatches();
-          document.getElementById('customColorBox').hidden = p.id !== 'custom' || isQuickMode;
+          const cBox = document.getElementById('customColorBox');
+          if (cBox) cBox.hidden = p.id !== 'custom';
         };
         grid.appendChild(btn);
       });
-      document.getElementById('customColorBox').hidden = config.theme !== 'custom' || isQuickMode;
+      const cBox = document.getElementById('customColorBox');
+      if (cBox) cBox.hidden = config.theme !== 'custom';
     }
 
     async function loadLiveConfig() {
@@ -724,12 +750,14 @@
 
     function syncFormFromConfig() {
       renderThemeSwatches();
-      document.getElementById('ccBg').value = config.customColors?.bg || '#0b0a14';
-      document.getElementById('ccPanel').value = config.customColors?.panel || '#151326';
-      document.getElementById('ccInk').value = config.customColors?.ink || '#f8f6ff';
-      document.getElementById('ccAccent').value = config.customColors?.accent || '#8b75ff';
-      document.getElementById('ccPink').value = config.customColors?.pink || '#ff7eb6';
-      document.getElementById('ccMint').value = config.customColors?.mint || '#6ee7b7';
+      if (document.getElementById('ccBg')) {
+        document.getElementById('ccBg').value = config.customColors?.bg || '#0b0a14';
+        document.getElementById('ccPanel').value = config.customColors?.panel || '#151326';
+        document.getElementById('ccInk').value = config.customColors?.ink || '#f8f6ff';
+        document.getElementById('ccAccent').value = config.customColors?.accent || '#8b75ff';
+        document.getElementById('ccPink').value = config.customColors?.pink || '#ff7eb6';
+        document.getElementById('ccMint').value = config.customColors?.mint || '#6ee7b7';
+      }
 
       const dl = config.discordLive || {};
       selectLivePreset(Boolean(dl.active), dl.platform || 'discord');
@@ -749,19 +777,21 @@
       document.getElementById('cfgSpecTime').value = config.specificTime || '19:00';
       toggleSchedInputs();
 
-      document.getElementById('cfgInvite').value = config.inviteUrl || 'https://discord.gg/FnWvE38GE';
-      document.getElementById('cfgHeroTitle').value = config.heroTitle || '';
-      document.getElementById('cfgHeroSub').value = config.heroSubtitle || '';
-      document.getElementById('cfgFormspree').value = config.formspreeUrl || '';
-      document.getElementById('cfgCozyBio').value = config.cozyBio || '';
-      document.getElementById('cfgGjBio').value = config.gjBio || '';
-      document.getElementById('prevCozy').src = config.cozyAvatar || DEFAULT_COZY_SVG;
-      document.getElementById('prevGj').src = config.gjAvatar || DEFAULT_GJ_SVG;
+      if (document.getElementById('cfgInvite')) document.getElementById('cfgInvite').value = config.inviteUrl || 'https://discord.gg/FnWvE38GE';
+      if (document.getElementById('cfgHeroTitle')) document.getElementById('cfgHeroTitle').value = config.heroTitle || '';
+      if (document.getElementById('cfgHeroSub')) document.getElementById('cfgHeroSub').value = config.heroSubtitle || '';
+      if (document.getElementById('cfgFormspree')) document.getElementById('cfgFormspree').value = config.formspreeUrl || '';
+      if (document.getElementById('cfgCozyBio')) document.getElementById('cfgCozyBio').value = config.cozyBio || '';
+      if (document.getElementById('cfgGjBio')) document.getElementById('cfgGjBio').value = config.gjBio || '';
+      if (document.getElementById('prevCozy')) document.getElementById('prevCozy').src = config.cozyAvatar || DEFAULT_COZY_SVG;
+      if (document.getElementById('prevGj')) document.getElementById('prevGj').src = config.gjAvatar || DEFAULT_GJ_SVG;
 
       renderCalAdminList();
-      renderHofAdminList();
-      renderDlAdminList();
-      renderSectionsAdmin();
+      if (lockedMode === 'advanced') {
+        renderHofAdminList();
+        renderDlAdminList();
+        renderSectionsAdmin();
+      }
     }
 
     function addCalendarEvent() {
@@ -825,8 +855,8 @@
       if (!name) return alert('Enter a member name.');
       let avatar = '';
       if (file) {
-        const repo = document.getElementById('ghRepo').value.trim();
-        const token = document.getElementById('ghToken').value.trim();
+        const repo = getRepoValue();
+        const token = getTokenValue();
         if (!token) return alert('Unlock your GitHub token first.');
         const b64 = await fileToBase64(file);
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -842,6 +872,7 @@
 
     function renderHofAdminList() {
       const list = document.getElementById('hofAdminList');
+      if (!list) return;
       list.replaceChildren();
       config.hallOfFame.forEach((m, idx) => {
         const li = document.createElement('li');
@@ -857,8 +888,8 @@
     async function uploadAvatar(who, input) {
       const file = input.files[0];
       if (!file || file.size > MAX_UPLOAD_BYTES) return;
-      const repo = document.getElementById('ghRepo').value.trim();
-      const token = document.getElementById('ghToken').value.trim();
+      const repo = getRepoValue();
+      const token = getTokenValue();
       if (!token) return alert('Unlock your GitHub token first.');
       const b64 = await fileToBase64(file);
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -875,6 +906,7 @@
 
     function renderSectionsAdmin() {
       const box = document.getElementById('sectionsContainer');
+      if (!box) return;
       box.replaceChildren();
       config.customSections.forEach((sec, sIdx) => {
         const div = document.createElement('div');
@@ -895,8 +927,8 @@
       if (!title) return alert('Enter a download title.');
       let href = extUrl, fileName = '';
       if (file) {
-        const repo = document.getElementById('ghRepo').value.trim();
-        const token = document.getElementById('ghToken').value.trim();
+        const repo = getRepoValue();
+        const token = getTokenValue();
         if (!token) return alert('Unlock your GitHub token first.');
         const b64 = await fileToBase64(file);
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -914,6 +946,7 @@
 
     function renderDlAdminList() {
       const list = document.getElementById('dlAdminList');
+      if (!list) return;
       list.replaceChildren();
       config.downloads.forEach((d, idx) => {
         const li = document.createElement('li');
@@ -927,8 +960,8 @@
     }
 
     async function publishAll(customLabel) {
-      const repo = document.getElementById('ghRepo').value.trim();
-      const token = document.getElementById('ghToken').value.trim();
+      const repo = getRepoValue();
+      const token = getTokenValue();
       const status = document.getElementById('pubStatus');
       const quickMsg = document.getElementById('liveQuickMsg');
       const btn = document.getElementById('publishBtn');
@@ -945,14 +978,16 @@
       status.style.color = 'var(--muted)';
       status.textContent = 'Publishing to site-config.json...';
 
-      config.customColors = {
-        bg: document.getElementById('ccBg').value,
-        panel: document.getElementById('ccPanel').value,
-        ink: document.getElementById('ccInk').value,
-        accent: document.getElementById('ccAccent').value,
-        pink: document.getElementById('ccPink').value,
-        mint: document.getElementById('ccMint').value
-      };
+      if (document.getElementById('ccBg')) {
+        config.customColors = {
+          bg: document.getElementById('ccBg').value,
+          panel: document.getElementById('ccPanel').value,
+          ink: document.getElementById('ccInk').value,
+          accent: document.getElementById('ccAccent').value,
+          pink: document.getElementById('ccPink').value,
+          mint: document.getElementById('ccMint').value
+        };
+      }
       config.discordLive = {
         active: liveActiveFlag,
         platform: document.getElementById('livePlatform').value,
@@ -969,12 +1004,12 @@
       config.gameNightMinute = mm || 0;
       config.specificDate = document.getElementById('cfgSpecDate').value;
       config.specificTime = document.getElementById('cfgSpecTime').value || '19:00';
-      config.inviteUrl = document.getElementById('cfgInvite').value.trim() || 'https://discord.gg/FnWvE38GE';
-      config.heroTitle = document.getElementById('cfgHeroTitle').value;
-      config.heroSubtitle = document.getElementById('cfgHeroSub').value;
-      config.formspreeUrl = document.getElementById('cfgFormspree').value.trim();
-      config.cozyBio = document.getElementById('cfgCozyBio').value;
-      config.gjBio = document.getElementById('cfgGjBio').value;
+      if (document.getElementById('cfgInvite')) config.inviteUrl = document.getElementById('cfgInvite').value.trim() || 'https://discord.gg/FnWvE38GE';
+      if (document.getElementById('cfgHeroTitle')) config.heroTitle = document.getElementById('cfgHeroTitle').value;
+      if (document.getElementById('cfgHeroSub')) config.heroSubtitle = document.getElementById('cfgHeroSub').value;
+      if (document.getElementById('cfgFormspree')) config.formspreeUrl = document.getElementById('cfgFormspree').value.trim();
+      if (document.getElementById('cfgCozyBio')) config.cozyBio = document.getElementById('cfgCozyBio').value;
+      if (document.getElementById('cfgGjBio')) config.gjBio = document.getElementById('cfgGjBio').value;
       config.lastPublishedAt = Date.now();
 
       try {
