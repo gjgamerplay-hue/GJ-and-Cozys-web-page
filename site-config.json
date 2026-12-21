@@ -1,35 +1,24 @@
 {
-  "theme": "sakura",
-  "customColors": {
-    "bg": "#1baada",
-    "panel": "#88a9dd",
-    "ink": "#5f3ddb",
-    "accent": "#75fdff",
-    "pink": "#8880ff",
-    "mint": "#cd6ee7"
-  },
-  "heroTitle": "Welcome to <span>The Webster Chill Place.</span>",
+  "theme": "ocean-breeze",
+  "heroTitle": "Welcome to The Webster Chill Place.",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
-  "inviteUrl": "https://discord.gg/FnWvE38GE",
-  "formspreeUrl": "",
-  "eventTitle": "Next Community Game Night",
-  "scheduleMode": "weekly",
-  "gameNightDay": 5,
-  "gameNightHour": 18,
-  "gameNightMinute": 0,
-  "specificDate": "",
-  "specificTime": "19:00",
-  "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
-  "gjBio": "Bleh @gj06539",
-  "cozyAvatar": "./avatars/cozy-avatar-1797203309250.png",
-  "gjAvatar": "./avatars/gj-avatar-1797203724745.png",
-  "discordLive": {
+  "discordInvite": "https://discord.gg/FnWvE38GE",
+  "youtubeUrl": "https://www.youtube.com/@gjgamerplay7287",
+  "liveStream": {
     "active": false,
     "platform": "discord",
-    "host": "@Cozy",
+    "streamer": "@Cozy & @GJ",
     "title": "",
-    "url": "",
-    "embed": false
+    "url": "https://discord.gg/FnWvE38GE",
+    "embedPlayer": false
+  },
+  "countdown": {
+    "mode": "weekly",
+    "eventTitle": "Weekend Chill Stream & Game Night",
+    "weeklyDay": 6,
+    "weeklyTime": "18:00",
+    "specificDate": "",
+    "specificTime": "18:00"
   },
   "calendarEvents": [
     {
@@ -50,6 +39,16 @@
       "avatar": "./avatars/hof-1797729841941-Screenshot_2026-12-19_at_8.22.07_PM.png"
     }
   ],
+  "owners": {
+    "cozy": {
+      "avatar": "",
+      "bio": "Co-owner & chill community host."
+    },
+    "gj": {
+      "avatar": "",
+      "bio": "Co-owner & YouTube creator (@gjgamerplay7287)."
+    }
+  },
   "downloads": [
     {
       "title": "Server Welcome Guide",
@@ -160,6 +159,35 @@
       ]
     }
   ],
-  "lastPublishedAt": 1797794808175,
+  "customColors": {
+    "bg": "#1baada",
+    "panel": "#88a9dd",
+    "ink": "#5f3ddb",
+    "accent": "#75fdff",
+    "pink": "#8880ff",
+    "mint": "#cd6ee7"
+  },
+  "inviteUrl": "https://discord.gg/FnWvE38GE",
+  "formspreeUrl": "",
+  "eventTitle": "Next Community Game Night",
+  "scheduleMode": "weekly",
+  "gameNightDay": 5,
+  "gameNightHour": 18,
+  "gameNightMinute": 0,
+  "specificDate": "",
+  "specificTime": "19:00",
+  "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
+  "gjBio": "Bleh @gj06539",
+  "cozyAvatar": "./avatars/cozy-avatar-1797203309250.png",
+  "gjAvatar": "./avatars/gj-avatar-1797203724745.png",
+  "discordLive": {
+    "active": false,
+    "platform": "discord",
+    "host": "@Cozy",
+    "title": "",
+    "url": "",
+    "embed": false
+  },
+  "lastPublishedAt": 1797896262986,
   "featuredVideoUrl": ""
 }
