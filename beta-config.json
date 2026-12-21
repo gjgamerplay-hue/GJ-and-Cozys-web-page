@@ -1,5 +1,5 @@
 {
-  "theme": "ocean-breeze",
+  "theme": "arctic-frost",
   "heroTitle": "Welcome to The Webster Chill Place.",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
   "discordInvite": "https://discord.gg/FnWvE38GE",
@@ -197,6 +197,6 @@
     "url": "",
     "embed": false
   },
-  "lastPublishedAt": 1797897053483,
+  "lastPublishedAt": 1797897071706,
   "featuredVideoUrl": ""
 }
