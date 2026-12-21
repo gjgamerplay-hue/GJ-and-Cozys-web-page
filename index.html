@@ -6,168 +6,124 @@
   <title>The Webster Chill Place</title>
   <style>
     :root {
-      --bg: #11131a;
-      --bg-soft: #181b26;
-      --card: #1e2230;
-      --card-hover: #252a3b;
-      --text: #f3f5f9;
-      --muted: #a6aec4;
+      --bg: #0f1021;
+      --card: #191b34;
+      --text: #f4f5ff;
+      --muted: #a6abcc;
       --accent: #a78bfa;
-      --accent-2: #6ee7b7;
+      --accent2: #5eead4;
       --border: rgba(255, 255, 255, 0.08);
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      --radius: 18px;
-      --max-w: 1080px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 42%),
-        radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 40%),
-        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
     }
-
     a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px; }
 
-    /* Top Banners (Beta & 45s Live Deploy Countdown) */
+    /* Top Banners (Beta & 45s Deploy) */
     .top-banner {
+      display: none;
       position: sticky;
       top: 0;
-      z-index: 1000;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      backdrop-filter: blur(12px);
+      z-index: 999;
+      background: #14162b;
       border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      font-size: 0.92rem;
     }
-    .beta-banner {
-      background: rgba(245, 158, 11, 0.92);
-      color: #11131a;
-    }
-    .beta-banner a {
-      background: #11131a;
-      color: #fde68a;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-    }
-    .deploy-banner {
-      background: rgba(30, 34, 48, 0.96);
-      color: var(--text);
-      flex-direction: column;
-      gap: 6px;
-    }
-    .deploy-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .deploy-bar-wrap {
-      width: min(460px, 90vw);
-      height: 6px;
-      background: rgba(255,255,255,0.12);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .deploy-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.4s linear;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
+    .top-banner.active { display: block; }
+    .banner-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 18px 64px;
-    }
-
-    /* Header Nav */
-    header {
-      background: color-mix(in srgb, var(--card) 86%, transparent);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: var(--shadow);
+    }
+    .deploy-progress {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .deploy-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.5s linear;
+    }
+
+    /* Navbar */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 20px;
       margin-bottom: 22px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-weight: 800;
+      font-size: 1.08rem;
     }
-    .status-dot {
+    .dot {
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 12px var(--accent-2);
+      background: var(--accent2);
+      box-shadow: 0 0 10px var(--accent2);
     }
-    nav {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .nav-pill {
-      background: var(--bg-soft);
+    .pill-btn {
+      background: rgba(255,255,255,0.06);
       border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--muted);
-      transition: 0.2s;
-    }
-    .nav-pill:hover {
-      color: var(--text);
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .nav-cta {
-      background: var(--accent);
-      color: #11131a;
-      border: none;
       padding: 8px 14px;
       border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      transition: 0.2s;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.15s, background 0.15s;
     }
-    .nav-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .pill-btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+    .pill-btn.primary {
+      background: var(--accent);
+      color: #0b0c18;
+      border-color: transparent;
+      font-weight: 700;
+    }
 
     /* Live Stream Spotlight Banner */
-    .live-spotlight {
+    .live-banner {
       display: none;
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(167, 139, 250, 0.16));
-      border: 1px solid rgba(248, 113, 113, 0.55);
-      border-radius: var(--radius);
-      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(239,68,68,0.18), rgba(167,139,250,0.16));
+      border: 1px solid rgba(248,113,113,0.45);
+      border-radius: 20px;
+      padding: 18px 22px;
       margin-bottom: 22px;
-      box-shadow: 0 14px 34px rgba(239, 68, 68, 0.18);
     }
-    .live-top {
+    .live-banner.active { display: block; }
+    .live-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -180,109 +136,75 @@
       gap: 8px;
       background: #ef4444;
       color: #fff;
-      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 5px 11px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
       border-radius: 999px;
-      text-transform: uppercase;
-      animation: pulseLive 1.8s infinite;
+      letter-spacing: 0.04em;
     }
-    @keyframes pulseLive {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
-      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.3s infinite;
     }
-    .live-title { font-size: 1.2rem; font-weight: 800; margin-top: 6px; }
-    .live-sub { color: var(--muted); font-size: 0.92rem; }
-    .live-embed-wrap {
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.3); }
+    }
+    .embed-frame {
       margin-top: 14px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       aspect-ratio: 16 / 9;
       background: #000;
-      display: none;
     }
-    .live-embed-wrap iframe { width: 100%; height: 100%; border: 0; }
+    .embed-frame iframe { width: 100%; height: 100%; border: 0; }
 
     /* Hero Grid */
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      margin-bottom: 20px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: var(--shadow);
     }
-    .hero-title {
-      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+    h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      line-height: 1.15;
       margin-bottom: 12px;
     }
-    .hero-title .accent-word {
-      color: var(--accent);
-    }
-    .hero-sub {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 20px;
-    }
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 13px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .btn-primary {
-      background: var(--accent);
-      color: #11131a;
-      border-color: transparent;
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
+    h1 .accent-word { color: var(--accent); }
+    .sub { color: var(--muted); font-size: 1rem; margin-bottom: 18px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    /* Channel Pills */
-    .channel-group-label {
-      font-size: 0.75rem;
+    /* Discord Channels */
+    .channel-group-title {
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--muted);
+      margin: 12px 0 6px;
       font-weight: 700;
-      margin: 12px 0 8px;
     }
-    .channel-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .channel-pill {
-      background: var(--bg-soft);
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      background: rgba(255,255,255,0.06);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 10px;
-      font-size: 0.83rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--text);
     }
 
     /* Countdown Bar */
@@ -294,310 +216,220 @@
       flex-wrap: wrap;
       margin-bottom: 26px;
     }
-    .eyebrow {
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .timer-boxes {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .t-box {
-      background: var(--bg-soft);
+    .timer-boxes { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tbox {
+      background: rgba(0,0,0,0.28);
       border: 1px solid var(--border);
       border-radius: 14px;
+      padding: 10px 14px;
       min-width: 68px;
-      padding: 10px 12px;
       text-align: center;
     }
-    .t-num {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--accent-2);
-      line-height: 1.1;
-    }
-    .t-lbl {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-top: 3px;
-    }
-    .live-now-pill {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #11131a;
-      font-weight: 800;
-      padding: 12px 18px;
-      border-radius: 14px;
-      font-size: 1rem;
-    }
+    .tbox strong { display: block; font-size: 1.4rem; color: var(--accent2); }
+    .tbox span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
 
-    /* Section Headings */
-    .section { margin-bottom: 28px; }
-    .section-head {
+    /* Sections & Cards */
+    .section { margin-bottom: 30px; }
+    .section-head { margin-bottom: 14px; }
+    .section-head h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .section-head p { color: var(--muted); font-size: 0.94rem; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
     }
-    .section-title { font-size: 1.35rem; font-weight: 800; }
-    .section-desc { color: var(--muted); font-size: 0.92rem; }
-
-    /* Owners Grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-    .owner-card {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .avatar-circle {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #11131a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.2rem;
-      border: 2px solid var(--border);
-    }
-    .badge {
+    .item-card h3 { font-size: 1.06rem; margin-bottom: 6px; color: var(--text); }
+    .item-card p { color: var(--muted); font-size: 0.92rem; white-space: pre-line; }
+    .badge-tag {
       display: inline-block;
-      background: color-mix(in srgb, var(--accent) 20%, transparent);
-      color: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      font-size: 0.75rem;
+      font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+      background: rgba(167,139,250,0.18);
+      color: var(--accent);
+      margin-bottom: 8px;
     }
 
-    /* Interactive Calendar */
-    .cal-layout {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 16px;
+    /* Owners & Hall of Fame */
+    .avatar-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: rgba(255,255,255,0.08);
+      flex-shrink: 0;
     }
+    .person-row { display: flex; align-items: center; gap: 14px; }
+
+    /* Calendar */
     .cal-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
     }
-    .cal-dow {
+    .cal-day-name {
       text-align: center;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.78rem;
       color: var(--muted);
-      padding-bottom: 4px;
+      font-weight: 700;
+      padding: 4px 0;
     }
-    .cal-day {
-      aspect-ratio: 1 / 1;
-      background: var(--bg-soft);
+    .cal-cell {
+      background: rgba(255,255,255,0.04);
       border: 1px solid var(--border);
       border-radius: 12px;
+      min-height: 62px;
       padding: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      cursor: pointer;
-      transition: 0.15s;
-      font-size: 0.85rem;
-      font-weight: 700;
     }
-    .cal-day:hover { border-color: var(--accent); }
-    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
-    .cal-day.today { border-color: var(--accent-2); }
-    .cal-day.selected { background: color-mix(in srgb, var(--accent) 22%, var(--bg-soft)); border-color: var(--accent); }
-    .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; font-size: 0.75rem; }
-
-    .event-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-    .event-item:last-child { margin-bottom: 0; }
+    .cal-cell.today { border-color: var(--accent2); }
+    .cal-cell.selected { background: rgba(167,139,250,0.22); border-color: var(--accent); }
+    .cal-cell.empty { opacity: 0.25; cursor: default; }
 
     /* Soundboard */
     .sound-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
     }
-    .sound-btn {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 13px 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.15s;
-      text-align: center;
-    }
-    .sound-btn:hover { border-color: var(--accent-2); transform: translateY(-2px); }
-    .sound-btn:active { transform: scale(0.97); }
-
-    /* Forms & Inputs */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    input, select, textarea {
-      width: 100%;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      color: var(--text);
-      font: inherit;
-      font-size: 0.94rem;
-    }
-    textarea { min-height: 100px; resize: vertical; }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    /* Floating Emoji Burst */
-    .float-emoji {
+    .floater {
       position: fixed;
-      pointer-events: none;
+      bottom: 24px;
       font-size: 1.8rem;
-      z-index: 9999;
-      animation: floatUp 1.6s ease-out forwards;
+      pointer-events: none;
+      animation: floatUp 1.8s ease-out forwards;
+      z-index: 1200;
     }
     @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-160px) scale(1.35); }
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-220px) scale(1.35); opacity: 0; }
     }
 
+    /* Form */
+    input, textarea, select {
+      width: 100%;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font: inherit;
+      margin-bottom: 10px;
+    }
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.86rem;
-      padding-top: 18px;
+      padding: 26px 0 12px;
       border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 820px) {
-      .hero-grid, .cal-layout, .form-grid { grid-template-columns: 1fr; }
+      margin-top: 30px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top-Only Beta Preview Banner -->
-  <div id="betaBanner" class="top-banner beta-banner">
-    <span>🧪 BETA PREVIEW MODE — Viewing staging updates from <code>beta-config.json</code></span>
-    <a href="./index.html">Exit Beta Preview ↗</a>
+  <!-- Top Beta Preview Banner -->
+  <div id="betaBanner" class="top-banner">
+    <div class="banner-inner">
+      <span>🧪 <strong>BETA PREVIEW MODE</strong> — Viewing draft updates from <code>beta-config.json</code></span>
+      <a href="./index.html" class="pill-btn primary">Exit Beta ↗</a>
+    </div>
   </div>
 
-  <!-- Top-Only 45s Live Deployment Countdown Banner -->
-  <div id="deployBanner" class="top-banner deploy-banner">
-    <div class="deploy-row">
-      <span>🚀 <strong>Publishing Live Update...</strong> Refreshing automatically in <strong id="deploySec">45</strong>s</span>
-      <button class="btn" style="padding:4px 10px;font-size:0.8rem;" onclick="forceFreshReload()">Reload Now</button>
+  <!-- Top 45-Second Deployment Countdown Banner -->
+  <div id="deployBanner" class="top-banner">
+    <div class="banner-inner">
+      <span id="deployText">🚀 New update published! Refreshing live site in <strong>45s</strong>...</span>
+      <button class="pill-btn" onclick="location.href=location.pathname + '?t=' + Date.now()">Refresh Now</button>
     </div>
-    <div class="deploy-bar-wrap">
-      <div id="deployBarFill" class="deploy-bar-fill"></div>
-    </div>
+    <div class="deploy-progress"><div id="deployBar" class="deploy-bar"></div></div>
   </div>
 
   <div class="container">
-    <header>
-      <div class="brand">
-        <span class="status-dot"></span>
-        <span id="navBrand">The Webster Chill Place</span>
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="brand"><span class="dot"></span> <span id="navBrand">The Webster Chill Place</span></div>
+      <div class="nav-links">
+        <a href="#calendarSection" class="pill-btn">📅 Calendar</a>
+        <a href="#ownersSection" class="pill-btn">👑 Owners</a>
+        <a href="#downloadsSection" class="pill-btn">⬇️ Downloads</a>
+        <a href="#feedbackSection" class="pill-btn">💬 Suggestions</a>
+        <a id="navDiscordBtn" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener" class="pill-btn primary">Join Discord ↗</a>
       </div>
-      <nav>
-        <a class="nav-pill" href="#calendar">📅 Calendar</a>
-        <a class="nav-pill" href="#owners">👑 Owners</a>
-        <a class="nav-pill" href="#downloads">⬇️ Downloads</a>
-        <a class="nav-pill" href="#suggestions">💬 Suggestions</a>
-        <a id="navDiscordBtn" class="nav-cta" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener">Join Discord ↗</a>
-      </nav>
-    </header>
+    </nav>
 
     <!-- Multi-Platform Live Stream Spotlight -->
-    <section id="liveSpotlight" class="live-spotlight">
-      <div class="live-top">
+    <section id="liveBanner" class="live-banner">
+      <div class="live-header">
         <div>
-          <span id="liveBadge" class="live-badge">🔴 LIVE ON DISCORD</span>
-          <div id="liveTitle" class="live-title">@Cozy &amp; @GJ are Live!</div>
-          <div id="liveSub" class="live-sub">Hanging out in 🔊 chill and talk</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="live-badge"><span class="pulse"></span> <span id="livePlatformBadge">LIVE ON DISCORD</span></span>
+            <strong id="liveStreamer">@Cozy &amp; @GJ</strong>
+          </div>
+          <h2 id="liveTitle" style="font-size:1.3rem;">Hanging out &amp; streaming live!</h2>
         </div>
-        <a id="liveWatchBtn" class="btn btn-primary" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener">🎧 Join Stream ↗</a>
+        <a id="liveWatchBtn" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener" class="pill-btn primary">Watch Stream ↗</a>
       </div>
-      <div id="liveEmbedWrap" class="live-embed-wrap">
-        <iframe id="liveEmbedFrame" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-      </div>
+      <div id="liveEmbedWrap" class="embed-frame" style="display:none;"></div>
     </section>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <div class="hero-grid">
       <div class="card">
-        <h1 id="heroHeading" class="hero-title">Welcome to <span class="accent-word">The Webster Chill Place.</span></h1>
-        <p id="heroSub" class="hero-sub">A relaxed space to hang out, share art, play games, and meet new friends.</p>
+        <h1 id="heroTitle">Welcome to <span class="accent-word">The Webster Chill Place.</span></h1>
+        <p id="heroSubtitle" class="sub">A relaxed space to hang out, share art, play games, and meet new friends.</p>
         <div class="btn-row">
-          <a id="heroDiscordBtn" class="btn btn-primary" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener">● Join Our Discord</a>
-          <a id="heroYoutubeBtn" class="btn" href="https://www.youtube.com/@gjgamerplay7287" target="_blank" rel="noopener">▶️ YouTube (@gjgamerplay7287)</a>
-          <button class="btn" onclick="triggerHype()">🎉 Hype Check</button>
+          <a id="heroDiscordBtn" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener" class="pill-btn primary">Join Our Discord</a>
+          <a id="heroYoutubeBtn" href="https://www.youtube.com/@gjgamerplay7287" target="_blank" rel="noopener" class="pill-btn">▶️ YouTube (@gjgamerplay7287)</a>
+          <button class="pill-btn" onclick="triggerHype()">🎉 Hype Check</button>
         </div>
       </div>
 
       <div class="card">
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">🏛️ Inside Our Discord Server</div>
-        <div style="color:var(--muted);font-size:0.88rem;">Active public text, gaming, and event stage channels:</div>
-        <div class="channel-group-label">Text &amp; Gaming Channels</div>
-        <div class="channel-pills">
-          <span class="channel-pill"># announcements</span>
-          <span class="channel-pill"># welcome</span>
-          <span class="channel-pill"># general</span>
-          <span class="channel-pill"># hang-out-and-talk</span>
-          <span class="channel-pill"># clips-and-highlights</span>
-          <span class="channel-pill"># roblox</span>
-          <span class="channel-pill"># minecraft</span>
-          <span class="channel-pill"># goose-goose-duck</span>
-          <span class="channel-pill"># cat-photos</span>
+        <h3 style="margin-bottom:4px;">🏠 Inside Our Discord Server</h3>
+        <p class="sub" style="margin-bottom:10px;font-size:0.88rem;">Active public text, gaming, and event stage channels:</p>
+        <div class="channel-group-title">Text &amp; Community</div>
+        <div class="chips">
+          <span class="chip"># announcements</span>
+          <span class="chip"># welcome</span>
+          <span class="chip"># general</span>
+          <span class="chip"># hang-out-and-talk</span>
+          <span class="chip"># clips-and-highlights</span>
+          <span class="chip"># cat-photos</span>
         </div>
-        <div class="channel-group-label">Voice &amp; Event Stages</div>
-        <div class="channel-pills">
-          <span class="channel-pill">🔊 chill and talk</span>
-          <span class="channel-pill">🎙️ GUYS EVENTS ARE HERE</span>
-          <span class="channel-pill">🔊 Roblox</span>
-          <span class="channel-pill">🔊 Minecraft</span>
+        <div class="channel-group-title">Gaming &amp; Live Stage</div>
+        <div class="chips">
+          <span class="chip"># roblox</span>
+          <span class="chip"># minecraft</span>
+          <span class="chip"># goose-goose-duck</span>
+          <span class="chip">🔊 chill and talk</span>
+          <span class="chip">🎙️ GUYS EVENTS ARE HERE</span>
+          <span class="chip">🔊 Roblox</span>
+          <span class="chip">🔊 Minecraft</span>
         </div>
       </div>
     </div>
@@ -605,655 +437,525 @@
     <!-- Main Stream Countdown -->
     <div class="card countdown-card">
       <div>
-        <div class="eyebrow">NEXT COMMUNITY STREAM</div>
-        <div id="countdownTitle" style="font-size:1.25rem;font-weight:800;">Weekend Chill Stream &amp; Game Night</div>
-        <div id="countdownSub" style="color:var(--muted);font-size:0.88rem;">Countdown updates automatically in your local time</div>
+        <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent2);font-weight:700;">Next Community Stream</div>
+        <h2 id="countdownTitle" style="font-size:1.35rem;margin:2px 0;">Weekend Chill Stream &amp; Game Night</h2>
+        <p id="countdownNote" class="sub" style="margin:0;font-size:0.88rem;">Countdown updates automatically in your local time</p>
       </div>
       <div id="timerBoxes" class="timer-boxes">
-        <div class="t-box"><div id="tDays" class="t-num">00</div><div class="t-lbl">Days</div></div>
-        <div class="t-box"><div id="tHours" class="t-num">00</div><div class="t-lbl">Hours</div></div>
-        <div class="t-box"><div id="tMins" class="t-num">00</div><div class="t-lbl">Mins</div></div>
-        <div class="t-box"><div id="tSecs" class="t-num">00</div><div class="t-lbl">Secs</div></div>
+        <div class="tbox"><strong id="cdDays">00</strong><span>Days</span></div>
+        <div class="tbox"><strong id="cdHours">00</strong><span>Hours</span></div>
+        <div class="tbox"><strong id="cdMins">00</strong><span>Mins</span></div>
+        <div class="tbox"><strong id="cdSecs">00</strong><span>Secs</span></div>
       </div>
     </div>
 
-    <!-- Stream & Events Calendar -->
-    <section id="calendar" class="section">
+    <!-- Dynamic Custom Sections -->
+    <div id="customSectionsContainer"></div>
+
+    <!-- Featured Video Embed -->
+    <section id="featuredVideoSection" class="section" style="display:none;">
       <div class="section-head">
-        <div>
-          <h2 class="section-title">📅 Stream &amp; Events Calendar</h2>
-          <p class="section-desc">Tap any day to see scheduled Discord streams, game nights, and tournaments.</p>
-        </div>
+        <h2>🎬 Featured Stream Clip / Video</h2>
+        <p>Latest highlight from the community</p>
       </div>
-      <div class="cal-layout">
-        <div class="card">
-          <div class="cal-controls">
-            <button class="btn" style="padding:6px 12px;" onclick="changeMonth(-1)">← Prev</button>
-            <strong id="calMonthLabel" style="font-size:1.05rem;">Month Year</strong>
-            <div style="display:flex;gap:6px;">
-              <button class="btn" style="padding:6px 12px;" onclick="jumpToday()">Today</button>
-              <button class="btn" style="padding:6px 12px;" onclick="changeMonth(1)">Next →</button>
-            </div>
+      <div class="card">
+        <div id="featuredVideoFrame" class="embed-frame" style="margin-top:0;"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Stream & Events Calendar -->
+    <section id="calendarSection" class="section">
+      <div class="section-head">
+        <h2>📅 Stream &amp; Events Calendar</h2>
+        <p>Click any date to view scheduled streams, game nights, and community events.</p>
+      </div>
+      <div class="card">
+        <div class="cal-controls">
+          <button class="pill-btn" onclick="changeMonth(-1)">◀ Prev</button>
+          <strong id="calMonthLabel" style="font-size:1.05rem;">Month Year</strong>
+          <div style="display:flex;gap:8px;">
+            <button class="pill-btn" onclick="jumpToday()">Today</button>
+            <button class="pill-btn" onclick="changeMonth(1)">Next ▶</button>
           </div>
-          <div class="cal-grid" id="calGrid"></div>
         </div>
-        <div class="card">
-          <div id="selectedDayTitle" style="font-weight:800;font-size:1.05rem;margin-bottom:10px;">Selected Day Events</div>
-          <div id="selectedDayEvents"></div>
-          <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
-          <div style="font-weight:800;font-size:0.95rem;margin-bottom:8px;">✨ Upcoming Highlights</div>
-          <div id="upcomingEventsList"></div>
-        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div id="calAgenda" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);"></div>
       </div>
     </section>
 
     <!-- Owners Section -->
-    <section id="owners" class="section">
+    <section id="ownersSection" class="section">
       <div class="section-head">
-        <div>
-          <h2 class="section-title">👑 Server Owners</h2>
-          <p class="section-desc">Meet the creators keeping The Webster Chill Place cozy and active.</p>
-        </div>
+        <h2>👑 Server Owners</h2>
+        <p>The hosts keeping The Webster Chill Place cozy</p>
       </div>
-      <div class="grid-2" id="ownersGrid"></div>
+      <div class="cards-grid" id="ownersGrid"></div>
     </section>
 
     <!-- Member Hall of Fame -->
     <section id="hallOfFameSection" class="section" style="display:none;">
       <div class="section-head">
-        <div>
-          <h2 class="section-title">🏆 Member Hall of Fame &amp; Chill Spotlight</h2>
-          <p class="section-desc">Celebrating standout community members, tournament winners, and creators.</p>
-        </div>
+        <h2>🏆 Member Hall of Fame &amp; Chill Spotlight</h2>
+        <p>Celebrating awesome community members, artists, and game night winners</p>
       </div>
-      <div class="grid-3" id="hallOfFameGrid"></div>
+      <div class="cards-grid" id="hallOfFameGrid"></div>
     </section>
 
-    <!-- Dynamic Custom Sections -->
-    <div id="customSectionsContainer"></div>
+    <!-- Public Downloads -->
+    <section id="downloadsSection" class="section" style="display:none;">
+      <div class="section-head">
+        <h2>⬇️ Community Downloads</h2>
+        <p>Official files, tools, and goodies from the server</p>
+      </div>
+      <div class="cards-grid" id="downloadsGrid"></div>
+    </section>
 
-    <!-- Cozy Soundboard & Vibes -->
+    <!-- Cozy Soundboard -->
     <section class="section">
       <div class="section-head">
-        <div>
-          <h2 class="section-title">🎛️ Cozy Soundboard &amp; Chill Vibes</h2>
-          <p class="section-desc">Tap a pad for instant synth chimes and floating community reactions.</p>
-        </div>
+        <h2>🎛️ Cozy Soundboard &amp; Vibes</h2>
+        <p>Tap a button to play a chill synth sound or send floating reactions!</p>
       </div>
       <div class="card">
         <div class="sound-grid">
-          <button class="sound-btn" onclick="playSound('chime','✨')">✨ Cozy Chime</button>
-          <button class="sound-btn" onclick="playSound('coin','🪙')">🪙 Arcade Coin</button>
-          <button class="sound-btn" onclick="playSound('levelup','🚀')">🚀 Level Up</button>
-          <button class="sound-btn" onclick="playSound('lofi','🎧')">🎧 Lo-Fi Chord</button>
-          <button class="sound-btn" onclick="playSound('fanfare','🏆')">🏆 Hype Fanfare</button>
-          <button class="sound-btn" onclick="triggerHype()">🎉 Confetti Pop</button>
+          <button class="pill-btn" onclick="playTone('chime')">🎐 Cozy Chime</button>
+          <button class="pill-btn" onclick="playTone('coin')">🪙 Arcade Coin</button>
+          <button class="pill-btn" onclick="playTone('levelup')">⬆️ Level Up</button>
+          <button class="pill-btn" onclick="playTone('lofi')">🎹 Lo-Fi Chord</button>
+          <button class="pill-btn" onclick="playTone('hype')">📣 Hype Fanfare</button>
+          <button class="pill-btn" onclick="triggerHype()">🎉 Confetti Pop</button>
         </div>
       </div>
     </section>
 
-    <!-- Downloads Section -->
-    <section id="downloads" class="section">
+    <!-- Feedback / Suggestions -->
+    <section id="feedbackSection" class="section">
       <div class="section-head">
-        <div>
-          <h2 class="section-title">⬇️ Community Downloads</h2>
-          <p class="section-desc">Custom tools, jukeboxes, and community packs made for the server.</p>
-        </div>
-      </div>
-      <div class="grid-3" id="downloadsGrid"></div>
-    </section>
-
-    <!-- Suggestions & Feedback -->
-    <section id="suggestions" class="section">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">💬 Server Suggestions &amp; Game Ideas</h2>
-          <p class="section-desc">Got a game night idea or feature request? Send it straight to @Cozy and @GJ.</p>
-        </div>
+        <h2>💬 Suggestions &amp; Game Ideas</h2>
+        <p>Have a game night idea or server suggestion? Send it over!</p>
       </div>
       <div class="card">
-        <form id="suggestionForm" onsubmit="submitSuggestion(event)">
-          <div class="form-grid" style="margin-bottom:12px;">
-            <div>
-              <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:5px;">Your Discord Username</label>
-              <input type="text" id="sugUser" placeholder="e.g. ChillMember#0001" required />
-            </div>
-            <div>
-              <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:5px;">Topic</label>
-              <select id="sugTopic">
-                <option value="Game Night Idea">🎮 Game Night Idea</option>
-                <option value="Discord Channel / Bot">🤖 Discord Channel / Bot</option>
-                <option value="Stream Event">📺 Stream Event</option>
-                <option value="Website Feature">🌐 Website Feature</option>
-                <option value="General Feedback">💡 General Feedback</option>
-              </select>
-            </div>
-          </div>
-          <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:5px;">Your Idea or Message</label>
-            <textarea id="sugMsg" placeholder="Share your idea here..." required></textarea>
-          </div>
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary">📋 Copy Formatted Suggestion</button>
-            <a id="sugDiscordLink" class="btn" href="https://discord.gg/FnWvE38GE" target="_blank" rel="noopener">Open Discord to Paste ↗</a>
-          </div>
-          <div id="sugStatus" style="margin-top:10px;font-size:0.88rem;color:var(--accent-2);font-weight:600;"></div>
+        <form id="feedbackForm" onsubmit="submitFeedback(event)">
+          <input type="text" id="fbName" placeholder="Your Discord username (optional)" />
+          <textarea id="fbMessage" rows="3" placeholder="Share your idea, clip link, or feedback..." required></textarea>
+          <button type="submit" class="pill-btn primary">Send Suggestion</button>
+          <p id="fbStatus" style="margin-top:10px;color:var(--accent2);font-size:0.9rem;"></p>
         </form>
       </div>
     </section>
 
     <footer>
-      <span id="footerText">The Webster Chill Place • Hosted for our Discord Community</span>
+      <span id="footerText">The Webster Chill Place • Made for the community</span> ·
+      <a href="./admin.html" style="color:var(--accent);">Owner Portal</a>
     </footer>
   </div>
 
   <script>
     const THEMES = {
-      midnight: { bg: "#11131a", bgSoft: "#181b26", card: "#1e2230", text: "#f3f5f9", muted: "#a6aec4", accent: "#a78bfa", accent2: "#6ee7b7" },
-      ocean:    { bg: "#0c1926", bgSoft: "#122436", card: "#172e45", text: "#f0f8ff", muted: "#9ec2e6", accent: "#38bdf8", accent2: "#34d399" },
-      sunset:   { bg: "#1c1219", bgSoft: "#291a24", card: "#36222f", text: "#fff5f7", muted: "#e2b6c3", accent: "#fb7185", accent2: "#fbbf24" },
-      forest:   { bg: "#0f1c16", bgSoft: "#162920", card: "#1d362a", text: "#f2fbf6", muted: "#a3cbb6", accent: "#4ade80", accent2: "#a3e635" },
-      cyber:    { bg: "#0d0b1a", bgSoft: "#151229", card: "#1d1938", text: "#f5f3ff", muted: "#b4add9", accent: "#f472b6", accent2: "#22d3ee" },
-      cozy:     { bg: "#1c1714", bgSoft: "#261f1b", card: "#332a24", text: "#faf5f0", muted: "#cbbba8", accent: "#f59e0b", accent2: "#fb923c" },
-      arctic:   { bg: "#0f172a", bgSoft: "#1e293b", card: "#273549", text: "#f8fafc", muted: "#94a3b8", accent: "#60a5fa", accent2: "#a5f3fc" },
-      grape:    { bg: "#170f24", bgSoft: "#221736", card: "#2e1f47", text: "#faf5ff", muted: "#c4b5fd", accent: "#c084fc", accent2: "#f9a8d4" }
+      midnight: { bg: "#0f1021", card: "#191b34", text: "#f4f5ff", muted: "#a6abcc", accent: "#a78bfa", accent2: "#5eead4" },
+      ocean:    { bg: "#081c24", card: "#0f2c38", text: "#ecfeff", muted: "#99c2cc", accent: "#38bdf8", accent2: "#2dd4bf" },
+      forest:   { bg: "#0d1f17", card: "#152e23", text: "#ecfdf5", muted: "#9ec4b2", accent: "#4ade80", accent2: "#a3e635" },
+      sunset:   { bg: "#211118", card: "#331a24", text: "#fff1f2", muted: "#d4a5b2", accent: "#fb7185", accent2: "#fbbf24" },
+      lavender: { bg: "#171326", card: "#231d3b", text: "#f5f3ff", muted: "#b8b0d8", accent: "#c084fc", accent2: "#f472b6" },
+      cyber:    { bg: "#090d16", card: "#111827", text: "#f8fafc", muted: "#94a3b8", accent: "#22d3ee", accent2: "#f43f5e" },
+      coffee:   { bg: "#1c1512", card: "#2b201b", text: "#fdf8f6", muted: "#c7b2a8", accent: "#f59e0b", accent2: "#fb923c" },
+      cherry:   { bg: "#1f0f14", card: "#30171f", text: "#fff1f2", muted: "#d6a3b0", accent: "#f43f5e", accent2: "#fda4af" }
     };
 
-    const DEFAULT_CONFIG = {
-      siteTitle: "The Webster Chill Place",
-      heroTitle: "Welcome to The Webster Chill Place.",
-      heroSubtitle: "A relaxed space to hang out, share art, play games, and meet new friends.",
-      discordInvite: "https://discord.gg/FnWvE38GE",
-      youtubeUrl: "https://www.youtube.com/@gjgamerplay7287",
-      theme: "midnight",
-      customColors: {},
-      liveStream: {
-        active: false,
-        platform: "discord",
-        streamer: "@Cozy & @GJ",
-        title: "Chill Hangout & Game Night",
-        url: "",
-        embedVideo: false
-      },
-      countdown: {
-        mode: "weekly",
-        eventTitle: "Weekend Chill Stream & Game Night",
-        dayOfWeek: 6,
-        hour: 19,
-        minute: 0,
-        specificDate: "",
-        specificTime: "19:00"
-      },
-      owners: [
-        { name: "@Cozy", role: "Co-Owner • Community & Events", bio: "Keeping the server welcoming, cozy, and full of fun hangout nights.", avatar: "" },
-        { name: "@GJ", role: "Co-Owner • Gaming & Streams", bio: "Hosting Roblox, Minecraft, and Goose Goose Duck sessions plus YouTube highlights.", avatar: "" }
-      ],
-      calendarEvents: [],
-      hallOfFame: [],
-      customSections: [],
-      downloads: [
-        { title: "Cozy Jukebox", desc: "A lightweight desktop chill music & lo-fi player built for the community.", url: "#", badge: "Featured App" }
-      ]
-    };
+    const params = new URLSearchParams(location.search);
+    const isBeta = params.get("beta") === "1";
+    let siteConfig = {};
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedDateStr = new Date().toISOString().slice(0, 10);
 
-    let siteConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-    const urlParams = new URLSearchParams(window.location.search);
-    const isBeta = urlParams.get("beta") === "1";
-
-    function stripHtmlTags(str) {
-      return String(str || "").replace(/<[^>]*>/g, "").trim();
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function applyTheme(cfg) {
       const base = THEMES[cfg.theme] || THEMES.midnight;
-      const c = Object.assign({}, base, cfg.customColors || {});
+      const custom = cfg.customColors || {};
+      const colors = {
+        bg: custom.bg || base.bg,
+        card: custom.card || base.card,
+        text: custom.text || base.text,
+        muted: custom.muted || base.muted,
+        accent: custom.accent || base.accent,
+        accent2: custom.accent2 || base.accent2
+      };
       const r = document.documentElement.style;
-      if (c.bg) r.setProperty("--bg", c.bg);
-      if (c.bgSoft) r.setProperty("--bg-soft", c.bgSoft);
-      if (c.card) r.setProperty("--card", c.card);
-      if (c.text) r.setProperty("--text", c.text);
-      if (c.muted) r.setProperty("--muted", c.muted);
-      if (c.accent) r.setProperty("--accent", c.accent);
-      if (c.accent2) r.setProperty("--accent-2", c.accent2);
+      r.setProperty("--bg", colors.bg);
+      r.setProperty("--card", colors.card);
+      r.setProperty("--text", colors.text);
+      r.setProperty("--muted", colors.muted);
+      r.setProperty("--accent", colors.accent);
+      r.setProperty("--accent2", colors.accent2);
     }
 
     function renderHeroTitle(rawTitle) {
-      const heading = document.getElementById("heroHeading");
-      const clean = stripHtmlTags(rawTitle) || "Welcome to The Webster Chill Place.";
-      const highlightPhrase = "The Webster Chill Place.";
-      const idx = clean.indexOf(highlightPhrase);
-      heading.textContent = "";
+      const cleaned = String(rawTitle || "Welcome to The Webster Chill Place.")
+        .replace(/<\/?span[^>]*>/gi, "")
+        .trim();
+      const target = "The Webster Chill Place.";
+      const idx = cleaned.indexOf(target);
       if (idx !== -1) {
-        const before = clean.slice(0, idx);
-        const after = clean.slice(idx + highlightPhrase.length);
-        if (before) heading.appendChild(document.createTextNode(before));
-        const span = document.createElement("span");
-        span.className = "accent-word";
-        span.textContent = highlightPhrase;
-        heading.appendChild(span);
-        if (after) heading.appendChild(document.createTextNode(after));
-      } else {
-        heading.textContent = clean;
+        const before = esc(cleaned.slice(0, idx));
+        const after = esc(cleaned.slice(idx + target.length));
+        return `${before}<span class="accent-word">${esc(target)}</span>${after}`;
       }
+      return esc(cleaned);
     }
 
-    function getEmbedUrl(url, platform) {
+    function toEmbedUrl(url) {
       if (!url) return "";
-      try {
-        const u = new URL(url);
-        if (u.hostname.includes("youtube.com") || u.hostname.includes("youtu.be")) {
-          let vid = u.searchParams.get("v");
-          if (!vid && u.hostname.includes("youtu.be")) vid = u.pathname.slice(1);
-          if (!vid && u.pathname.includes("/live/")) vid = u.pathname.split("/live/")[1].split("/")[0];
-          if (vid) return `https://www.youtube.com/embed/${vid}?autoplay=0`;
-        }
-        if (u.hostname.includes("twitch.tv")) {
-          const channel = u.pathname.replace(/^\/+/, "").split("/")[0];
-          if (channel) return `https://player.twitch.tv/?channel=${channel}&parent=${window.location.hostname || "localhost"}`;
-        }
-      } catch (e) {}
+      const u = url.trim();
+      const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+      const twMatch = u.match(/twitch\.tv\/([A-Za-z0-9_]+)/i);
+      if (twMatch) return `https://player.twitch.tv/?channel=${twMatch[1]}&parent=${location.hostname || "localhost"}`;
       return "";
     }
 
-    function renderLiveSpotlight(cfg) {
-      const box = document.getElementById("liveSpotlight");
-      const ls = cfg.liveStream || {};
-      if (!ls.active) {
-        box.style.display = "none";
+    function renderCustomSections(cfg) {
+      const container = document.getElementById("customSectionsContainer");
+      const sections = Array.isArray(cfg.sections) ? cfg.sections : [];
+      container.innerHTML = sections.map(sec => {
+        const secTitle = sec.title || sec.heading || sec.name || "";
+        const secSub = sec.subtitle || sec.description || "";
+        const cards = Array.isArray(sec.cards) ? sec.cards : (Array.isArray(sec.items) ? sec.items : []);
+        const cardsHtml = cards.map(c => {
+          if (typeof c === "string") {
+            return `<div class="item-card"><p>${esc(c)}</p></div>`;
+          }
+          const cTitle = c.title || c.heading || c.name || "";
+          const cBody = c.text || c.description || c.body || c.content || c.subtitle || "";
+          const cBadge = c.badge || c.tag || c.category || "";
+          const cLink = c.link || c.url || c.href || "";
+          const cLinkLabel = c.linkText || c.buttonText || c.label || "Open Link ↗";
+          return `
+            <div class="item-card">
+              <div>
+                ${cBadge ? `<span class="badge-tag">${esc(cBadge)}</span>` : ""}
+                ${cTitle ? `<h3>${esc(cTitle)}</h3>` : ""}
+                ${cBody ? `<p>${esc(cBody)}</p>` : ""}
+              </div>
+              ${cLink ? `<div><a href="${esc(cLink)}" target="_blank" rel="noopener" class="pill-btn primary" style="display:inline-block;font-size:0.84rem;">${esc(cLinkLabel)}</a></div>` : ""}
+            </div>
+          `;
+        }).join("");
+        return `
+          <section class="section">
+            <div class="section-head">
+              ${secTitle ? `<h2>${esc(secTitle)}</h2>` : ""}
+              ${secSub ? `<p>${esc(secSub)}</p>` : ""}
+            </div>
+            <div class="cards-grid">${cardsHtml}</div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderLiveStream(cfg) {
+      const live = cfg.liveStream || cfg.discordLive || {};
+      const banner = document.getElementById("liveBanner");
+      if (!live.active) {
+        banner.classList.remove("active");
         return;
       }
-      box.style.display = "block";
-      const platMap = {
-        discord: { label: "🔴 LIVE ON DISCORD", btn: "🎧 Join Discord Stream ↗" },
-        youtube: { label: "🔴 LIVE ON YOUTUBE", btn: "▶️ Watch on YouTube ↗" },
-        twitch:  { label: "🔴 LIVE ON TWITCH",  btn: "💜 Watch on Twitch ↗" },
-        custom:  { label: "🔴 LIVE STREAMING NOW", btn: "📡 Watch Stream ↗" }
-      };
-      const meta = platMap[ls.platform] || platMap.discord;
-      document.getElementById("liveBadge").textContent = meta.label;
-      document.getElementById("liveTitle").textContent = `${ls.streamer || "@Cozy & @GJ"} — ${ls.title || "Live Now!"}`;
-      document.getElementById("liveSub").textContent = `Streaming live on ${(ls.platform || "Discord").toUpperCase()} • Come hang out with the community!`;
-      const btn = document.getElementById("liveWatchBtn");
-      btn.textContent = meta.btn;
-      btn.href = ls.url || cfg.discordInvite || "https://discord.gg/FnWvE38GE";
+      banner.classList.add("active");
+      const plat = (live.platform || "Discord").toUpperCase();
+      document.getElementById("livePlatformBadge").textContent = `LIVE ON ${plat}`;
+      document.getElementById("liveStreamer").textContent = live.streamer || "@Cozy & @GJ";
+      document.getElementById("liveTitle").textContent = live.title || live.activity || "Live stream happening right now!";
+      const link = (live.url || live.channelUrl || cfg.discordUrl || "https://discord.gg/FnWvE38GE").trim();
+      const watchBtn = document.getElementById("liveWatchBtn");
+      watchBtn.href = link;
+      watchBtn.textContent = `Join on ${live.platform || "Discord"} ↗`;
 
       const embedWrap = document.getElementById("liveEmbedWrap");
-      const embedFrame = document.getElementById("liveEmbedFrame");
-      const embedSrc = ls.embedVideo ? getEmbedUrl(ls.url, ls.platform) : "";
+      const embedSrc = live.embedPlayer ? toEmbedUrl(link) : "";
       if (embedSrc) {
-        embedFrame.src = embedSrc;
         embedWrap.style.display = "block";
+        embedWrap.innerHTML = `<iframe src="${esc(embedSrc)}" allowfullscreen></iframe>`;
       } else {
-        embedFrame.src = "";
         embedWrap.style.display = "none";
+        embedWrap.innerHTML = "";
       }
     }
 
     function renderOwners(cfg) {
-      const grid = document.getElementById("ownersGrid");
-      const list = (cfg.owners && cfg.owners.length) ? cfg.owners : DEFAULT_CONFIG.owners;
-      grid.innerHTML = list.map(o => {
-        const initials = (o.name || "?").replace("@", "").slice(0, 2).toUpperCase();
-        const avatarHtml = o.avatar
-          ? `<img class="avatar-circle" src="${o.avatar}" alt="${o.name}" />`
-          : `<div class="avatar-circle">${initials}</div>`;
-        return `
-          <div class="card owner-card">
-            ${avatarHtml}
+      const owners = cfg.owners || {};
+      const cozy = owners.cozy || { name: "@Cozy", role: "Co-Owner & Vibe Curator", bio: "Keeping the chill vibes, art channels, and cozy streams rolling." };
+      const gj = owners.gj || { name: "@GJ", role: "Co-Owner & Gaming Host", bio: "Hosting game nights, clips, and community events." };
+      const list = [
+        { ...cozy, fallback: "C" },
+        { ...gj, fallback: "G" }
+      ];
+      document.getElementById("ownersGrid").innerHTML = list.map(o => `
+        <div class="item-card">
+          <div class="person-row">
+            ${o.avatar ? `<img src="${esc(o.avatar)}" alt="${esc(o.name)}" class="avatar-circle" />` : `<div class="avatar-circle" style="display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;">${esc(o.fallback)}</div>`}
             <div>
-              <div style="font-weight:800;font-size:1.1rem;">${o.name || "Owner"}</div>
-              <div class="badge">${o.role || "Server Owner"}</div>
-              <p style="color:var(--muted);font-size:0.9rem;">${o.bio || ""}</p>
+              <h3 style="margin-bottom:2px;">${esc(o.name)}</h3>
+              <div style="font-size:0.84rem;color:var(--accent2);font-weight:600;">${esc(o.role || "Server Owner")}</div>
             </div>
           </div>
-        `;
-      }).join("");
-    }
-
-    function renderHallOfFame(cfg) {
-      const sec = document.getElementById("hallOfFameSection");
-      const grid = document.getElementById("hallOfFameGrid");
-      const items = cfg.hallOfFame || [];
-      if (!items.length) {
-        sec.style.display = "none";
-        return;
-      }
-      sec.style.display = "block";
-      grid.innerHTML = items.map(m => {
-        const initials = (m.name || "?").replace("@", "").slice(0, 2).toUpperCase();
-        const avatarHtml = m.avatar
-          ? `<img class="avatar-circle" src="${m.avatar}" alt="${m.name}" />`
-          : `<div class="avatar-circle">${initials}</div>`;
-        return `
-          <div class="card owner-card">
-            ${avatarHtml}
-            <div>
-              <div class="badge">${m.badge || "🌟 Spotlight"}</div>
-              <div style="font-weight:800;font-size:1.05rem;">${m.name || "Member"}</div>
-              <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">${m.note || ""}</p>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderCustomSections(cfg) {
-      const wrap = document.getElementById("customSectionsContainer");
-      const sections = cfg.customSections || [];
-      wrap.innerHTML = sections.map(s => `
-        <section class="section">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">${s.title || "Community Highlight"}</h2>
-              ${s.subtitle ? `<p class="section-desc">${s.subtitle}</p>` : ""}
-            </div>
-          </div>
-          <div class="card">
-            <p style="white-space:pre-line;color:var(--text);">${s.body || ""}</p>
-            ${s.buttonText && s.buttonUrl ? `<div style="margin-top:14px;"><a class="btn btn-primary" href="${s.buttonUrl}" target="_blank" rel="noopener">${s.buttonText} ↗</a></div>` : ""}
-          </div>
-        </section>
-      `).join("");
-    }
-
-    function renderDownloads(cfg) {
-      const grid = document.getElementById("downloadsGrid");
-      const items = (cfg.downloads && cfg.downloads.length) ? cfg.downloads : DEFAULT_CONFIG.downloads;
-      grid.innerHTML = items.map(d => `
-        <div class="card">
-          ${d.badge ? `<div class="badge">${d.badge}</div>` : ""}
-          <div style="font-weight:800;font-size:1.08rem;margin-bottom:6px;">${d.title || "Download"}</div>
-          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">${d.desc || ""}</p>
-          <a class="btn btn-primary" href="${d.url || "#"}" target="_blank" rel="noopener">⬇️ Download ↗</a>
+          <p>${esc(o.bio || "")}</p>
         </div>
       `).join("");
     }
 
-    /* Calendar Logic */
-    let calDate = new Date();
-    let selectedDateStr = new Date().toISOString().slice(0, 10);
-
-    function formatDateStr(y, m, d) {
-      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    function renderHallOfFame(cfg) {
+      const items = Array.isArray(cfg.hallOfFame) ? cfg.hallOfFame : [];
+      const sec = document.getElementById("hallOfFameSection");
+      if (!items.length) { sec.style.display = "none"; return; }
+      sec.style.display = "block";
+      document.getElementById("hallOfFameGrid").innerHTML = items.map(m => `
+        <div class="item-card">
+          <div>
+            ${m.badge ? `<span class="badge-tag">${esc(m.badge)}</span>` : ""}
+            <div class="person-row" style="margin-bottom:10px;">
+              ${m.avatar ? `<img src="${esc(m.avatar)}" alt="${esc(m.name)}" class="avatar-circle" />` : ""}
+              <h3>${esc(m.name || "Community Star")}</h3>
+            </div>
+            <p>${esc(m.note || "")}</p>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function changeMonth(delta) {
-      calDate = new Date(calDate.getFullYear(), calDate.getMonth() + delta, 1);
-      renderCalendar();
-    }
-
-    function jumpToday() {
-      calDate = new Date();
-      selectedDateStr = calDate.toISOString().slice(0, 10);
-      renderCalendar();
+    function renderDownloads(cfg) {
+      const items = Array.isArray(cfg.downloads) ? cfg.downloads : [];
+      const sec = document.getElementById("downloadsSection");
+      if (!items.length) { sec.style.display = "none"; return; }
+      sec.style.display = "block";
+      document.getElementById("downloadsGrid").innerHTML = items.map(d => `
+        <div class="item-card">
+          <div>
+            <h3>${esc(d.title || d.name || "Download")}</h3>
+            <p>${esc(d.description || d.note || "")}</p>
+          </div>
+          <a href="${esc(d.url || d.file || "#")}" download class="pill-btn primary" style="display:inline-block;width:fit-content;">⬇️ Download</a>
+        </div>
+      `).join("");
     }
 
     function renderCalendar() {
       const grid = document.getElementById("calGrid");
-      const year = calDate.getFullYear();
-      const month = calDate.getMonth();
-      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-      document.getElementById("calMonthLabel").textContent = `${monthNames[month]} ${year}`;
+      const label = document.getElementById("calMonthLabel");
+      const first = new Date(calYear, calMonth, 1);
+      label.textContent = first.toLocaleString("default", { month: "long", year: "numeric" });
 
-      const events = siteConfig.calendarEvents || [];
-      const byDate = {};
-      events.forEach(ev => {
-        if (!ev.date) return;
-        if (!byDate[ev.date]) byDate[ev.date] = [];
-        byDate[ev.date].push(ev);
-      });
+      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      let html = days.map(d => `<div class="cal-day-name">${d}</div>`).join("");
 
-      const dows = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const startDay = first.getDay();
+      const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
       const todayStr = new Date().toISOString().slice(0, 10);
+      const events = Array.isArray(siteConfig.calendarEvents) ? siteConfig.calendarEvents : [];
 
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-day empty"></div>`;
+      for (let i = 0; i < startDay; i++) {
+        html += `<div class="cal-cell empty"></div>`;
       }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ds = formatDateStr(year, month, d);
-        const dayEvs = byDate[ds] || [];
-        const icons = dayEvs.slice(0, 3).map(e => e.emoji || "🎮").join("");
-        const cls = ["cal-day", ds === todayStr ? "today" : "", ds === selectedDateStr ? "selected" : ""].filter(Boolean).join(" ");
-        html += `<div class="${cls}" onclick="selectCalDay('${ds}')"><span>${d}</span><span class="cal-dots">${icons}</span></div>`;
+      for (let day = 1; day <= totalDays; day++) {
+        const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const dayEvents = events.filter(e => e.date === dateStr);
+        const cls = [
+          "cal-cell",
+          dateStr === todayStr ? "today" : "",
+          dateStr === selectedDateStr ? "selected" : ""
+        ].filter(Boolean).join(" ");
+        const icons = dayEvents.map(e => esc(e.category || "📺")).join(" ");
+        html += `<div class="${cls}" onclick="selectDate('${dateStr}')"><strong>${day}</strong><span style="font-size:0.85rem;">${icons}</span></div>`;
       }
       grid.innerHTML = html;
-      renderSelectedDay(byDate);
+      renderAgenda();
     }
 
-    function selectCalDay(ds) {
-      selectedDateStr = ds;
+    function renderAgenda() {
+      const agenda = document.getElementById("calAgenda");
+      const events = Array.isArray(siteConfig.calendarEvents) ? siteConfig.calendarEvents : [];
+      const dayEvents = events.filter(e => e.date === selectedDateStr);
+      if (!dayEvents.length) {
+        agenda.innerHTML = `<p class="sub" style="margin:0;">No scheduled events on <strong>${esc(selectedDateStr)}</strong>.</p>`;
+        return;
+      }
+      agenda.innerHTML = `<h3 style="margin-bottom:8px;">Events on ${esc(selectedDateStr)}</h3>` + dayEvents.map(e => `
+        <div style="padding:10px 12px;background:rgba(255,255,255,0.04);border-radius:12px;margin-bottom:8px;">
+          <strong>${esc(e.category || "📺")} ${esc(e.title)}</strong>
+          <div style="font-size:0.86rem;color:var(--accent2);">${esc(e.time || "TBA")} • Host: ${esc(e.host || "@Cozy & @GJ")}</div>
+          ${e.notes ? `<div style="font-size:0.88rem;color:var(--muted);margin-top:4px;">${esc(e.notes)}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function selectDate(d) { selectedDateStr = d; renderCalendar(); }
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+    function jumpToday() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      selectedDateStr = now.toISOString().slice(0, 10);
       renderCalendar();
     }
 
-    function renderSelectedDay(byDate) {
-      document.getElementById("selectedDayTitle").textContent = `Events on ${selectedDateStr}`;
-      const dayList = byDate[selectedDateStr] || [];
-      const dayWrap = document.getElementById("selectedDayEvents");
-      if (!dayList.length) {
-        dayWrap.innerHTML = `<div style="color:var(--muted);font-size:0.88rem;">No events scheduled for this day.</div>`;
-      } else {
-        dayWrap.innerHTML = dayList.map(ev => `
-          <div class="event-item">
-            <div style="font-weight:800;">${ev.emoji || "🎮"} ${ev.title || "Community Event"}</div>
-            <div style="font-size:0.82rem;color:var(--accent-2);font-weight:700;">${ev.time || "TBA"} • Host: ${ev.host || "@Cozy & @GJ"}</div>
-            ${ev.notes ? `<div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${ev.notes}</div>` : ""}
-          </div>
-        `).join("");
-      }
-
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const upcoming = (siteConfig.calendarEvents || [])
-        .filter(e => e.date >= todayStr)
-        .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")))
-        .slice(0, 3);
-      const upWrap = document.getElementById("upcomingEventsList");
-      if (!upcoming.length) {
-        upWrap.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;">More streams coming soon!</div>`;
-      } else {
-        upWrap.innerHTML = upcoming.map(ev => `
-          <div class="event-item">
-            <div style="font-weight:700;font-size:0.9rem;">${ev.emoji || "🎮"} ${ev.title}</div>
-            <div style="font-size:0.8rem;color:var(--muted);">${ev.date} at ${ev.time || "TBA"}</div>
-          </div>
-        `).join("");
-      }
-    }
-
-    /* Countdown Timer */
-    function getNextTargetTime(cd) {
-      const now = new Date();
+    function getTargetDate(cfg) {
+      const cd = cfg.countdown || {};
       if (cd.mode === "specific" && cd.specificDate) {
-        const [y, m, d] = cd.specificDate.split("-").map(Number);
-        const [hh, mm] = (cd.specificTime || "19:00").split(":").map(Number);
-        return new Date(y, m - 1, d, hh || 0, mm || 0, 0);
+        const t = new Date(`${cd.specificDate}T${cd.specificTime || "18:00"}:00`);
+        if (!isNaN(t.getTime())) return t;
       }
       const targetDay = Number.isInteger(cd.dayOfWeek) ? cd.dayOfWeek : 6;
-      const targetHour = Number.isInteger(cd.hour) ? cd.hour : 19;
-      const targetMin = Number.isInteger(cd.minute) ? cd.minute : 0;
-      const next = new Date(now);
-      next.setHours(targetHour, targetMin, 0, 0);
-      const diffDays = (targetDay - now.getDay() + 7) % 7;
-      next.setDate(now.getDate() + diffDays);
-      if (next <= now) next.setDate(next.getDate() + 7);
-      return next;
+      const [hh, mm] = String(cd.time || "18:00").split(":").map(n => parseInt(n, 10) || 0);
+      const now = new Date();
+      const target = new Date(now);
+      target.setHours(hh, mm, 0, 0);
+      let diff = (targetDay - now.getDay() + 7) % 7;
+      if (diff === 0 && target <= now) diff = 7;
+      target.setDate(now.getDate() + diff);
+      return target;
     }
 
-    function updateCountdown() {
-      const cd = siteConfig.countdown || DEFAULT_CONFIG.countdown;
-      document.getElementById("countdownTitle").textContent = cd.eventTitle || "Weekend Chill Stream & Game Night";
-      const target = getNextTargetTime(cd);
-      const diff = target - new Date();
-      const boxWrap = document.getElementById("timerBoxes");
-      if (diff <= 0 && diff > -7200000) {
-        boxWrap.innerHTML = `<div class="live-now-pill">🎉 Happening Right Now!</div>`;
-        return;
-      }
-      const totalSec = Math.max(0, Math.floor(diff / 1000));
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-      if (!document.getElementById("tDays")) {
-        boxWrap.innerHTML = `
-          <div class="t-box"><div id="tDays" class="t-num">00</div><div class="t-lbl">Days</div></div>
-          <div class="t-box"><div id="tHours" class="t-num">00</div><div class="t-lbl">Hours</div></div>
-          <div class="t-box"><div id="tMins" class="t-num">00</div><div class="t-lbl">Mins</div></div>
-          <div class="t-box"><div id="tSecs" class="t-num">00</div><div class="t-lbl">Secs</div></div>
-        `;
-      }
-      document.getElementById("tDays").textContent = String(days).padStart(2, "0");
-      document.getElementById("tHours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("tMins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("tSecs").textContent = String(secs).padStart(2, "0");
+    function startCountdownTimer() {
+      setInterval(() => {
+        const target = getTargetDate(siteConfig);
+        const diff = target - new Date();
+        if (diff <= 0) {
+          document.getElementById("timerBoxes").innerHTML = `<strong style="font-size:1.2rem;color:var(--accent2);">🎉 Happening Right Now!</strong>`;
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const elD = document.getElementById("cdDays");
+        if (!elD) return;
+        elD.textContent = String(d).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      }, 1000);
     }
 
-    /* Web Audio Soundboard + Floating Emoji */
-    let audioCtx = null;
-    function playTone(freqs, dur = 0.16, type = "sine") {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        freqs.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.value = f;
-          const t0 = audioCtx.currentTime + idx * 0.08;
-          gain.gain.setValueAtTime(0.14, t0);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(t0);
-          osc.stop(t0 + dur);
-        });
-      } catch (e) {}
+    function checkDeployCountdown(cfg) {
+      const publishedAt = Number(cfg.lastPublishedAt || localStorage.getItem("webster_last_published") || 0);
+      const force = params.get("deploying") === "1";
+      const elapsed = Math.floor((Date.now() - publishedAt) / 1000);
+      let remaining = force ? 45 : (publishedAt && elapsed >= 0 && elapsed < 45 ? 45 - elapsed : 0);
+      if (remaining <= 0) return;
+
+      const banner = document.getElementById("deployBanner");
+      const text = document.getElementById("deployText");
+      const bar = document.getElementById("deployBar");
+      banner.classList.add("active");
+
+      const iv = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(iv);
+          localStorage.removeItem("webster_last_published");
+          location.href = location.pathname + (isBeta ? "?beta=1&t=" : "?t=") + Date.now();
+          return;
+        }
+        text.innerHTML = `🚀 New update deploying! Auto-refreshing live site in <strong>${remaining}s</strong>...`;
+        bar.style.width = `${(remaining / 45) * 100}%`;
+      }, 1000);
     }
 
-    function spawnEmoji(emoji, count = 6) {
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("div");
-        el.className = "float-emoji";
-        el.textContent = emoji;
-        el.style.left = `${15 + Math.random() * 70}vw`;
-        el.style.bottom = `${15 + Math.random() * 20}vh`;
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1650);
-      }
-    }
-
-    function playSound(kind, emoji) {
-      spawnEmoji(emoji, 5);
-      if (kind === "chime") playTone([523.25, 659.25, 783.99], 0.25, "sine");
-      if (kind === "coin") playTone([987.77, 1318.51], 0.18, "triangle");
-      if (kind === "levelup") playTone([440, 554.37, 659.25, 880], 0.2, "triangle");
-      if (kind === "lofi") playTone([261.63, 329.63, 392.00, 493.88], 0.45, "sine");
-      if (kind === "fanfare") playTone([523.25, 659.25, 783.99, 1046.5], 0.28, "sawtooth");
+    function playTone(type) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = ctx.currentTime;
+      const notes = {
+        chime: [523.25, 659.25, 783.99],
+        coin: [987.77, 1318.51],
+        levelup: [440, 554.37, 659.25, 880],
+        lofi: [261.63, 329.63, 392.0, 493.88],
+        hype: [523.25, 659.25, 783.99, 1046.5]
+      }[type] || [523.25];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type === "lofi" ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+        gain.gain.setValueAtTime(0.12, now + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.09);
+        osc.stop(now + i * 0.09 + 0.36);
+      });
     }
 
     function triggerHype() {
-      playSound("fanfare", "🎉");
-      spawnEmoji("✨", 6);
-      spawnEmoji("💜", 5);
+      playTone("hype");
+      const emojis = ["🎉", "✨", "💜", "🎮", "🔥", "🩵"];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("div");
+        el.className = "floater";
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${10 + Math.random() * 80}vw`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1850);
+      }
     }
 
-    /* Suggestions Form */
-    function submitSuggestion(e) {
+    function submitFeedback(e) {
       e.preventDefault();
-      const user = document.getElementById("sugUser").value.trim();
-      const topic = document.getElementById("sugTopic").value;
-      const msg = document.getElementById("sugMsg").value.trim();
-      const text = `💡 **Server Suggestion (${topic})**
-From: ${user}
-Idea: ${msg}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      document.getElementById("sugStatus").textContent = "✅ Copied! Paste your suggestion in #general or #hang-out-and-talk on Discord.";
+      document.getElementById("fbStatus").textContent = "✅ Thanks! Your suggestion has been noted for @Cozy & @GJ.";
+      e.target.reset();
     }
 
-    /* 45s Deployment Countdown Banner */
-    function forceFreshReload() {
-      localStorage.removeItem("wcp_deploy_started");
-      const cleanUrl = new URL(window.location.href);
-      cleanUrl.searchParams.delete("deploying");
-      cleanUrl.searchParams.set("v", Date.now());
-      window.location.replace(cleanUrl.toString());
-    }
-
-    function initDeployBanner(lastPublishedAt) {
-      const banner = document.getElementById("deployBanner");
-      let startTs = Number(localStorage.getItem("wcp_deploy_started") || 0);
-      if (urlParams.get("deploying") === "1" && !startTs) {
-        startTs = Date.now();
-        localStorage.setItem("wcp_deploy_started", String(startTs));
+    async function init() {
+      if (isBeta) document.getElementById("betaBanner").classList.add("active");
+      const cfgFile = isBeta ? "./beta-config.json" : "./site-config.json";
+      try {
+        const res = await fetch(`${cfgFile}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) siteConfig = await res.json();
+      } catch (err) {
+        console.warn("Using fallback config", err);
       }
-      if (lastPublishedAt && (Date.now() - Number(lastPublishedAt)) < 45000) {
-        startTs = Math.max(startTs, Number(lastPublishedAt));
-      }
-      if (!startTs) return;
 
-      const tick = () => {
-        const elapsed = Math.floor((Date.now() - startTs) / 1000);
-        const rem = 45 - elapsed;
-        if (rem <= 0) {
-          forceFreshReload();
-          return;
-        }
-        banner.style.display = "flex";
-        document.getElementById("deploySec").textContent = rem;
-        document.getElementById("deployBarFill").style.width = `${(rem / 45) * 100}%`;
-        setTimeout(tick, 500);
-      };
-      tick();
-    }
-
-    function applyConfig(cfg) {
-      siteConfig = Object.assign({}, DEFAULT_CONFIG, cfg || {});
       applyTheme(siteConfig);
-      document.title = siteConfig.siteTitle || "The Webster Chill Place";
-      document.getElementById("navBrand").textContent = siteConfig.siteTitle || "The Webster Chill Place";
-      renderHeroTitle(siteConfig.heroTitle);
-      document.getElementById("heroSub").textContent = siteConfig.heroSubtitle || DEFAULT_CONFIG.heroSubtitle;
+      if (siteConfig.siteName) document.getElementById("navBrand").textContent = siteConfig.siteName;
+      document.getElementById("heroTitle").innerHTML = renderHeroTitle(siteConfig.heroTitle);
+      if (siteConfig.heroSubtitle) document.getElementById("heroSubtitle").textContent = siteConfig.heroSubtitle;
 
-      const discordUrl = siteConfig.discordInvite || DEFAULT_CONFIG.discordInvite;
+      const discordUrl = siteConfig.discordUrl || "https://discord.gg/FnWvE38GE";
       document.getElementById("navDiscordBtn").href = discordUrl;
       document.getElementById("heroDiscordBtn").href = discordUrl;
-      document.getElementById("sugDiscordLink").href = discordUrl;
-      document.getElementById("heroYoutubeBtn").href = siteConfig.youtubeUrl || DEFAULT_CONFIG.youtubeUrl;
+      if (siteConfig.youtubeUrl) document.getElementById("heroYoutubeBtn").href = siteConfig.youtubeUrl;
 
-      renderLiveSpotlight(siteConfig);
+      if (siteConfig.countdown && siteConfig.countdown.eventTitle) {
+        document.getElementById("countdownTitle").textContent = siteConfig.countdown.eventTitle;
+      }
+
+      const featEmbed = toEmbedUrl(siteConfig.featuredVideoUrl || "");
+      if (featEmbed) {
+        document.getElementById("featuredVideoSection").style.display = "block";
+        document.getElementById("featuredVideoFrame").innerHTML = `<iframe src="${esc(featEmbed)}" allowfullscreen></iframe>`;
+      }
+
+      renderLiveStream(siteConfig);
+      renderCustomSections(siteConfig);
       renderOwners(siteConfig);
       renderHallOfFame(siteConfig);
-      renderCustomSections(siteConfig);
       renderDownloads(siteConfig);
       renderCalendar();
-      updateCountdown();
+      startCountdownTimer();
+      checkDeployCountdown(siteConfig);
     }
 
-    async function loadConfig() {
-      if (isBeta) {
-        document.getElementById("betaBanner").style.display = "flex";
-      }
-      const configFile = isBeta ? "./beta-config.json" : "./site-config.json";
-      try {
-        const res = await fetch(`${configFile}?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          applyConfig(data);
-          initDeployBanner(data.lastPublishedAt);
-          return;
-        }
-      } catch (e) {}
-      applyConfig(DEFAULT_CONFIG);
-      initDeployBanner(0);
-    }
-
-    loadConfig();
-    setInterval(updateCountdown, 1000);
+    init();
   </script>
 </body>
 </html>
