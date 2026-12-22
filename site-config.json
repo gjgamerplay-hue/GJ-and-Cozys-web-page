@@ -51,7 +51,8 @@
       "name": "@addi",
       "badge": "🏆🥳NEW MEMBER🥳🏆",
       "note": "Welcome to the discord",
-      "avatar": "./avatars/hof-1797729841941-Screenshot_2026-12-19_at_8.22.07_PM.png"
+      "avatar": "./avatars/hof-1797729841941-Screenshot_2026-12-19_at_8.22.07_PM.png",
+      "role": "NEWEST PERSON"
     }
   ],
   "owners": {
@@ -258,5 +259,5 @@
     "text": "",
     "muted": ""
   },
-  "updatedAt": "2026-12-22T02:00:12.240Z"
+  "updatedAt": "2026-12-22T21:17:32.792Z"
 }
