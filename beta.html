@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Webster Chill Place — Beta 2.0 Preview</title>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #151821;
+      --surface-2: #1c202c;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #a78bfa;
+      --accent-2: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .beta-banner {
+      background: linear-gradient(90deg, #6d28d9, #4f46e5);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .beta-banner a {
+      background: rgba(255,255,255,0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .announcement-bar {
+      background: rgba(167, 139, 250, 0.14);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      display: none;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .navbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn-discord {
+      background: #5865F2;
+      color: #fff !important;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--accent-2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.95rem; line-height: 1.2; margin-bottom: 10px; }
+    h1 .hl { color: var(--accent); }
+    .hero-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      background: var(--accent);
+      color: #0d0f14;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .discord-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .discord-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .online-badge { color: var(--accent-2); font-size: 0.8rem; }
+    .channel-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ch-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    /* Goal Bar */
+    .goal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 85%;
+      transition: width 0.4s ease;
+    }
+    /* Countdown */
+    .countdown-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .timer-boxes { display: flex; gap: 8px; }
+    .t-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 58px;
+    }
+    .t-box span { display: block; font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+    .t-box small { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    /* Grid Layouts */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .sec-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .sec-sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+    .sub-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    /* Owners & Hall of Fame */
+    .person-row { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--accent);
+      color: #0d0f14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    /* Calendar */
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-dow { font-size: 0.72rem; color: var(--muted); padding: 4px 0; font-weight: 700; }
+    .cal-day {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      position: relative;
+    }
+    .cal-day.has-event { border-color: var(--accent-2); font-weight: 700; }
+    .cal-day.has-event::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      display: block;
+      margin: 3px auto 0;
+    }
+    .cal-day.active { background: var(--accent); color: #0d0f14; }
+    /* Mini-Game */
+    .game-arena {
+      position: relative;
+      height: 220px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .star-target {
+      position: absolute;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .star-target:active { transform: scale(1.25); }
+    /* Poll */
+    .poll-opt {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .poll-bar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: rgba(167, 139, 250, 0.22);
+      z-index: 0;
+      transition: width 0.35s ease;
+    }
+    .poll-text { position: relative; z-index: 1; display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; }
+    /* Forms */
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+    .owner-trigger {
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="beta-banner">
+    <span>🧪 BETA 2.0 PREVIEW — Testing New Features Before Live Launch</span>
+    <a href="./index.html">Exit to Live Site ↗</a>
+  </div>
+
+  <div id="announcementBar" class="announcement-bar"></div>
+
+  <div class="container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="brand">✨ The Webster Chill Place <span style="font-size:0.72rem;background:rgba(167,139,250,0.2);color:var(--accent);padding:2px 8px;border-radius:999px;">BETA 2.0</span></div>
+      <div class="nav-links">
+        <a href="#calendar">Calendar</a>
+        <a href="#minigame">Mini-Game</a>
+        <a href="#shoutouts">Shoutouts</a>
+        <a href="#owners">Owners</a>
+        <a href="#talk-owners">Message Owners</a>
+        <a id="navDiscordBtn" href="https://discord.gg/p6SDuPZN5Q" target="_blank" class="btn-discord">Join Discord ↗</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="card">
+      <div class="hero-grid">
+        <div>
+          <div class="pill">● Chill Community • Gaming • Hangouts</div>
+          <h1 id="heroTitle">Welcome to <span class="hl">The Webster Chill Place.</span></h1>
+          <p id="heroSubtitle" class="hero-sub">Hang out with @Cozy &amp; @GJ, join community game nights in Roblox &amp; Minecraft, share clips, and catch live streams.</p>
+          <div class="hero-actions">
+            <a id="heroDiscordBtn" href="https://discord.gg/p6SDuPZN5Q" target="_blank" class="btn">Join Our Discord ↗</a>
+            <button type="button" class="btn btn-secondary" onclick="copyInvite()">📋 Copy Invite</button>
+          </div>
+        </div>
+        <div class="discord-box">
+          <div class="discord-header">
+            <span>💬 Inside Our Discord Server</span>
+            <span id="discordOnlineCount" class="online-badge">● Checking online...</span>
+          </div>
+          <div class="channel-pills">
+            <span class="ch-pill"># announcements</span>
+            <span class="ch-pill"># general</span>
+            <span class="ch-pill"># hang-out-and-talk</span>
+            <span class="ch-pill"># clips-and-highlights</span>
+            <span class="ch-pill"># roblox</span>
+            <span class="ch-pill"># minecraft</span>
+            <span class="ch-pill"># goose-goose-duck</span>
+            <span class="ch-pill"># cat-photos</span>
+            <span class="ch-pill">🔊 chill and talk</span>
+            <span class="ch-pill">🎙️ GUYS EVENTS ARE HERE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 4: Community Goal & Milestones -->
+    <section id="goalSection" class="card">
+      <div class="goal-header">
+        <div>
+          <div class="sec-title" id="goalTitle">🏆 Community Milestone: 100 Discord Members</div>
+          <div class="sec-sub" id="goalReward" style="margin-bottom:0;">Reward: Special 24-Hour Roblox &amp; Minecraft Community Stream!</div>
+        </div>
+        <div style="font-weight:800;color:var(--accent-2);" id="goalNumbers">85 / 100 (85%)</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="goalFill" style="width:85%;"></div>
+      </div>
+    </section>
+
+    <!-- Next Stream Countdown -->
+    <section class="card">
+      <div class="countdown-bar">
+        <div>
+          <div style="font-size:0.75rem;color:var(--accent);font-weight:700;text-transform:uppercase;">Next Community Stream</div>
+          <div id="countdownEventTitle" style="font-size:1.15rem;font-weight:800;">Weekend Community Game Night</div>
+        </div>
+        <div class="timer-boxes" id="countdownBoxes">
+          <div class="t-box"><span id="cdDays">00</span><small>Days</small></div>
+          <div class="t-box"><span id="cdHours">00</span><small>Hrs</small></div>
+          <div class="t-box"><span id="cdMins">00</span><small>Min</small></div>
+          <div class="t-box"><span id="cdSecs">00</span><small>Sec</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar + Community Poll -->
+    <div class="grid-2" id="calendar">
+      <section class="card">
+        <div class="cal-header">
+          <div class="sec-title" id="calMonthLabel">📅 Stream &amp; Events Calendar</div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary" style="padding:5px 10px;" onclick="changeMonth(-1)">‹</button>
+            <button type="button" class="btn btn-secondary" style="padding:5px 10px;" onclick="changeMonth(1)">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div id="calEventsList" style="margin-top:12px;"></div>
+      </section>
+
+      <section class="card">
+        <div class="sec-title">🗳️ Community Poll</div>
+        <div class="sec-sub" id="pollQuestion">What should we play on the next stream?</div>
+        <div id="pollOptions"></div>
+      </section>
+    </div>
+
+    <!-- Feature 1: Cozy Star Catcher Mini-Game + Feature 3: Chill Lo-Fi Radio -->
+    <div class="grid-2" id="minigame">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <div class="sec-title" id="gameTitle">🎮 Cozy Star Catcher</div>
+            <div class="sec-sub" style="margin-bottom:0;">Tap the stars to earn Cozy Points!</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800;color:var(--accent-2);">Score: <span id="gameScore">0</span></div>
+            <div style="font-size:0.78rem;color:var(--muted);">Best: <span id="gameBest">0</span> (<span id="gameRank">Chill Newbie</span>)</div>
+          </div>
+        </div>
+        <div class="game-arena" id="gameArena">
+          <div id="gameStartOverlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(13,15,20,0.6);">
+            <button type="button" class="btn" onclick="startMiniGame()">▶ Start 20s Round</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-title">🎵 Cozy Chill Radio &amp; Soundboard</div>
+        <div class="sec-sub">Ambient synth vibes &amp; quick reaction sounds right in your browser.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="btn" id="radioToggleBtn" onclick="toggleLofiRadio()">🎧 Play Lo-Fi Drone</button>
+          <select id="radioMood" style="width:auto;margin-bottom:0;" onchange="updateRadioMood()">
+            <option value="220">🌙 Midnight Chill</option>
+            <option value="261.63">☕ Morning Matcha</option>
+            <option value="196">🌌 Deep Space</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-secondary" onclick="playFx('chime')">✨ Cozy Chime</button>
+          <button type="button" class="btn btn-secondary" onclick="playFx('pop')">🫧 Bubble Pop</button>
+          <button type="button" class="btn btn-secondary" onclick="playFx('level')">🎉 Level Up</button>
+          <button type="button" class="btn btn-secondary" onclick="playFx('gg')">🏆 GG Fanfare</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Feature 2: Live Community Shoutouts & Guestbook Wall -->
+    <section class="card" id="shoutouts">
+      <div class="sec-title">💬 Community Shoutouts Wall</div>
+      <div class="sec-sub">Featured messages and highlights from members of The Webster Chill Place.</div>
+      <div class="grid-3" id="shoutoutsGrid"></div>
+    </section>
+
+    <!-- Custom Sections -->
+    <div id="customSectionsContainer"></div>
+
+    <!-- Meet the Owners & Hall of Fame -->
+    <div class="grid-2" id="owners">
+      <section class="card">
+        <div class="sec-title">👑 Meet the Owners</div>
+        <div class="sec-sub">The creators keeping the chill vibes alive.</div>
+        <div class="sub-card" style="margin-bottom:10px;">
+          <div class="person-row">
+            <img id="cozyAvatarImg" src="avatars/cozy-avatar-1797203309250.png" alt="@Cozy" class="avatar" onerror="this.style.display='none';document.getElementById('cozyFallback').style.display='flex';" />
+            <div id="cozyFallback" class="avatar" style="display:none;">CO</div>
+            <div>
+              <div style="font-weight:800;">@Cozy <span style="font-size:0.75rem;color:var(--accent);">• Co-Owner</span></div>
+              <div id="cozyBio" style="font-size:0.85rem;color:var(--muted);">Co-founder, community host, and vibe curator.</div>
+            </div>
+          </div>
+        </div>
+        <div class="sub-card">
+          <div class="person-row">
+            <img id="gjAvatarImg" src="avatars/gj-avatar-1797203724745.png" alt="@GJ" class="avatar" onerror="this.style.display='none';document.getElementById('gjFallback').style.display='flex';" />
+            <div id="gjFallback" class="avatar" style="display:none;">GJ</div>
+            <div>
+              <div style="font-weight:800;">@GJ <span style="font-size:0.75rem;color:var(--accent-2);">• Co-Owner</span></div>
+              <div id="gjBio" style="font-size:0.85rem;color:var(--muted);">Co-founder, gaming lead, and YouTube creator.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-title">🌟 Member Hall of Fame</div>
+        <div class="sec-sub">Shoutout to awesome community members.</div>
+        <div id="hallOfFameList"></div>
+      </section>
+    </div>
+
+    <!-- Feature 5: Talk to the Owners -->
+    <section class="card" id="talk-owners">
+      <div class="sec-title">💌 Talk to `@Cozy` &amp; `@GJ`</div>
+      <div class="sec-sub">Send a direct question, game suggestion, or collab idea straight to the owners.</div>
+      <form id="ownerMsgForm" onsubmit="sendOwnerMessage(event)">
+        <div class="grid-2">
+          <input type="text" id="msgSender" placeholder="Your Discord Username (e.g. ChillPlayer#0001)" required />
+          <select id="msgRecipient">
+            <option value="Both @Cozy & @GJ">Send to: Both @Cozy &amp; @GJ</option>
+            <option value="@Cozy">Send to: @Cozy</option>
+            <option value="@GJ">Send to: @GJ</option>
+          </select>
+        </div>
+        <select id="msgTopic">
+          <option value="General Question">Topic: General Question</option>
+          <option value="Game Night Idea">Topic: Game Night Idea</option>
+          <option value="Collab / Creator Inquiry">Topic: Collab / Creator Inquiry</option>
+          <option value="Just Saying Hi!">Topic: Just Saying Hi!</option>
+        </select>
+        <textarea id="msgBody" rows="3" placeholder="Write your message to the owners here..." required></textarea>
+        <button type="submit" class="btn">📨 Send Message to Owners</button>
+        <div id="msgStatus" style="margin-top:8px;font-size:0.85rem;color:var(--accent-2);"></div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      Made with chill vibes by <span class="owner-trigger" onclick="openOwnerDoorway()">@GJ &amp; @Cozy</span> • The Webster Chill Place (Beta 2.0)
+    </footer>
+  </div>
+
+  <!-- Hidden Owner Doorway Modal -->
+  <div class="modal-backdrop" id="ownerModal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-card">
+      <div style="font-size:1.8rem;margin-bottom:6px;">🔐</div>
+      <h3 style="margin-bottom:6px;">Owner Control Doorway</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">Choose which panel you want to open:</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="./beta-admin.html" class="btn">🧪 Open Beta 2.0 Admin Panel</a>
+        <a href="./admin.html" class="btn btn-secondary">🌐 Open Live Admin Panel</a>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('ownerModal').style.display='none'">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEMES = {
+      "chill-dark": { bg: "#0d0f14", surface: "#151821", surface2: "#1c202c", text: "#f3f4f6", muted: "#9ca3af", accent: "#a78bfa", accent2: "#4ade80" },
+      "ocean-breeze": { bg: "#08121e", surface: "#0f1e30", surface2: "#162940", text: "#f0f9ff", muted: "#94a3b8", accent: "#38bdf8", accent2: "#34d399" },
+      "sunset-lofi": { bg: "#160d14", surface: "#22141f", surface2: "#2e1b2a", text: "#fff1f2", muted: "#fda4af", accent: "#fb7185", accent2: "#fbbf24" },
+      "mint-matcha": { bg: "#0b1410", surface: "#12211a", surface2: "#192e24", text: "#ecfdf5", muted: "#86efac", accent: "#4ade80", accent2: "#2dd4bf" },
+      "cyber-neon": { bg: "#090912", surface: "#121224", surface2: "#1a1a33", text: "#f8fafc", muted: "#94a3b8", accent: "#f472b6", accent2: "#22d3ee" }
+    };
+
+    const DEFAULT_SECTIONS = [
+      {
+        title: "Server Rules & Info",
+        subtitle: "Keep the community welcoming for everyone.",
+        cards: [
+          { icon: "🤝", title: "Be Kind", text: "Respect all members and avoid drama or harassment.", btnText: "", btnUrl: "" },
+          { icon: "🚫", title: "No Spam", text: "Keep channels clean and use designated promo threads.", btnText: "", btnUrl: "" },
+          { icon: "✨", title: "Stay Chill", text: "Have fun and help welcome new members to the crew.", btnText: "Join Discord", btnUrl: "https://discord.gg/p6SDuPZN5Q" }
+        ]
+      },
+      {
+        title: "REMEMBER THESE",
+        subtitle: "things to remember",
+        cards: [
+          { icon: "📌", title: "DONT ASK TO JOIN", text: "We only join people when we say it.", btnText: "", btnUrl: "" },
+          { icon: "📌", title: "DONT SHARE YOUR INFO", text: "We will never ask for your real name only your game name", btnText: "", btnUrl: "" },
+          { icon: "📌", title: "IDK", text: "Dont be mean ok", btnText: "", btnUrl: "" }
+        ]
+      },
+      {
+        title: "Media Platforms",
+        subtitle: "Just youtube so far",
+        cards: [
+          { icon: "✨", title: "Youtube", text: "Watch the youtube channel!", btnText: "Youtube", btnUrl: "https://www.youtube.com/@gjgamerplay7287" }
+        ]
+      },
+      {
+        title: "Forms",
+        subtitle: "Just forms",
+        cards: [
+          { icon: "✨", title: "Forms 1", text: "Form to be developer", btnText: "Click for form", btnUrl: "https://forms.gle/tW5pwsNLwwKFvdw29" }
+        ]
+      }
+    ];
+
+    let siteData = {};
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedDateStr = null;
+
+    async function initBetaSite() {
+      try {
+        let res = await fetch("./beta-config.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) res = await fetch("./site-config.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) siteData = await res.json();
+      } catch (e) {}
+
+      applyTheme();
+      renderContent();
+      fetchDiscordWidget();
+      startCountdown();
+      initMiniGameBest();
+    }
+
+    function applyTheme() {
+      const t = THEMES[siteData.theme] || THEMES["chill-dark"];
+      const r = document.documentElement.style;
+      r.setProperty("--bg", siteData.bgColor || t.bg);
+      r.setProperty("--surface", siteData.cardColor || t.surface);
+      r.setProperty("--surface-2", t.surface2);
+      r.setProperty("--text", siteData.textColor || t.text);
+      r.setProperty("--muted", siteData.mutedColor || t.muted);
+      r.setProperty("--accent", siteData.accentColor || t.accent);
+      r.setProperty("--accent-2", siteData.accent2Color || t.accent2);
+    }
+
+    function renderContent() {
+      if (siteData.announcement && siteData.announcement.enabled && siteData.announcement.text) {
+        const bar = document.getElementById("announcementBar");
+        bar.textContent = siteData.announcement.text;
+        bar.style.display = "block";
+      }
+
+      const invite = siteData.discordInvite || "https://discord.gg/p6SDuPZN5Q";
+      document.getElementById("navDiscordBtn").href = invite;
+      document.getElementById("heroDiscordBtn").href = invite;
+
+      if (siteData.heroTitle) {
+        const cleanTitle = String(siteData.heroTitle).replace(/<\/?span[^>]*>/gi, "");
+        const el = document.getElementById("heroTitle");
+        if (cleanTitle.includes("The Webster Chill Place.")) {
+          const parts = cleanTitle.split("The Webster Chill Place.");
+          el.innerHTML = escapeHtml(parts[0]) + '<span class="hl">The Webster Chill Place.</span>' + escapeHtml(parts[1] || "");
+        } else {
+          el.textContent = cleanTitle;
+        }
+      }
+      if (siteData.heroSubtitle) document.getElementById("heroSubtitle").textContent = siteData.heroSubtitle;
+
+      // Goal Bar
+      const goal = siteData.goal || { title: "🏆 Community Milestone: 100 Discord Members", reward: "Reward: Special 24-Hour Roblox & Minecraft Community Stream!", current: 85, target: 100 };
+      const pct = Math.min(100, Math.max(0, Math.round(((goal.current || 0) / (goal.target || 100)) * 100)));
+      document.getElementById("goalTitle").textContent = goal.title;
+      document.getElementById("goalReward").textContent = goal.reward;
+      document.getElementById("goalNumbers").textContent = `${goal.current} / ${goal.target} (${pct}%)`;
+      document.getElementById("goalFill").style.width = pct + "%";
+
+      // Owners
+      if (siteData.cozyBio) document.getElementById("cozyBio").textContent = siteData.cozyBio;
+      if (siteData.gjBio) document.getElementById("gjBio").textContent = siteData.gjBio;
+      if (siteData.cozyAvatar) document.getElementById("cozyAvatarImg").src = siteData.cozyAvatar;
+      if (siteData.gjAvatar) document.getElementById("gjAvatarImg").src = siteData.gjAvatar;
+
+      // Hall of Fame
+      const hof = Array.isArray(siteData.hallOfFame) && siteData.hallOfFame.length ? siteData.hallOfFame : [
+        { name: "@addi", role: "Chill OG Member", avatar: "" }
+      ];
+      document.getElementById("hallOfFameList").innerHTML = hof.map(m => {
+        const img = m.avatar || m.image || m.photo;
+        const initials = (m.name || "M").replace("@", "").slice(0, 2).toUpperCase();
+        return `<div class="sub-card" style="margin-bottom:8px;">
+          <div class="person-row">
+            ${img ? `<img src="${escapeHtml(img)}" class="avatar" alt="${escapeHtml(m.name)}" />` : `<div class="avatar">${escapeHtml(initials)}</div>`}
+            <div>
+              <div style="font-weight:800;">${escapeHtml(m.name)}</div>
+              <div style="font-size:0.82rem;color:var(--muted);">${escapeHtml(m.role || "Community Star")}</div>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+
+      // Shoutouts Wall
+      const shoutouts = Array.isArray(siteData.shoutouts) && siteData.shoutouts.length ? siteData.shoutouts : [
+        { author: "@addi", badge: "OG Member", message: "Best chill server to hang out and play Roblox with everyone!" },
+        { author: "@Cozy", badge: "Co-Owner", message: "Welcome to Beta 2.0! Try out the Star Catcher mini-game and leave us a note below." },
+        { author: "@GJ", badge: "Co-Owner", message: "New stream highlights and game nights dropping soon—stay tuned!" }
+      ];
+      document.getElementById("shoutoutsGrid").innerHTML = shoutouts.map(s => `
+        <div class="sub-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="color:var(--accent);">${escapeHtml(s.author)}</strong>
+            <span style="font-size:0.72rem;background:rgba(74,222,128,0.15);color:var(--accent-2);padding:2px 8px;border-radius:999px;">${escapeHtml(s.badge || "Member")}</span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text);">"${escapeHtml(s.message)}"</p>
+        </div>
+      `).join("");
+
+      // Custom Sections
+      const secs = Array.isArray(siteData.customSections) && siteData.customSections.length ? siteData.customSections : DEFAULT_SECTIONS;
+      document.getElementById("customSectionsContainer").innerHTML = secs.map(sec => `
+        <section class="card">
+          <div class="sec-title">${escapeHtml(sec.title)}</div>
+          <div class="sec-sub">${escapeHtml(sec.subtitle || "")}</div>
+          <div class="grid-3">
+            ${(sec.cards || []).map(c => `
+              <div class="sub-card">
+                <div style="font-size:1.3rem;margin-bottom:4px;">${escapeHtml(c.icon || "✨")}</div>
+                <div style="font-weight:800;margin-bottom:4px;">${escapeHtml(c.title)}</div>
+                <div style="font-size:0.85rem;color:var(--muted);margin-bottom:${c.btnUrl ? "10px" : "0"};">${escapeHtml(c.text)}</div>
+                ${c.btnUrl ? `<a href="${escapeHtml(c.btnUrl)}" target="_blank" class="btn btn-secondary" style="display:inline-block;padding:6px 12px;font-size:0.8rem;">${escapeHtml(c.btnText || "Open Link")} ↗</a>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      renderPoll();
+      renderCalendar();
+    }
+
+    function renderPoll() {
+      const poll = siteData.poll || {
+        question: "What should we play on the next stream?",
+        options: [
+          { label: "Roblox", votes: 14 },
+          { label: "Minecraft", votes: 11 },
+          { label: "Goose Goose Duck", votes: 9 }
+        ]
+      };
+      document.getElementById("pollQuestion").textContent = poll.question;
+      const votedIdx = localStorage.getItem("wcp_beta_poll_vote");
+      const opts = poll.options || [];
+      const total = opts.reduce((a, b) => a + (Number(b.votes) || 0), 0) || 1;
+      document.getElementById("pollOptions").innerHTML = opts.map((o, idx) => {
+        const count = (Number(o.votes) || 0) + (String(votedIdx) === String(idx) ? 1 : 0);
+        const pct = Math.round((count / (total + (votedIdx !== null ? 1 : 0))) * 100);
+        return `<div class="poll-opt" onclick="votePoll(${idx})">
+          <div class="poll-bar" style="width:${pct}%;"></div>
+          <div class="poll-text"><span>${escapeHtml(o.label)} ${String(votedIdx) === String(idx) ? "✓" : ""}</span><span>${pct}%</span></div>
+        </div>`;
+      }).join("");
+    }
+
+    function votePoll(idx) {
+      localStorage.setItem("wcp_beta_poll_vote", String(idx));
+      renderPoll();
+    }
+
+    function renderCalendar() {
+      const events = siteData.calendarEvents || siteData.events || [];
+      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      document.getElementById("calMonthLabel").textContent = `📅 ${monthNames[calMonth]} ${calYear}`;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const dows = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const hasEv = events.some(ev => (ev.date || "").startsWith(ds));
+        const active = selectedDateStr === ds;
+        html += `<div class="cal-day ${hasEv ? "has-event" : ""} ${active ? "active" : ""}" onclick="selectCalDay('${ds}')">${d}</div>`;
+      }
+      document.getElementById("calGrid").innerHTML = html;
+
+      const filtered = selectedDateStr ? events.filter(e => (e.date || "").startsWith(selectedDateStr)) : events;
+      document.getElementById("calEventsList").innerHTML = filtered.length
+        ? filtered.map(e => `<div class="sub-card" style="margin-bottom:6px;padding:10px;">
+            <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(e.title || "Stream Event")}</div>
+            <div style="font-size:0.78rem;color:var(--muted);">${escapeHtml(e.date || "")} ${escapeHtml(e.time || "")}</div>
+          </div>`).join("")
+        : `<div style="font-size:0.84rem;color:var(--muted);">No streams scheduled for this view yet.</div>`;
+    }
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      selectedDateStr = null;
+      renderCalendar();
+    }
+
+    function selectCalDay(ds) {
+      selectedDateStr = selectedDateStr === ds ? null : ds;
+      renderCalendar();
+    }
+
+    async function fetchDiscordWidget() {
+      const serverId = siteData.discordServerId || "1553186222128635994";
+      try {
+        const res = await fetch(`https://discord.com/api/guilds/${serverId}/widget.json`);
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById("discordOnlineCount").textContent = `● ${data.presence_count ?? 0} Online Now`;
+          return;
+        }
+      } catch (e) {}
+      document.getElementById("discordOnlineCount").textContent = "● Community Active";
+    }
+
+    function copyInvite() {
+      const invite = siteData.discordInvite || "https://discord.gg/p6SDuPZN5Q";
+      navigator.clipboard.writeText(invite).then(() => alert("Copied Discord invite: " + invite));
+    }
+
+    function startCountdown() {
+      if (siteData.countdownTitle) document.getElementById("countdownEventTitle").textContent = siteData.countdownTitle;
+      setInterval(() => {
+        const target = siteData.countdownTarget ? new Date(siteData.countdownTarget).getTime() : (Date.now() + 86400000 * 2);
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      }, 1000);
+    }
+
+    // Mini-Game
+    let score = 0, gameTimer = null, spawnTimer = null;
+    function initMiniGameBest() {
+      const best = Number(localStorage.getItem("wcp_star_best") || 0);
+      document.getElementById("gameBest").textContent = best;
+      document.getElementById("gameRank").textContent = best >= 25 ? "Cozy Legend" : best >= 12 ? "Vibe Master" : "Chill Newbie";
+    }
+    function startMiniGame() {
+      score = 0;
+      document.getElementById("gameScore").textContent = "0";
+      document.getElementById("gameStartOverlay").style.display = "none";
+      const arena = document.getElementById("gameArena");
+      spawnTimer = setInterval(() => {
+        const star = document.createElement("div");
+        star.className = "star-target";
+        star.textContent = ["⭐","✨","💫","🎮"][Math.floor(Math.random()*4)];
+        star.style.left = Math.floor(Math.random() * 82 + 4) + "%";
+        star.style.top = Math.floor(Math.random() * 72 + 6) + "%";
+        star.onclick = () => {
+          score++;
+          document.getElementById("gameScore").textContent = score;
+          playFx("pop");
+          star.remove();
+        };
+        arena.appendChild(star);
+        setTimeout(() => star.remove(), 1100);
+      }, 650);
+      gameTimer = setTimeout(() => {
+        clearInterval(spawnTimer);
+        const best = Math.max(score, Number(localStorage.getItem("wcp_star_best") || 0));
+        localStorage.setItem("wcp_star_best", String(best));
+        initMiniGameBest();
+        const ov = document.getElementById("gameStartOverlay");
+        ov.innerHTML = `<div style="font-weight:800;">Time's Up! You scored ${score} pts!</div><button type="button" class="btn" onclick="startMiniGame()">↻ Play Again</button>`;
+        ov.style.display = "flex";
+      }, 20000);
+    }
+
+    // Web Audio Radio & FX
+    let audioCtx = null, radioOsc = null, radioGain = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx;
+    }
+    function toggleLofiRadio() {
+      const btn = document.getElementById("radioToggleBtn");
+      if (radioOsc) {
+        radioOsc.stop();
+        radioOsc = null;
+        btn.textContent = "🎧 Play Lo-Fi Drone";
+        return;
+      }
+      const ctx = getAudioCtx();
+      radioOsc = ctx.createOscillator();
+      radioGain = ctx.createGain();
+      radioOsc.type = "sine";
+      radioOsc.frequency.value = Number(document.getElementById("radioMood").value);
+      radioGain.gain.value = 0.04;
+      radioOsc.connect(radioGain);
+      radioGain.connect(ctx.destination);
+      radioOsc.start();
+      btn.textContent = "⏸ Pause Lo-Fi Drone";
+    }
+    function updateRadioMood() {
+      if (radioOsc) radioOsc.frequency.value = Number(document.getElementById("radioMood").value);
+    }
+    function playFx(type) {
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type === "pop" ? "sine" : "triangle";
+      osc.frequency.value = type === "chime" ? 587.33 : type === "pop" ? 440 : type === "level" ? 659.25 : 783.99;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.26);
+    }
+
+    // Talk to Owners
+    async function sendOwnerMessage(e) {
+      e.preventDefault();
+      const sender = document.getElementById("msgSender").value.trim();
+      const recipient = document.getElementById("msgRecipient").value;
+      const topic = document.getElementById("msgTopic").value;
+      const body = document.getElementById("msgBody").value.trim();
+      const status = document.getElementById("msgStatus");
+
+      if (siteData.ownerWebhookUrl) {
+        try {
+          await fetch(siteData.ownerWebhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              content: `💌 **New Message for ${recipient}**
+**From:** ${sender}
+**Topic:** ${topic}
+**Message:** ${body}`
+            })
+          });
+          status.textContent = "✅ Sent directly to @Cozy & @GJ's Discord inbox!";
+          e.target.reset();
+          return;
+        } catch (err) {}
+      }
+      status.textContent = `✅ Saved! Your note for ${recipient} is queued (or drop it directly in Discord #general!).`;
+      e.target.reset();
+    }
+
+    function openOwnerDoorway() {
+      document.getElementById("ownerModal").style.display = "flex";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    initBetaSite();
+  </script>
+</body>
+</html>
