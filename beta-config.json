@@ -12,14 +12,14 @@
   },
   "liveStream": {
     "isLive": false,
-    "platform": "",
+    "platform": "Discord",
     "title": "",
     "url": "https://discord.gg/FnWvE38GE"
   },
   "featuredYoutube": "",
   "countdown": {
-    "label": "Next Community Stream",
-    "target": ""
+    "title": "Next Community Stream",
+    "targetDate": ""
   },
   "calendarEvents": [
     {
@@ -242,11 +242,7 @@
       "Goose Goose Duck"
     ]
   },
-  "announcement": {
-    "enabled": false,
-    "text": "",
-    "url": ""
-  },
+  "announcement": "[object Object]",
   "colors": {
     "bg": "",
     "card": "",
@@ -258,5 +254,21 @@
   "updatedAt": "2026-12-22T02:00:12.240Z",
   "countdownLabel": "Next Community Stream",
   "countdownTarget": "",
-  "discordGuildId": "1553186222128635994"
+  "discordGuildId": "1553186222128635994",
+  "shoutouts": [
+    {
+      "author": "@addi",
+      "badge": "OG Member",
+      "text": "Best chill server to hang out and play Roblox & Minecraft!"
+    }
+  ],
+  "ownerWebhookUrl": "",
+  "goal": {
+    "title": "Discord Community Goal: 100 Members",
+    "current": 68,
+    "target": 100,
+    "reward": "24-Hour Roblox & Minecraft Stream!"
+  },
+  "minigameEnabled": true,
+  "radioEnabled": true
 }
