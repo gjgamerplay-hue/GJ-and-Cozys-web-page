@@ -201,7 +201,15 @@
   "lastPublishedAt": 1797901687499,
   "featuredVideoUrl": "",
   "clips": [],
-  "advents": [],
+  "advents": [
+    {
+      "day": "Day 1",
+      "unlockDate": "2026-12-22",
+      "title": "Mystery Drop",
+      "message": "Special community surprise! (try our new beta version)",
+      "url": "https://gjgamerplay-hue.github.io/GJ-and-Cozys-web-page/beta.html"
+    }
+  ],
   "isLive": false,
   "liveTitle": "",
   "liveUrl": "https://discord.gg/FnWvE38GE",
@@ -251,5 +259,5 @@
     "text": "",
     "muted": ""
   },
-  "updatedAt": "2026-12-22T21:17:39.878Z"
+  "updatedAt": "2026-12-22T21:22:49.454Z"
 }
