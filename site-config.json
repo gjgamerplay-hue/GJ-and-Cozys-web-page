@@ -43,16 +43,16 @@
       "name": "@addi",
       "badge": "🏆🥳NEW MEMBER🥳🏆",
       "note": "Welcome to the discord",
-      "avatar": "https://github.com/gjgamerplay-hue/GJ-and-Cozys-web-page/blob/main/shit.png",
+      "avatar": "./shit.png",
       "role": "NEWEST PERSON",
-      "image": "https://github.com/gjgamerplay-hue/GJ-and-Cozys-web-page/blob/main/shit.png"
+      "image": "./shit.png"
     },
     {
       "name": "@🐈‍⬛🐈‍⬛",
       "role": "FIRST MEMBER",
-      "avatar": "https://github.com/gjgamerplay-hue/GJ-and-Cozys-web-page/blob/main/ajshit.png",
+      "avatar": "./ajshit.png",
       "note": "Awesome community member!",
-      "image": "https://github.com/gjgamerplay-hue/GJ-and-Cozys-web-page/blob/main/ajshit.png"
+      "image": "./ajshit.png"
     }
   ],
   "owners": {
@@ -267,5 +267,5 @@
     "text": "",
     "muted": ""
   },
-  "updatedAt": "2026-12-22T21:25:26.392Z"
+  "updatedAt": "2026-12-22T21:28:24.079Z"
 }
