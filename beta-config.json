@@ -196,7 +196,7 @@
   "discordServerId": "1553186222128635994",
   "discordInviteUrl": "https://discord.gg/p6SDuPZN5Q",
   "poll": {
-    "enabled": false,
+    "enabled": true,
     "question": "What game should we play next stream?",
     "options": []
   },
