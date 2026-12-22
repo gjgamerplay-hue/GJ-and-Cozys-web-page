@@ -21,26 +21,7 @@
     "title": "Next Community Stream",
     "targetDate": ""
   },
-  "calendarEvents": [
-    {
-      "id": "ev-1797705261966",
-      "title": "DISCORD STREAM",
-      "category": "special",
-      "date": "2027-01-01",
-      "time": "19:00",
-      "host": "@Cozy",
-      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
-    },
-    {
-      "id": "ev_1797901625385",
-      "title": "SPECIAL",
-      "category": "event",
-      "host": "@Cozy",
-      "date": "2026-12-24",
-      "time": "06:00",
-      "notes": ""
-    }
-  ],
+  "calendarEvents": [],
   "hallOfFame": [
     {
       "name": "@addi",
@@ -87,7 +68,7 @@
           "title": "Stay Chill",
           "text": "Have fun and help welcome new members to the crew.",
           "btnText": "Join Discord",
-          "btnUrl": "https://discord.gg/FnWvE38GE"
+          "btnUrl": "https://discord.gg/p6SDuPZN5Q"
         }
       ]
     },
@@ -211,36 +192,13 @@
   "liveUrl": "https://discord.gg/FnWvE38GE",
   "nextEventTitle": "Next Community Game Night",
   "nextEventDate": "",
-  "events": [
-    {
-      "id": "ev-1797705261966",
-      "title": "DISCORD STREAM",
-      "category": "special",
-      "date": "2027-01-01",
-      "time": "19:00",
-      "host": "@Cozy",
-      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
-    },
-    {
-      "id": "ev_1797901625385",
-      "title": "SPECIAL",
-      "category": "event",
-      "host": "@Cozy",
-      "date": "2026-12-24",
-      "time": "06:00",
-      "notes": ""
-    }
-  ],
+  "events": [],
   "discordServerId": "1553186222128635994",
   "discordInviteUrl": "https://discord.gg/p6SDuPZN5Q",
   "poll": {
     "enabled": false,
     "question": "What game should we play next stream?",
-    "options": [
-      "Roblox",
-      "Minecraft",
-      "Goose Goose Duck"
-    ]
+    "options": []
   },
   "announcement": "[object Object]",
   "colors": {
