@@ -1,21 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>The Webster Chill Place — Beta 2.0 Preview</title>
 <style>
   :root {
     --bg: #0d0f14;
     --surface: #151821;
     --surface-2: #1c202c;
-    --border: rgba(255,255,255,0.08);
+    --border: #272c3d;
     --text: #f3f4f6;
     --muted: #9ca3af;
     --accent: #a78bfa;
     --accent-2: #4ade80;
     --danger: #f87171;
-    --gold: #fbbf24;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -23,18 +22,14 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding-bottom: 50px;
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
   }
   a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; border: none; }
-
-  /* Beta Top Banner */
   .beta-banner {
-    background: linear-gradient(90deg, #5b21b6, #7c3aed);
-    color: #fff;
-    padding: 8px 16px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    background: linear-gradient(90deg, rgba(167,139,250,0.22), rgba(74,222,128,0.18));
+    border-bottom: 1px solid var(--accent);
+    padding: 8px 14px;
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -42,529 +37,381 @@
     flex-wrap: wrap;
     position: sticky;
     top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    z-index: 60;
+    backdrop-filter: blur(10px);
   }
-  .beta-banner a {
-    background: rgba(0,0,0,0.28);
-    padding: 4px 10px;
+  .beta-pill {
+    background: var(--accent);
+    color: #0d0f14;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 2px 8px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    letter-spacing: .04em;
   }
-
-  .container { max-width: 1080px; margin: 0 auto; padding: 18px 16px; }
-
-  /* Navbar */
-  .navbar {
+  .announce-bar {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--accent-2);
+    display: none;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 14px; }
+  .nav {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 12px 18px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
-  .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
-  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); }
-  .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
-  .nav-links a:hover { color: var(--text); }
-  .btn-discord {
-    background: #5865F2;
-    color: #fff !important;
-    padding: 7px 14px;
+  .brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .dot-live { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2); }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+  .nav-links a { padding: 6px 10px; border-radius: 10px; color: var(--muted); }
+  .nav-links a:hover { background: var(--surface-2); color: var(--text); }
+  .btn {
+    background: var(--accent);
+    color: #0d0f14;
+    font-weight: 700;
+    border: none;
     border-radius: 10px;
-    font-weight: 600;
-    font-size: 0.88rem;
+    padding: 8px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
-
-  /* Announcement Banner */
-  .announcement-bar {
-    background: rgba(167,139,250,0.14);
-    border: 1px solid rgba(167,139,250,0.35);
+  .btn-ghost {
+    background: var(--surface-2);
     color: var(--text);
-    padding: 10px 16px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-    font-size: 0.92rem;
-    text-align: center;
+    border: 1px solid var(--border);
   }
-
-  /* Hero Grid */
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 18px;
-    margin-bottom: 18px;
-  }
-  @media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; } }
+  .btn-green { background: var(--accent-2); color: #0d0f14; }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
   }
-  .hero-title { font-size: 1.95rem; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+  @media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-title { font-size: clamp(24px, 5vw, 34px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
   .hero-title span { color: var(--accent); }
-  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 16px; }
-  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--accent);
-    color: #0d0f14;
+  .hero-sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ch-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .ch-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+  .online-badge { font-size: 12px; color: var(--accent-2); background: rgba(74,222,128,0.12); padding: 3px 9px; border-radius: 999px; }
+  .ch-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ch-pill { background: var(--surface); border: 1px solid var(--border); padding: 4px 9px; border-radius: 8px; font-size: 12px; color: var(--muted); }
+  .section-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  /* Goal bar */
+  .goal-track { width: 100%; height: 14px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0; }
+  .goal-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .4s ease; }
+  /* Arcade */
+  .arcade-tabs, .diff-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tab-btn {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
     font-weight: 700;
-    padding: 10px 16px;
-    border-radius: 11px;
-    font-size: 0.92rem;
+    cursor: pointer;
+    min-height: 40px;
   }
-  .btn-secondary {
+  .tab-btn.active { background: var(--accent); color: #0d0f14; border-color: var(--accent); }
+  .diff-btn {
     background: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--border);
-    font-weight: 600;
-    padding: 10px 14px;
-    border-radius: 11px;
-    font-size: 0.9rem;
-  }
-
-  /* Discord Channels */
-  .discord-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .online-pill {
-    background: rgba(74,222,128,0.15);
-    color: var(--accent-2);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.8rem;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
     font-weight: 700;
+    cursor: pointer;
   }
-  .channel-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 6px 11px;
-    border-radius: 9px;
-    font-size: 0.83rem;
-    color: var(--muted);
-  }
-
-  /* Countdown & Goal Bars */
-  .countdown-bar {
-    background: linear-gradient(135deg, var(--surface), var(--surface-2));
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px 20px;
-    margin-bottom: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .countdown-timer { font-size: 1.25rem; font-weight: 800; color: var(--accent-2); }
-
-  .goal-bar-wrap { margin-bottom: 22px; }
-  .goal-track {
-    width: 100%;
-    height: 12px;
-    background: var(--surface-2);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 8px;
-  }
-  .goal-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    width: 85%;
-    transition: width 0.4s ease;
-  }
-
-  /* Section Headings */
-  .section-block { margin-bottom: 26px; }
-  .section-head { margin-bottom: 12px; }
-  .section-head h2 { font-size: 1.3rem; font-weight: 800; }
-  .section-head p { color: var(--muted); font-size: 0.9rem; }
-
-  /* Cozy Star Catcher Game */
-  .game-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 18px;
-  }
-  .game-details-box {
+  .diff-btn.active { border-color: var(--accent-2); color: var(--accent-2); background: rgba(74,222,128,0.12); }
+  .rules-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    font-size: 0.88rem;
-  }
-  .game-details-title {
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .legend-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .legend-chip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 0.83rem;
-    font-weight: 600;
-  }
-  .mode-selector {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    padding: 10px 12px;
+    font-size: 12.5px;
     margin-bottom: 12px;
-    align-items: center;
-  }
-  .mode-btn {
-    background: var(--surface-2);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 7px 14px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.86rem;
-  }
-  .mode-btn.active {
-    background: var(--accent);
-    color: #0d0f14;
-    border-color: var(--accent);
-  }
-  .mode-desc {
-    font-size: 0.83rem;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .game-hud {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 12px;
-    background: var(--surface-2);
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.92rem;
+    align-items: center;
   }
-  .game-arena {
+  .rule-chip { background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; }
+  .hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+  .star-arena {
     position: relative;
-    width: 100%;
-    height: 270px;
-    background: radial-gradient(circle at top, #1b2030, #0b0d12);
+    height: 280px;
+    background: radial-gradient(circle at top, #1d2233, #0b0d12);
     border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
-    user-select: none;
     touch-action: manipulation;
-  }
-  .game-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(13,15,20,0.82);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 16px;
-    gap: 10px;
-    z-index: 5;
+    user-select: none;
   }
   .falling-item {
     position: absolute;
-    font-size: 2rem;
-    line-height: 1;
+    font-size: 32px;
     cursor: pointer;
     user-select: none;
-    transform: translate(-50%, -50%);
     padding: 6px;
-    transition: transform 0.08s ease;
+    line-height: 1;
+    transition: transform .08s;
   }
-  .falling-item:active { transform: translate(-50%, -50%) scale(1.25); }
-  .pop-score {
-    position: absolute;
-    font-weight: 800;
-    font-size: 0.95rem;
-    pointer-events: none;
-    animation: floatUp 0.65s ease-out forwards;
-  }
-  @keyframes floatUp {
-    0% { opacity: 1; transform: translate(-50%, 0); }
-    100% { opacity: 0; transform: translate(-50%, -28px); }
-  }
-
-  /* Grid Cards */
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-  .item-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .item-card h3 { font-size: 1.02rem; font-weight: 700; }
-  .item-card p { color: var(--muted); font-size: 0.9rem; }
-  .card-btn {
-    display: inline-block;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 7px 12px;
-    border-radius: 9px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    width: fit-content;
-  }
-
-  /* Calendar */
-  .calendar-wrap {
+  .falling-item:active { transform: scale(1.25); }
+  .mem-grid {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 16px;
+    gap: 8px;
+    max-width: 440px;
+    margin: 0 auto;
   }
-  @media (max-width: 760px) { .calendar-wrap { grid-template-columns: 1fr; } }
-  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
-  .cal-day-name { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
-  .cal-cell {
+  .mem-card {
+    aspect-ratio: 1 / 1;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 8px 4px;
-    font-size: 0.85rem;
-    position: relative;
-    cursor: pointer;
-  }
-  .cal-cell.has-event { border-color: var(--accent-2); font-weight: 700; }
-  .cal-cell.has-event::after {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent-2);
-    position: absolute;
-    bottom: 3px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .cal-cell.selected { background: var(--accent); color: #0d0f14; }
-
-  /* Owners & Members */
-  .owner-card { display: flex; gap: 14px; align-items: center; }
-  .avatar {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: var(--surface-2);
-    border: 2px solid var(--accent);
+    border-radius: 12px;
+    font-size: 26px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
-    flex-shrink: 0;
-  }
-  .badge {
-    display: inline-block;
-    background: rgba(167,139,250,0.16);
-    color: var(--accent);
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-
-  /* Forms & Inputs */
-  .form-group { margin-bottom: 10px; }
-  input, select, textarea {
-    width: 100%;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 0.92rem;
-  }
-
-  /* Soundboard */
-  .sound-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
-  .sound-btn {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 12px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.88rem;
-  }
-
-  /* Footer */
-  footer {
-    margin-top: 34px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.88rem;
-  }
-  .secret-trigger {
     cursor: pointer;
-    color: var(--text);
-    font-weight: 700;
-    text-decoration: underline dotted rgba(167,139,250,0.5);
+    user-select: none;
+    min-height: 58px;
   }
-
-  /* Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.72);
-    display: none;
+  .mem-card.flipped, .mem-card.matched { background: rgba(167,139,250,0.2); border-color: var(--accent); }
+  .mem-card.matched { border-color: var(--accent-2); background: rgba(74,222,128,0.16); }
+  .reflex-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .reflex-tile {
+    aspect-ratio: 1 / 1;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 32px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-    z-index: 200;
+    cursor: pointer;
+    user-select: none;
+    min-height: 84px;
   }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    max-width: 380px;
-    width: 100%;
-    text-align: center;
+  .reflex-tile.lit { border-color: var(--accent); background: rgba(167,139,250,0.18); }
+  /* Grid cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .sub-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .avatar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .avatar {
+    width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--accent); background: var(--surface);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
   }
+  /* Calendar */
+  .cal-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; }
+  @media (max-width: 740px) { .cal-wrap { grid-template-columns: 1fr; } }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 12px; }
+  .cal-dow { color: var(--muted); font-weight: 700; padding-bottom: 4px; }
+  .cal-day {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 4px; cursor: pointer; position: relative; min-height: 38px;
+  }
+  .cal-day.has-ev { border-color: var(--accent-2); font-weight: 800; }
+  .cal-day.has-ev::after {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2);
+    position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  }
+  .cal-day.selected { background: var(--accent); color: #0d0f14; }
+  /* Forms */
+  input, select, textarea {
+    width: 100%; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    font-size: 16px; margin-bottom: 10px; font-family: inherit;
+  }
+  .sound-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 22px; }
+  .owner-trigger { color: var(--accent); font-weight: 700; cursor: pointer; }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+  }
+  .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; max-width: 380px; width: 100%; }
 </style>
 </head>
 <body>
 
 <div class="beta-banner">
-  <span>🧪 BETA 2.0 PREVIEW MODE — Testing New Community Features</span>
-  <a href="./index.html">Exit to Live Site ↗</a>
+  <div><span class="beta-pill">BETA 2.0 PREVIEW</span> Testing upcoming features safely</div>
+  <div style="display:flex;gap:8px;">
+    <a class="btn btn-ghost" href="./index.html" style="padding:5px 10px;font-size:12px;">Live Site ↗</a>
+    <a class="btn" href="./admin.html" style="padding:5px 10px;font-size:12px;">Admin</a>
+  </div>
 </div>
 
-<div class="container">
-  <nav class="navbar">
-    <div class="brand"><span class="brand-dot"></span> The Webster Chill Place</div>
+<div id="announceBar" class="announce-bar"></div>
+
+<div class="wrap">
+  <nav class="nav">
+    <div class="brand"><span class="dot-live"></span> The Webster Chill Place</div>
     <div class="nav-links">
-      <a href="#game">Mini-Game</a>
+      <a href="#arcade">Arcade</a>
       <a href="#calendar">Calendar</a>
       <a href="#owners">Owners</a>
-      <a href="#talk-owners">Message Owners</a>
-      <a class="btn-discord" id="navDiscordBtn" href="https://discord.gg/p6SDuPZN5Q" target="_blank" rel="noopener">Join Discord ↗</a>
+      <a href="#talk">Talk to Owners</a>
+      <a id="navDiscordBtn" class="btn" href="https://discord.gg/p6SDuPZN5Q" target="_blank" rel="noopener">Join Discord ↗</a>
     </div>
   </nav>
 
-  <div id="announcementBar" class="announcement-bar" style="display:none;"></div>
-
-  <div class="hero-grid">
-    <div class="card">
-      <h1 class="hero-title" id="heroTitle">Welcome to <span>The Webster Chill Place.</span></h1>
-      <p class="hero-sub" id="heroSubtitle">A laid-back hangout for streams, Roblox, Minecraft, Goose Goose Duck, clips, and good vibes with @Cozy &amp; @GJ.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" id="heroJoinBtn" href="https://discord.gg/p6SDuPZN5Q" target="_blank" rel="noopener">Join Our Discord</a>
-        <button class="btn-secondary" id="copyInviteBtn" type="button">📋 Copy Invite</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="discord-header">
-        <strong>Inside Our Discord Server</strong>
-        <span class="online-pill" id="discordOnlineBadge">● Checking Online...</span>
-      </div>
-      <div class="channel-pills">
-        <span class="pill"># announcements</span>
-        <span class="pill"># general</span>
-        <span class="pill"># hang-out-and-talk</span>
-        <span class="pill"># clips-and-highlights</span>
-        <span class="pill"># roblox</span>
-        <span class="pill"># minecraft</span>
-        <span class="pill"># goose-goose-duck</span>
-        <span class="pill"># cat-photos</span>
-        <span class="pill">🔊 chill and talk</span>
-        <span class="pill">🎙️ GUYS EVENTS ARE HERE</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="countdown-bar">
+  <!-- Hero -->
+  <section class="card hero-grid">
     <div>
-      <div style="font-size:0.78rem; color:var(--muted); font-weight:700; text-transform:uppercase;">Next Community Stream</div>
-      <div style="font-weight:800; font-size:1.05rem;" id="countdownLabel">Weekend Chill Stream</div>
+      <h1 class="hero-title" id="heroTitle">Welcome to <span>The Webster Chill Place.</span></h1>
+      <p class="hero-sub" id="heroSubtitle">A laid-back Discord &amp; gaming community hosted by @Cozy &amp; @GJ. Hop in voice chat, catch live streams, and chill.</p>
+      <div class="hero-actions">
+        <a id="heroDiscordBtn" class="btn btn-green" href="https://discord.gg/p6SDuPZN5Q" target="_blank" rel="noopener">Join Discord Server ↗</a>
+        <button class="btn btn-ghost" id="copyInviteBtn" type="button">📋 Copy Invite</button>
+      </div>
     </div>
-    <div class="countdown-timer" id="countdownTimer">Loading...</div>
-  </div>
-
-  <div class="card goal-bar-wrap" id="goalSection">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <strong id="goalTitle">🏆 Community Milestone: 100 Discord Members</strong>
-      <span id="goalNumbers" style="color:var(--accent-2); font-weight:700;">85 / 100</span>
+    <div class="ch-box">
+      <div class="ch-head">
+        <span>Inside Our Discord Server</span>
+        <span class="online-badge" id="discordOnlineBadge">● Loading...</span>
+      </div>
+      <div class="ch-list">
+        <span class="ch-pill"># announcements</span>
+        <span class="ch-pill"># general</span>
+        <span class="ch-pill"># hang-out-and-talk</span>
+        <span class="ch-pill"># clips-and-highlights</span>
+        <span class="ch-pill"># roblox</span>
+        <span class="ch-pill"># minecraft</span>
+        <span class="ch-pill"># goose-goose-duck</span>
+        <span class="ch-pill"># cat-photos</span>
+        <span class="ch-pill">🔊 chill and talk</span>
+        <span class="ch-pill">🎙️ GUYS EVENTS ARE HERE</span>
+      </div>
     </div>
-    <p id="goalReward" style="color:var(--muted); font-size:0.86rem; margin-top:4px;">Reward: 24-Hour Roblox &amp; Minecraft Community Stream!</p>
-    <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
-  </div>
+  </section>
 
-  <!-- Cozy Star Catcher Mini-Game -->
-  <section class="section-block" id="game">
-    <div class="section-head">
-      <h2 id="gameHeading">🎮 Cozy Star Catcher</h2>
-      <p>Pick a difficulty mode, tap the good stars before time runs out, and beat your high score!</p>
+  <!-- Community Milestone Goal -->
+  <section class="card" id="goalCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="section-title" style="margin:0;">🏆 <span id="goalTitle">Community Milestone: 100 Discord Members</span></div>
+      <span id="goalCount" style="font-size:13px;font-weight:800;color:var(--accent-2);">82 / 100</span>
+    </div>
+    <div class="goal-track"><div class="goal-fill" id="goalFill" style="width:82%;"></div></div>
+    <div style="font-size:12.5px;color:var(--muted);" id="goalReward">Reward: Special 24-Hour Roblox &amp; Minecraft Community Stream!</div>
+  </section>
+
+  <!-- Cozy Arcade (3 Games + Easy / Medium / Hard) -->
+  <section class="card" id="arcade">
+    <div class="section-title">🎮 Cozy Arcade — 3 Mini-Games</div>
+    <p class="section-sub">Pick a game and difficulty mode (Easy, Medium, or Hard). Your best scores save automatically!</p>
+
+    <div class="arcade-tabs">
+      <button type="button" class="tab-btn active" data-game="star">⭐ Cozy Star Catcher</button>
+      <button type="button" class="tab-btn" data-game="memory">🧠 Emoji Memory Match</button>
+      <button type="button" class="tab-btn" data-game="reflex">⚡ Chill Reflex Tapper</button>
     </div>
 
-    <div class="game-card">
-      <div class="game-details-box">
-        <div class="game-details-title">📖 How to Play &amp; What to Catch</div>
-        <p style="color:var(--muted);">You have <strong>20 seconds</strong> to tap falling stars inside the box below. Only catch the two star types and avoid the bombs!</p>
-        <div class="legend-row">
-          <span class="legend-chip">⭐ Gold Star = <strong style="color:var(--gold);">+1 pt</strong></span>
-          <span class="legend-chip">🌟 Super Shiny Star = <strong style="color:var(--accent-2);">+3 pts</strong></span>
-          <span class="legend-chip">💣 Bomb = <strong style="color:var(--danger);">-3 pts</strong></span>
+    <div class="diff-tabs">
+      <button type="button" class="diff-btn active" data-diff="easy">🌱 Easy</button>
+      <button type="button" class="diff-btn" data-diff="medium">⚡ Medium</button>
+      <button type="button" class="diff-btn" data-diff="hard">🔥 Hard</button>
+    </div>
+
+    <!-- Game 1: Cozy Star Catcher -->
+    <div id="game-star">
+      <div class="rules-box">
+        <strong>📖 How to Play (20s):</strong>
+        <span class="rule-chip">⭐ Gold Star = <b>+1 pt</b></span>
+        <span class="rule-chip">🌟 Super Star = <b>+3 pts</b></span>
+        <span class="rule-chip">💣 Bomb = <b>-3 pts (Avoid!)</b></span>
+      </div>
+      <div class="hud">
+        <span>Score: <b id="starScore">0</b></span>
+        <span>Time: <b id="starTime">20</b>s</span>
+        <span>Best (<span id="starBestMode">Easy</span>): <b id="starBest">0</b></span>
+        <button type="button" class="btn btn-green" id="starStartBtn">▶ Start Game</button>
+      </div>
+      <div class="star-arena" id="starArena"></div>
+    </div>
+
+    <!-- Game 2: Emoji Memory Match -->
+    <div id="game-memory" style="display:none;">
+      <div class="rules-box">
+        <strong>📖 How to Play:</strong>
+        <span class="rule-chip">🃏 Tap 2 cards to flip</span>
+        <span class="rule-chip">✅ Match all pairs in the fewest moves</span>
+        <span class="rule-chip">🌱 Easy: 6 cards • ⚡ Med: 12 • 🔥 Hard: 16</span>
+      </div>
+      <div class="hud">
+        <span>Moves: <b id="memMoves">0</b></span>
+        <span>Pairs: <b id="memPairs">0</b>/<b id="memTotal">3</b></span>
+        <span>Best (<span id="memBestMode">Easy</span>): <b id="memBest">—</b></span>
+        <button type="button" class="btn btn-green" id="memResetBtn">🔄 New Board</button>
+      </div>
+      <div class="mem-grid" id="memGrid"></div>
+    </div>
+
+    <!-- Game 3: Chill Reflex Tapper -->
+    <div id="game-reflex" style="display:none;">
+      <div class="rules-box">
+        <strong>📖 How to Play (20s):</strong>
+        <span class="rule-chip">✨ Cozy Gem = <b>+1 pt</b></span>
+        <span class="rule-chip">👑 Crown Gem = <b>+3 pts</b></span>
+        <span class="rule-chip">💤 Sleepy Ghost = <b>-2 pts (Avoid!)</b></span>
+      </div>
+      <div class="hud">
+        <span>Score: <b id="refScore">0</b></span>
+        <span>Time: <b id="refTime">20</b>s</span>
+        <span>Best (<span id="refBestMode">Easy</span>): <b id="refBest">0</b></span>
+        <button type="button" class="btn btn-green" id="refStartBtn">▶ Start Game</button>
+      </div>
+      <div class="reflex-grid" id="refGrid"></div>
+    </div>
+  </section>
+
+  <!-- Stream & Events Calendar -->
+  <section class="card" id="calendar">
+    <div class="section-title">📅 Stream &amp; Events Calendar</div>
+    <p class="section-sub">Tap any highlighted date to see scheduled streams, or view all upcoming events.</p>
+    <div class="cal-wrap">
+      <div>
+        <div class="cal-head">
+          <button type="button" class="btn btn-ghost" id="calPrev">‹ Prev</button>
+          <strong id="calMonthLabel">Month Year</strong>
+          <button type="button" class="btn btn-ghost" id="calNext">Next ›</button>
         </div>
+        <div class="cal-grid" id="calGrid"></div>
       </div>
-
-      <div class="mode-selector" role="group" aria-label="Game Difficulty">
-        <span style="font-size:0.86rem; font-weight:700; color:var(--muted);">Difficulty:</span>
-        <button type="button" class="mode-btn" data-mode="easy">🌱 Easy</button>
-        <button type="button" class="mode-btn active" data-mode="medium">⚡ Medium</button>
-        <button type="button" class="mode-btn" data-mode="hard">🔥 Hard</button>
-      </div>
-      <div class="mode-desc" id="modeDesc">⚡ Medium Mode: Balanced fall speed, regular + super stars, and occasional bombs.</div>
-
-      <div class="game-hud">
-        <span>Score: <strong id="gameScore" style="color:var(--accent-2);">0</strong></span>
-        <span>Time: <strong id="gameTime">20</strong>s</span>
-        <span>Best (<span id="bestModeLabel">Medium</span>): <strong id="gameBest" style="color:var(--gold);">0</strong></span>
-        <button type="button" class="btn-primary" id="startGameBtn" style="padding:6px 14px; font-size:0.86rem;">▶ Start Game</button>
-      </div>
-
-      <div class="game-arena" id="gameArena">
-        <div class="game-overlay" id="gameOverlay">
-          <div style="font-size:1.15rem; font-weight:800;" id="overlayTitle">Ready to Catch Some Stars?</div>
-          <div style="color:var(--muted); font-size:0.88rem; max-width:340px;" id="overlaySub">
-            Catch <strong>⭐ Gold Stars (+1)</strong> and <strong>🌟 Super Stars (+3)</strong> while dodging <strong>💣 Bombs (-3)</strong>!
-          </div>
-          <button type="button" class="btn-primary" id="overlayStartBtn">▶ Play Now</button>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;" id="calListTitle">Upcoming Events</strong>
+          <button type="button" class="btn btn-ghost" id="calShowAll" style="padding:4px 8px;font-size:12px;">Show All</button>
         </div>
+        <div id="calEventsList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
     </div>
   </section>
@@ -572,622 +419,550 @@
   <!-- Custom Sections -->
   <div id="customSectionsContainer"></div>
 
-  <!-- Calendar -->
-  <section class="section-block" id="calendar">
-    <div class="section-head">
-      <h2>📅 Stream &amp; Events Calendar</h2>
-      <p>Tap a highlighted date to filter streams, or browse all upcoming events.</p>
-    </div>
-    <div class="calendar-wrap">
-      <div class="card">
-        <div class="cal-header">
-          <button type="button" class="btn-secondary" id="prevMonthBtn" style="padding:5px 10px;">‹ Prev</button>
-          <strong id="calMonthLabel">Month Year</strong>
-          <button type="button" class="btn-secondary" id="nextMonthBtn" style="padding:5px 10px;">Next ›</button>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-      </div>
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong id="eventsListTitle">Upcoming Streams</strong>
-          <button type="button" class="btn-secondary" id="resetFilterBtn" style="padding:4px 9px; font-size:0.78rem; display:none;">Show All</button>
-        </div>
-        <div id="eventsList" style="display:flex; flex-direction:column; gap:10px;"></div>
-      </div>
+  <!-- Meet the Owners & Hall of Fame -->
+  <section class="card" id="owners">
+    <div class="section-title">👑 Meet the Owners &amp; Member Hall of Fame</div>
+    <p class="section-sub">The hosts keeping The Webster Chill Place running.</p>
+    <div class="grid-3" id="ownersGrid"></div>
+  </section>
+
+  <!-- Shoutouts & Lo-Fi Radio -->
+  <section class="card">
+    <div class="section-title">🎵 Cozy Chill Radio &amp; Soundboard</div>
+    <p class="section-sub">Tap a vibe tone or play quick community sound effects.</p>
+    <div class="sound-grid">
+      <button type="button" class="btn btn-ghost" onclick="playTone(261.6, 0.45)">🎹 Cozy Chime</button>
+      <button type="button" class="btn btn-ghost" onclick="playTone(329.6, 0.45)">✨ Level Up</button>
+      <button type="button" class="btn btn-ghost" onclick="playTone(392.0, 0.5)">🌟 Star Ping</button>
+      <button type="button" class="btn btn-ghost" onclick="playTone(196.0, 0.6)">🌙 Chill Bass</button>
     </div>
   </section>
 
-  <!-- Owners & Hall of Fame -->
-  <section class="section-block" id="owners">
-    <div class="section-head">
-      <h2>👑 Meet the Owners &amp; Member Hall of Fame</h2>
-      <p>The crew keeping the server chill and fun.</p>
-    </div>
-    <div class="grid-2" style="margin-bottom:14px;">
-      <div class="card owner-card">
-        <img class="avatar" id="cozyAvatarImg" src="avatars/cozy-avatar-1797203309250.png" alt="@Cozy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="avatar" style="display:none;">CO</div>
-        <div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <strong>@Cozy</strong> <span class="badge">Co-Owner</span>
-          </div>
-          <p id="cozyBioText" style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Co-founder of The Webster Chill Place. Always down for chill talks, events, and community games.</p>
-        </div>
+  <!-- Direct Talk to Owners -->
+  <section class="card" id="talk">
+    <div class="section-title">💌 Talk to @Cozy &amp; @GJ</div>
+    <p class="section-sub">Have a question, game suggestion, or want to say hi? Send a direct note to the owners.</p>
+    <form id="talkForm">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+        <select id="talkTo">
+          <option value="Both Owners (@Cozy & @GJ)">Send to: Both Owners</option>
+          <option value="@Cozy">Send to: @Cozy</option>
+          <option value="@GJ">Send to: @GJ</option>
+        </select>
+        <input id="talkFrom" type="text" placeholder="Your Discord or Game Username" required />
       </div>
-      <div class="card owner-card">
-        <img class="avatar" id="gjAvatarImg" src="avatars/gj-avatar-1797203724745.png" alt="@GJ" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="avatar" style="display:none;">GJ</div>
-        <div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <strong>@GJ</strong> <span class="badge">Co-Owner</span>
-          </div>
-          <p id="gjBioText" style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Streamer, builder, and community host. Catch streams and highlights on YouTube &amp; Discord!</p>
-        </div>
-      </div>
-    </div>
-    <div class="grid-3" id="hallOfFameGrid"></div>
-  </section>
-
-  <!-- Community Shoutouts Wall -->
-  <section class="section-block" id="shoutouts">
-    <div class="section-head">
-      <h2>💬 Community Shoutouts Wall</h2>
-      <p>Featured quotes and shoutouts from around the server.</p>
-    </div>
-    <div class="grid-3" id="shoutoutsGrid"></div>
-  </section>
-
-  <!-- Cozy Chill Radio & Soundboard -->
-  <section class="section-block" id="radio">
-    <div class="section-head">
-      <h2>🎵 Cozy Chill Radio &amp; Soundboard</h2>
-      <p>Tap a cozy synth vibe or trigger quick stream reaction sounds.</p>
-    </div>
-    <div class="card">
-      <div class="sound-grid">
-        <button type="button" class="sound-btn" onclick="playTone(261.63, 'sine', 0.6)">🌙 Midnight Chill</button>
-        <button type="button" class="sound-btn" onclick="playTone(329.63, 'triangle', 0.6)">🍵 Matcha Breeze</button>
-        <button type="button" class="sound-btn" onclick="playTone(523.25, 'sine', 0.3)">✨ Star Ding</button>
-        <button type="button" class="sound-btn" onclick="playTone(440, 'square', 0.25)">🎉 Hype Horn</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Talk to the Owners -->
-  <section class="section-block" id="talk-owners">
-    <div class="section-head">
-      <h2>💌 Talk to @Cozy &amp; @GJ</h2>
-      <p>Send a direct question, game idea, or note straight to the owners.</p>
-    </div>
-    <div class="card">
-      <form id="ownerMsgForm">
-        <div class="grid-2">
-          <div class="form-group">
-            <select id="msgRecipient">
-              <option value="Both Owners (@Cozy & @GJ)">Send to: Both Owners (@Cozy &amp; @GJ)</option>
-              <option value="@Cozy">Send to: @Cozy</option>
-              <option value="@GJ">Send to: @GJ</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <input type="text" id="msgSender" placeholder="Your Discord Username (e.g. @User)" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <textarea id="msgBody" rows="3" placeholder="Write your message, stream idea, or question here..." required></textarea>
-        </div>
-        <button type="submit" class="btn-primary">📨 Send Message to Owners</button>
-        <div id="msgStatus" style="margin-top:8px; font-size:0.86rem; color:var(--accent-2);"></div>
-      </form>
-    </div>
+      <textarea id="talkMsg" rows="3" placeholder="Write your message for @Cozy & @GJ..." required></textarea>
+      <button type="submit" class="btn btn-green">📨 Send Message to Owners</button>
+      <div id="talkStatus" style="font-size:13px;margin-top:8px;color:var(--accent-2);"></div>
+    </form>
   </section>
 
   <footer>
-    Made with chill vibes by <span class="secret-trigger" id="secretOwnerTrigger">@GJ &amp; @Cozy</span> · The Webster Chill Place (Beta 2.0)
+    Made for The Webster Chill Place • Hosted by <span class="owner-trigger" id="footerOwnerTrigger">@GJ &amp; @Cozy</span>
   </footer>
 </div>
 
-<!-- Secret Owner Doorway Modal -->
-<div class="modal-backdrop" id="ownerDoorModal">
+<!-- Hidden Footer Owner Doorway -->
+<div class="modal-bg" id="ownerModal">
   <div class="modal-box">
-    <h3 style="margin-bottom:8px;">🔐 Owner Control Doorway</h3>
-    <p style="color:var(--muted); font-size:0.88rem; margin-bottom:14px;">Choose which panel you want to open:</p>
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      <a class="btn-primary" href="./beta-admin.html">🧪 Open Beta 2.0 Admin Panel</a>
-      <a class="btn-secondary" href="./admin.html">⚙️ Open Main Admin Panel</a>
-      <button type="button" class="btn-secondary" id="closeDoorModal">Cancel</button>
+    <h3 style="margin-bottom:6px;">🔐 Owner Access</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Choose which control panel you want to open:</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <a class="btn" href="./admin.html">🛠️ Open Owner Admin Panel</a>
+      <a class="btn btn-ghost" href="./opener.html">📱 Open Website Launcher</a>
+      <button type="button" class="btn btn-ghost" id="closeOwnerModal">Close</button>
     </div>
   </div>
 </div>
 
 <script>
-  const DEFAULT_CONFIG = {
-    discordInvite: "https://discord.gg/p6SDuPZN5Q",
-    discordServerId: "1553186222128635994",
-    heroTitle: "Welcome to The Webster Chill Place.",
-    heroSubtitle: "A laid-back hangout for streams, Roblox, Minecraft, Goose Goose Duck, clips, and good vibes with @Cozy & @GJ.",
-    countdownLabel: "Weekend Community Stream",
-    countdownTarget: new Date(Date.now() + 86400000 * 2).toISOString(),
-    goalTitle: "🏆 Community Milestone: 100 Discord Members",
-    goalCurrent: 85,
-    goalTarget: 100,
-    goalReward: "Reward: 24-Hour Roblox & Minecraft Community Stream!",
-    customSections: [
-      {
-        id: "sec-rules",
-        title: "Server Rules & Info",
-        subtitle: "Keep the community welcoming for everyone.",
-        cards: [
-          { icon: "🤝", title: "Be Kind", text: "Respect all members and avoid drama or harassment.", btnText: "", btnUrl: "" },
-          { icon: "🚫", title: "No Spam", text: "Keep channels clean and use designated promo threads.", btnText: "", btnUrl: "" },
-          { icon: "✨", title: "Stay Chill", text: "Have fun and help welcome new members to the crew.", btnText: "Join Discord", btnUrl: "https://discord.gg/p6SDuPZN5Q" }
-        ]
-      },
-      {
-        id: "sec-1797203743427",
-        title: "REMEMBER THESE",
-        subtitle: "things to remember",
-        cards: [
-          { icon: "📌", title: "DONT ASK TO JOIN", text: "We only join people when we say it.", btnText: "", btnUrl: "" },
-          { icon: "📌", title: "DONT SHARE YOUR INFO", text: "We will never ask for your real name only your game name", btnText: "", btnUrl: "" },
-          { icon: "📌", title: "IDK", text: "Dont be mean ok", btnText: "", btnUrl: "" }
-        ]
-      },
-      {
-        id: "sec-1797286152156",
-        title: "Media Platforms",
-        subtitle: "Just youtube so far",
-        cards: [
-          { icon: "✨", title: "Youtube", text: "Watch the youtube channel!", btnText: "Youtube", btnUrl: "https://www.youtube.com/@gjgamerplay7287" }
-        ]
-      },
-      {
-        id: "sec-1797278462072",
-        title: "Forms",
-        subtitle: "Just forms",
-        cards: [
-          { icon: "✨", title: "Forms 1", text: "Form to be developer", btnText: "Click for form", btnUrl: "https://forms.gle/tW5pwsNLwwKFvdw29" }
-        ]
-      }
-    ],
-    hallOfFame: [
-      { name: "@addi", role: "OG Member", note: "Day-one supporter and chill regular!", avatar: "" }
-    ],
-    shoutouts: [
-      { author: "@Cozy", badge: "Co-Owner", text: "Welcome to Beta 2.0! Try out the updated Cozy Star Catcher game!" },
-      { author: "@GJ", badge: "Co-Owner", text: "Don't forget to check the stream calendar and drop your game ideas below." }
-    ],
-    calendarEvents: []
+const DEFAULT_SECTIONS = [
+  {
+    id: "sec-rules",
+    title: "Server Rules & Info",
+    subtitle: "Keep the community welcoming for everyone.",
+    cards: [
+      { icon: "🤝", title: "Be Kind", text: "Respect all members and avoid drama or harassment.", btnText: "", btnUrl: "" },
+      { icon: "🚫", title: "No Spam", text: "Keep channels clean and use designated promo threads.", btnText: "", btnUrl: "" },
+      { icon: "✨", title: "Stay Chill", text: "Have fun and help welcome new members to the crew.", btnText: "Join Discord", btnUrl: "https://discord.gg/p6SDuPZN5Q" }
+    ]
+  },
+  {
+    id: "sec-1797203743427",
+    title: "REMEMBER THESE",
+    subtitle: "things to remember",
+    cards: [
+      { icon: "📌", title: "DONT ASK TO JOIN", text: "We only join people when we say it.", btnText: "", btnUrl: "" },
+      { icon: "📌", title: "DONT SHARE YOUR INFO", text: "We will never ask for your real name only your game name", btnText: "", btnUrl: "" },
+      { icon: "📌", title: "IDK", text: "Dont be mean ok", btnText: "", btnUrl: "" }
+    ]
+  },
+  {
+    id: "sec-1797286152156",
+    title: "Media Platforms",
+    subtitle: "Just youtube so far",
+    cards: [
+      { icon: "✨", title: "Youtube", text: "Watch the youtube channel!", btnText: "Youtube", btnUrl: "https://www.youtube.com/@gjgamerplay7287" }
+    ]
+  },
+  {
+    id: "sec-1797278462072",
+    title: "Forms",
+    subtitle: "Just forms",
+    cards: [
+      { icon: "✨", title: "Forms 1", text: "Form to be developer", btnText: "Click for form", btnUrl: "https://forms.gle/tW5pwsNLwwKFvdw29" }
+    ]
+  }
+];
+
+let siteCfg = {};
+let calEvents = [];
+let calDate = new Date();
+let selectedDateStr = null;
+
+async function loadConfig() {
+  try {
+    let res = await fetch("./beta-config.json?t=" + Date.now());
+    if (!res.ok) res = await fetch("./site-config.json?t=" + Date.now());
+    if (res.ok) siteCfg = await res.json();
+  } catch (e) {}
+  applyConfig();
+  loadDiscordWidget();
+}
+
+function applyConfig() {
+  if (siteCfg.heroTitle) {
+    const clean = siteCfg.heroTitle.replace(/<\/?span>/gi, "");
+    const el = document.getElementById("heroTitle");
+    if (clean.includes("The Webster Chill Place.")) {
+      el.innerHTML = clean.replace("The Webster Chill Place.", "<span>The Webster Chill Place.</span>");
+    } else {
+      el.textContent = clean;
+    }
+  }
+  if (siteCfg.heroSubtitle) document.getElementById("heroSubtitle").textContent = siteCfg.heroSubtitle;
+
+  const invite = siteCfg.discordInvite || "https://discord.gg/p6SDuPZN5Q";
+  document.getElementById("navDiscordBtn").href = invite;
+  document.getElementById("heroDiscordBtn").href = invite;
+  document.getElementById("copyInviteBtn").onclick = () => {
+    navigator.clipboard?.writeText(invite);
+    document.getElementById("copyInviteBtn").textContent = "✅ Copied!";
+    setTimeout(() => document.getElementById("copyInviteBtn").textContent = "📋 Copy Invite", 1800);
   };
 
-  let activeConfig = { ...DEFAULT_CONFIG };
-  let calDate = new Date();
-  let selectedDateStr = null;
-
-  async function initSite() {
-    try {
-      let res = await fetch("./beta-config.json?t=" + Date.now());
-      if (!res.ok) res = await fetch("./site-config.json?t=" + Date.now());
-      if (res.ok) {
-        const data = await res.json();
-        activeConfig = { ...DEFAULT_CONFIG, ...data };
-      }
-    } catch (e) {}
-
-    applyConfig();
-    fetchDiscordOnline();
+  if (siteCfg.announcement && siteCfg.announcement.enabled && siteCfg.announcement.text) {
+    const bar = document.getElementById("announceBar");
+    bar.textContent = siteCfg.announcement.text;
+    bar.style.display = "block";
   }
 
-  function applyConfig() {
-    const invite = activeConfig.discordInvite || "https://discord.gg/p6SDuPZN5Q";
-    document.getElementById("navDiscordBtn").href = invite;
-    document.getElementById("heroJoinBtn").href = invite;
-    document.getElementById("copyInviteBtn").onclick = () => {
-      navigator.clipboard?.writeText(invite);
-      document.getElementById("copyInviteBtn").textContent = "✅ Copied!";
-      setTimeout(() => document.getElementById("copyInviteBtn").textContent = "📋 Copy Invite", 1800);
-    };
-
-    const rawTitle = (activeConfig.heroTitle || "Welcome to The Webster Chill Place.").replace(/<\/?span>/gi, "");
-    if (rawTitle.includes("The Webster Chill Place.")) {
-      document.getElementById("heroTitle").innerHTML = rawTitle.replace("The Webster Chill Place.", "<span>The Webster Chill Place.</span>");
-    } else {
-      document.getElementById("heroTitle").textContent = rawTitle;
-    }
-    if (activeConfig.heroSubtitle) document.getElementById("heroSubtitle").textContent = activeConfig.heroSubtitle;
-
-    if (activeConfig.announcement && activeConfig.announcement.enabled && activeConfig.announcement.text) {
-      const bar = document.getElementById("announcementBar");
-      bar.textContent = activeConfig.announcement.text;
-      bar.style.display = "block";
-    }
-
-    if (activeConfig.cozyAvatar) document.getElementById("cozyAvatarImg").src = activeConfig.cozyAvatar;
-    if (activeConfig.gjAvatar) document.getElementById("gjAvatarImg").src = activeConfig.gjAvatar;
-    if (activeConfig.cozyBio) document.getElementById("cozyBioText").textContent = activeConfig.cozyBio;
-    if (activeConfig.gjBio) document.getElementById("gjBioText").textContent = activeConfig.gjBio;
-
-    // Goal Bar
-    const cur = Number(activeConfig.goalCurrent ?? 85);
-    const tgt = Math.max(1, Number(activeConfig.goalTarget ?? 100));
-    const pct = Math.min(100, Math.round((cur / tgt) * 100));
-    document.getElementById("goalTitle").textContent = activeConfig.goalTitle || DEFAULT_CONFIG.goalTitle;
-    document.getElementById("goalNumbers").textContent = `${cur} / ${tgt} (${pct}%)`;
-    document.getElementById("goalReward").textContent = activeConfig.goalReward || DEFAULT_CONFIG.goalReward;
-    document.getElementById("goalFill").style.width = pct + "%";
-
-    // Custom Sections
-    const sections = (activeConfig.customSections && activeConfig.customSections.length)
-      ? activeConfig.customSections
-      : DEFAULT_CONFIG.customSections;
-    const secContainer = document.getElementById("customSectionsContainer");
-    secContainer.innerHTML = sections.map(sec => `
-      <section class="section-block">
-        <div class="section-head">
-          <h2>${sec.title || ""}</h2>
-          ${sec.subtitle ? `<p>${sec.subtitle}</p>` : ""}
-        </div>
-        <div class="grid-3">
-          ${(sec.cards || []).map(c => `
-            <div class="item-card">
-              <div>
-                <h3>${c.icon ? c.icon + " " : ""}${c.title || ""}</h3>
-                <p style="margin-top:6px;">${c.text || c.description || ""}</p>
-              </div>
-              ${(c.btnUrl || c.link) ? `<a class="card-btn" href="${c.btnUrl || c.link}" target="_blank" rel="noopener">${c.btnText || c.linkText || "Open ↗"}</a>` : ""}
-            </div>
-          `).join("")}
-        </div>
-      </section>
-    `).join("");
-
-    // Hall of Fame
-    const hof = activeConfig.hallOfFame || DEFAULT_CONFIG.hallOfFame;
-    document.getElementById("hallOfFameGrid").innerHTML = hof.map(m => {
-      const pic = m.avatar || m.image || m.photo || "";
-      const initials = (m.name || "MB").replace("@","").slice(0,2).toUpperCase();
-      return `
-        <div class="item-card" style="flex-direction:row; align-items:center;">
-          ${pic ? `<img class="avatar" style="width:46px;height:46px;" src="${pic}" alt="${m.name}">` : `<div class="avatar" style="width:46px;height:46px;font-size:0.85rem;">${initials}</div>`}
-          <div>
-            <strong>${m.name || "Member"}</strong> <span class="badge">${m.role || "Member"}</span>
-            <p style="font-size:0.84rem; margin-top:3px;">${m.note || ""}</p>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    // Shoutouts
-    const shouts = activeConfig.shoutouts || DEFAULT_CONFIG.shoutouts;
-    document.getElementById("shoutoutsGrid").innerHTML = shouts.map(s => `
-      <div class="item-card">
-        <div>
-          <strong>${s.author || "Member"}</strong> <span class="badge">${s.badge || "Crew"}</span>
-          <p style="margin-top:6px;">"${s.text || ""}"</p>
-        </div>
+  // Sections
+  const sections = (Array.isArray(siteCfg.customSections) && siteCfg.customSections.length) ? siteCfg.customSections : DEFAULT_SECTIONS;
+  const secHost = document.getElementById("customSectionsContainer");
+  secHost.innerHTML = "";
+  sections.forEach(sec => {
+    const box = document.createElement("section");
+    box.className = "card";
+    const cardsHtml = (sec.cards || []).map(c => `
+      <div class="sub-card">
+        <div style="font-weight:800;margin-bottom:4px;">${c.icon || "✨"} ${c.title || ""}</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:${c.btnUrl ? "10px" : "0"};">${c.text || ""}</div>
+        ${c.btnUrl ? `<a class="btn btn-ghost" href="${c.btnUrl}" target="_blank" rel="noopener">${c.btnText || "Open ↗"}</a>` : ""}
       </div>
     `).join("");
+    box.innerHTML = `
+      <div class="section-title">${sec.title || ""}</div>
+      ${sec.subtitle ? `<p class="section-sub">${sec.subtitle}</p>` : ""}
+      <div class="grid-3">${cardsHtml}</div>
+    `;
+    secHost.appendChild(box);
+  });
 
-    // Countdown
-    document.getElementById("countdownLabel").textContent = activeConfig.countdownLabel || "Weekend Community Stream";
-    startCountdown();
-    renderCalendar();
-  }
-
-  function startCountdown() {
-    const target = new Date(activeConfig.countdownTarget || DEFAULT_CONFIG.countdownTarget).getTime();
-    const el = document.getElementById("countdownTimer");
-    function tick() {
-      const diff = target - Date.now();
-      if (diff <= 0) { el.textContent = "🎉 Happening Right Now!"; return; }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      el.textContent = `${d}d ${h}h ${m}m ${s}s`;
-    }
-    tick();
-    setInterval(tick, 1000);
-  }
-
-  async function fetchDiscordOnline() {
-    const guildId = activeConfig.discordServerId || "1553186222128635994";
-    const badge = document.getElementById("discordOnlineBadge");
-    try {
-      const r = await fetch(`https://discord.com/api/guilds/${guildId}/widget.json`);
-      if (r.ok) {
-        const d = await r.json();
-        badge.textContent = `● ${d.presence_count ?? 0} Online Now`;
-        return;
-      }
-    } catch (e) {}
-    badge.textContent = "● Chill Server Active";
-  }
-
-  function renderCalendar() {
-    const events = activeConfig.calendarEvents || activeConfig.events || [];
-    const year = calDate.getFullYear();
-    const month = calDate.getMonth();
-    document.getElementById("calMonthLabel").textContent = calDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-
-    const firstDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const grid = document.getElementById("calGrid");
-    const dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-    let html = dayNames.map(d => `<div class="cal-day-name">${d}</div>`).join("");
-    for (let i = 0; i < firstDay; i++) html += `<div></div>`;
-
-    for (let d = 1; d <= daysInMonth; d++) {
-      const iso = `${year}-${String(month + 1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-      const hasEv = events.some(e => (e.date || "").startsWith(iso));
-      const sel = selectedDateStr === iso ? "selected" : "";
-      html += `<div class="cal-cell ${hasEv ? "has-event" : ""} ${sel}" onclick="selectCalDay('${iso}')">${d}</div>`;
-    }
-    grid.innerHTML = html;
-
-    const filtered = selectedDateStr ? events.filter(e => (e.date || "").startsWith(selectedDateStr)) : events;
-    document.getElementById("eventsListTitle").textContent = selectedDateStr ? `Streams on ${selectedDateStr}` : "Upcoming Streams";
-    document.getElementById("resetFilterBtn").style.display = selectedDateStr ? "inline-block" : "none";
-
-    const listEl = document.getElementById("eventsList");
-    if (!filtered.length) {
-      listEl.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">No streams scheduled for this view yet.</p>`;
-    } else {
-      listEl.innerHTML = filtered.map(ev => `
-        <div style="background:var(--surface-2); border:1px solid var(--border); padding:10px 12px; border-radius:10px;">
-          <strong>${ev.title || "Community Stream"}</strong>
-          <div style="font-size:0.82rem; color:var(--accent-2); margin-top:2px;">${ev.date || ""} ${ev.time ? "· " + ev.time : ""}</div>
-          ${ev.description ? `<p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">${ev.description}</p>` : ""}
+  // Owners & Hall of Fame
+  const ownersGrid = document.getElementById("ownersGrid");
+  const cozyAv = siteCfg.cozyAvatar || "./avatars/cozy-avatar-1797203309250.png";
+  const gjAv = siteCfg.gjAvatar || "./avatars/gj-avatar-1797203724745.png";
+  const cozyBio = siteCfg.cozyBio || "Co-Owner & Community Host at The Webster Chill Place.";
+  const gjBio = siteCfg.gjBio || "Co-Owner, Gamer & Streamer at The Webster Chill Place.";
+  let cards = `
+    <div class="sub-card">
+      <div class="avatar-row">
+        <img class="avatar" src="${cozyAv}" alt="@Cozy" onerror="this.style.display='none'" />
+        <div><strong>@Cozy</strong><div style="font-size:12px;color:var(--accent);">Co-Owner</div></div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);">${cozyBio}</div>
+    </div>
+    <div class="sub-card">
+      <div class="avatar-row">
+        <img class="avatar" src="${gjAv}" alt="@GJ" onerror="this.style.display='none'" />
+        <div><strong>@GJ</strong><div style="font-size:12px;color:var(--accent-2);">Co-Owner</div></div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);">${gjBio}</div>
+    </div>
+  `;
+  const members = Array.isArray(siteCfg.hallOfFame) ? siteCfg.hallOfFame : [
+    { name: "@addi", role: "OG Member", bio: "Chill community regular!", avatar: "./shit.png" }
+  ];
+  members.forEach(m => {
+    const av = m.avatar || m.image || m.photo || "./shit.png";
+    cards += `
+      <div class="sub-card">
+        <div class="avatar-row">
+          <img class="avatar" src="${av}" alt="${m.name || "Member"}" onerror="this.style.display='none'" />
+          <div><strong>${m.name || "Member"}</strong><div style="font-size:12px;color:var(--muted);">${m.role || "VIP Member"}</div></div>
         </div>
-      `).join("");
-    }
-  }
-
-  window.selectCalDay = function(iso) {
-    selectedDateStr = (selectedDateStr === iso) ? null : iso;
-    renderCalendar();
-  };
-  document.getElementById("prevMonthBtn").onclick = () => { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); };
-  document.getElementById("nextMonthBtn").onclick = () => { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); };
-  document.getElementById("resetFilterBtn").onclick = () => { selectedDateStr = null; renderCalendar(); };
-
-  /* ================= COZY STAR CATCHER (EASY / MEDIUM / HARD) ================= */
-  const MODES = {
-    easy: {
-      label: "Easy",
-      desc: "🌱 Easy Mode: Slow, relaxing fall speed with more bonus stars and fewer bombs.",
-      spawnMs: 850,
-      fallSpeedMin: 1.4,
-      fallSpeedMax: 2.3,
-      bombChance: 0.14,
-      superChance: 0.30
-    },
-    medium: {
-      label: "Medium",
-      desc: "⚡ Medium Mode: Balanced fall speed, regular + super stars, and occasional bombs.",
-      spawnMs: 620,
-      fallSpeedMin: 2.3,
-      fallSpeedMax: 3.6,
-      bombChance: 0.24,
-      superChance: 0.25
-    },
-    hard: {
-      label: "Hard",
-      desc: "🔥 Hard Mode: Fast star showers and extra bombs—test your reflexes!",
-      spawnMs: 430,
-      fallSpeedMin: 3.5,
-      fallSpeedMax: 5.2,
-      bombChance: 0.34,
-      superChance: 0.22
-    }
-  };
-
-  let currentMode = "medium";
-  let gameRunning = false;
-  let score = 0;
-  let timeLeft = 20;
-  let spawnTimer = null;
-  let countdownTimer = null;
-  let animFrame = null;
-  let activeItems = [];
-
-  const arena = document.getElementById("gameArena");
-  const overlay = document.getElementById("gameOverlay");
-
-  function getBestKey(mode) { return "cozy_star_best_" + mode; }
-  function updateBestDisplay() {
-    const best = Number(localStorage.getItem(getBestKey(currentMode)) || 0);
-    document.getElementById("bestModeLabel").textContent = MODES[currentMode].label;
-    document.getElementById("gameBest").textContent = best;
-  }
-
-  document.querySelectorAll(".mode-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (gameRunning) stopGame(false);
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentMode = btn.dataset.mode;
-      document.getElementById("modeDesc").textContent = MODES[currentMode].desc;
-      updateBestDisplay();
-    });
+        <div style="font-size:13px;color:var(--muted);">${m.bio || ""}</div>
+      </div>
+    `;
   });
+  ownersGrid.innerHTML = cards;
 
-  function showPop(x, y, text, color) {
-    const pop = document.createElement("div");
-    pop.className = "pop-score";
-    pop.style.left = x + "px";
-    pop.style.top = y + "px";
-    pop.style.color = color;
-    pop.textContent = text;
-    arena.appendChild(pop);
-    setTimeout(() => pop.remove(), 650);
-  }
+  // Calendar
+  calEvents = Array.isArray(siteCfg.calendarEvents) && siteCfg.calendarEvents.length
+    ? siteCfg.calendarEvents
+    : (Array.isArray(siteCfg.events) ? siteCfg.events : []);
+  renderCalendar();
+}
 
-  function spawnItem() {
-    if (!gameRunning) return;
-    const cfg = MODES[currentMode];
-    const roll = Math.random();
-    let type = "star";
-    let emoji = "⭐";
-    let points = 1;
-    let color = "#fbbf24";
-
-    if (roll < cfg.bombChance) {
-      type = "bomb";
-      emoji = "💣";
-      points = -3;
-      color = "#f87171";
-    } else if (roll < cfg.bombChance + cfg.superChance) {
-      type = "super";
-      emoji = "🌟";
-      points = 3;
-      color = "#4ade80";
+async function loadDiscordWidget() {
+  const guildId = siteCfg.discordServerId || "1553186222128635994";
+  try {
+    const r = await fetch(`https://discord.com/api/guilds/${guildId}/widget.json`);
+    if (r.ok) {
+      const d = await r.json();
+      document.getElementById("discordOnlineBadge").textContent = `● ${d.presence_count ?? 0} Online Now`;
+      return;
     }
+  } catch (e) {}
+  document.getElementById("discordOnlineBadge").textContent = "● Active Community";
+}
 
-    const el = document.createElement("div");
-    el.className = "falling-item";
-    el.textContent = emoji;
-    const width = arena.clientWidth || 320;
-    const x = 28 + Math.random() * Math.max(40, width - 56);
-    const y = -18;
-    const speed = cfg.fallSpeedMin + Math.random() * (cfg.fallSpeedMax - cfg.fallSpeedMin);
-    el.style.left = x + "px";
-    el.style.top = y + "px";
+function renderCalendar() {
+  const year = calDate.getFullYear();
+  const month = calDate.getMonth();
+  document.getElementById("calMonthLabel").textContent = calDate.toLocaleString("en-US", { month: "long", year: "numeric" });
+  const grid = document.getElementById("calGrid");
+  const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const hasEv = calEvents.some(e => (e.date || "").startsWith(ds));
+    const sel = selectedDateStr === ds ? "selected" : "";
+    html += `<div class="cal-day ${hasEv ? "has-ev" : ""} ${sel}" onclick="selectCalDay('${ds}')">${d}</div>`;
+  }
+  grid.innerHTML = html;
+  renderEventsList();
+}
 
-    const itemObj = { el, x, y, speed, points, color, caught: false };
+function selectCalDay(ds) {
+  selectedDateStr = (selectedDateStr === ds) ? null : ds;
+  renderCalendar();
+}
 
-    const catchHandler = (e) => {
+function renderEventsList() {
+  const list = document.getElementById("calEventsList");
+  const title = document.getElementById("calListTitle");
+  const filtered = selectedDateStr ? calEvents.filter(e => (e.date || "").startsWith(selectedDateStr)) : calEvents;
+  title.textContent = selectedDateStr ? `Events on ${selectedDateStr}` : "Upcoming Streams & Events";
+  if (!filtered.length) {
+    list.innerHTML = `<div class="sub-card" style="font-size:13px;color:var(--muted);">No scheduled streams for this view yet.</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(ev => `
+    <div class="sub-card">
+      <div style="display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14px;">
+        <span>${ev.title || "Community Stream"}</span>
+        <span style="color:var(--accent-2);font-size:12px;">${ev.platform || "Discord"}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">📅 ${ev.date || ""} ${ev.time ? "• ⏰ " + ev.time : ""}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("calPrev").onclick = () => { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); };
+document.getElementById("calNext").onclick = () => { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); };
+document.getElementById("calShowAll").onclick = () => { selectedDateStr = null; renderCalendar(); };
+
+/* --- ARCADE SYSTEM (3 Games + Easy / Medium / Hard) --- */
+let currentGame = "star";
+let currentDiff = "easy";
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentGame = btn.dataset.game;
+    ["star", "memory", "reflex"].forEach(g => {
+      document.getElementById("game-" + g).style.display = (g === currentGame) ? "block" : "none";
+    });
+    if (currentGame === "memory") initMemory();
+  };
+});
+
+document.querySelectorAll(".diff-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentDiff = btn.dataset.diff;
+    updateBestLabels();
+    if (currentGame === "memory") initMemory();
+  };
+});
+
+function diffLabel() {
+  return currentDiff[0].toUpperCase() + currentDiff.slice(1);
+}
+
+function updateBestLabels() {
+  const lbl = diffLabel();
+  document.getElementById("starBestMode").textContent = lbl;
+  document.getElementById("starBest").textContent = localStorage.getItem("wcp_star_best_" + currentDiff) || "0";
+  document.getElementById("memBestMode").textContent = lbl;
+  document.getElementById("memBest").textContent = localStorage.getItem("wcp_mem_best_" + currentDiff) || "—";
+  document.getElementById("refBestMode").textContent = lbl;
+  document.getElementById("refBest").textContent = localStorage.getItem("wcp_ref_best_" + currentDiff) || "0";
+}
+
+// Game 1: Star Catcher
+let starTimer = null, starSpawner = null, starScore = 0, starTimeLeft = 20;
+document.getElementById("starStartBtn").onclick = () => {
+  clearInterval(starTimer);
+  clearInterval(starSpawner);
+  const arena = document.getElementById("starArena");
+  arena.innerHTML = "";
+  starScore = 0;
+  starTimeLeft = 20;
+  document.getElementById("starScore").textContent = "0";
+  document.getElementById("starTime").textContent = "20";
+
+  const cfg = currentDiff === "easy" ? { spawn: 650, fall: 2800, bombRate: 0.16 }
+            : currentDiff === "medium" ? { spawn: 500, fall: 2100, bombRate: 0.25 }
+            : { spawn: 370, fall: 1550, bombRate: 0.34 };
+
+  starSpawner = setInterval(() => {
+    const item = document.createElement("div");
+    item.className = "falling-item";
+    const r = Math.random();
+    let type = "gold";
+    if (r < cfg.bombRate) { type = "bomb"; item.textContent = "💣"; }
+    else if (r < cfg.bombRate + 0.22) { type = "super"; item.textContent = "🌟"; }
+    else { type = "gold"; item.textContent = "⭐"; }
+
+    item.style.left = Math.max(6, Math.min(86, Math.random() * 88)) + "%";
+    item.style.top = "-36px";
+    arena.appendChild(item);
+
+    const start = performance.now();
+    function fall(now) {
+      if (!item.parentNode) return;
+      const pct = (now - start) / cfg.fall;
+      if (pct >= 1) { item.remove(); return; }
+      item.style.top = (-36 + pct * 320) + "px";
+      requestAnimationFrame(fall);
+    }
+    requestAnimationFrame(fall);
+
+    item.onpointerdown = (e) => {
       e.preventDefault();
-      e.stopPropagation();
-      if (!gameRunning || itemObj.caught) return;
-      itemObj.caught = true;
-      score = Math.max(0, score + itemObj.points);
-      document.getElementById("gameScore").textContent = score;
-      showPop(itemObj.x, itemObj.y, itemObj.points > 0 ? `+${itemObj.points}` : `${itemObj.points}`, itemObj.color);
-      playTone(itemObj.points > 0 ? (itemObj.points === 3 ? 660 : 520) : 160, "sine", 0.14);
-      itemObj.el.remove();
+      if (!item.parentNode) return;
+      item.remove();
+      if (type === "gold") { starScore += 1; playTone(523, 0.12); }
+      else if (type === "super") { starScore += 3; playTone(784, 0.18); }
+      else { starScore = Math.max(0, starScore - 3); playTone(150, 0.25); }
+      document.getElementById("starScore").textContent = starScore;
     };
+  }, cfg.spawn);
 
-    el.addEventListener("pointerdown", catchHandler);
-    arena.appendChild(el);
-    activeItems.push(itemObj);
-  }
+  starTimer = setInterval(() => {
+    starTimeLeft--;
+    document.getElementById("starTime").textContent = starTimeLeft;
+    if (starTimeLeft <= 0) {
+      clearInterval(starTimer);
+      clearInterval(starSpawner);
+      arena.innerHTML = `<div style="display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:6px;">
+        <div style="font-size:20px;font-weight:900;">Time's Up! Score: ${starScore}</div>
+        <div style="font-size:13px;color:var(--muted);">Tap Start Game to play again</div>
+      </div>`;
+      const key = "wcp_star_best_" + currentDiff;
+      const prev = parseInt(localStorage.getItem(key) || "0", 10);
+      if (starScore > prev) localStorage.setItem(key, String(starScore));
+      updateBestLabels();
+    }
+  }, 1000);
+};
 
-  function gameLoop() {
-    if (!gameRunning) return;
-    const maxH = arena.clientHeight + 24;
-    activeItems = activeItems.filter(item => {
-      if (item.caught) return false;
-      item.y += item.speed;
-      item.el.style.top = item.y + "px";
-      if (item.y > maxH) {
-        item.el.remove();
-        return false;
+// Game 2: Memory Match
+const EMOJIS = ["🎮", "🎧", "🐱", "🚀", "🍕", "⭐", "💎", "🔥"];
+let memFlipped = [], memMoves = 0, memMatched = 0, memLock = false;
+function initMemory() {
+  const pairsCount = currentDiff === "easy" ? 3 : currentDiff === "medium" ? 6 : 8;
+  const cols = currentDiff === "easy" ? 3 : 4;
+  const deck = [...EMOJIS.slice(0, pairsCount), ...EMOJIS.slice(0, pairsCount)].sort(() => Math.random() - 0.5);
+  memFlipped = []; memMoves = 0; memMatched = 0; memLock = false;
+  document.getElementById("memMoves").textContent = "0";
+  document.getElementById("memPairs").textContent = "0";
+  document.getElementById("memTotal").textContent = String(pairsCount);
+
+  const grid = document.getElementById("memGrid");
+  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  grid.innerHTML = "";
+  deck.forEach(sym => {
+    const card = document.createElement("div");
+    card.className = "mem-card";
+    card.textContent = "❓";
+    card.onclick = () => {
+      if (memLock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+      card.classList.add("flipped");
+      card.textContent = sym;
+      memFlipped.push({ card, sym });
+      if (memFlipped.length === 2) {
+        memMoves++;
+        document.getElementById("memMoves").textContent = String(memMoves);
+        const [a, b] = memFlipped;
+        if (a.sym === b.sym) {
+          a.card.classList.add("matched");
+          b.card.classList.add("matched");
+          memFlipped = [];
+          memMatched++;
+          document.getElementById("memPairs").textContent = String(memMatched);
+          playTone(659, 0.14);
+          if (memMatched === pairsCount) {
+            const key = "wcp_mem_best_" + currentDiff;
+            const prev = parseInt(localStorage.getItem(key) || "999", 10);
+            if (memMoves < prev) localStorage.setItem(key, String(memMoves));
+            updateBestLabels();
+          }
+        } else {
+          memLock = true;
+          setTimeout(() => {
+            a.card.classList.remove("flipped"); a.card.textContent = "❓";
+            b.card.classList.remove("flipped"); b.card.textContent = "❓";
+            memFlipped = []; memLock = false;
+          }, 650);
+        }
       }
-      return true;
-    });
-    animFrame = requestAnimationFrame(gameLoop);
+    };
+    grid.appendChild(card);
+  });
+}
+document.getElementById("memResetBtn").onclick = initMemory;
+
+// Game 3: Chill Reflex Tapper
+let refTimer = null, refStep = null, refScore = 0, refTimeLeft = 20;
+function buildReflexGrid() {
+  const g = document.getElementById("refGrid");
+  g.innerHTML = "";
+  for (let i = 0; i < 9; i++) {
+    const t = document.createElement("div");
+    t.className = "reflex-tile";
+    t.dataset.idx = String(i);
+    g.appendChild(t);
   }
+}
+buildReflexGrid();
 
-  function startGame() {
-    stopGame(false);
-    score = 0;
-    timeLeft = 20;
-    gameRunning = true;
-    document.getElementById("gameScore").textContent = "0";
-    document.getElementById("gameTime").textContent = "20";
-    overlay.style.display = "none";
+document.getElementById("refStartBtn").onclick = () => {
+  clearInterval(refTimer);
+  clearInterval(refStep);
+  buildReflexGrid();
+  refScore = 0; refTimeLeft = 20;
+  document.getElementById("refScore").textContent = "0";
+  document.getElementById("refTime").textContent = "20";
 
-    spawnItem();
-    spawnTimer = setInterval(spawnItem, MODES[currentMode].spawnMs);
-    countdownTimer = setInterval(() => {
-      timeLeft--;
-      document.getElementById("gameTime").textContent = timeLeft;
-      if (timeLeft <= 0) stopGame(true);
-    }, 1000);
-    animFrame = requestAnimationFrame(gameLoop);
-  }
+  const speed = currentDiff === "easy" ? 850 : currentDiff === "medium" ? 620 : 450;
+  const tiles = Array.from(document.querySelectorAll(".reflex-tile"));
 
-  function stopGame(finished) {
-    gameRunning = false;
-    clearInterval(spawnTimer);
-    clearInterval(countdownTimer);
-    cancelAnimationFrame(animFrame);
-    activeItems.forEach(i => i.el.remove());
-    activeItems = [];
+  refStep = setInterval(() => {
+    tiles.forEach(t => { t.textContent = ""; t.classList.remove("lit"); t.dataset.kind = ""; });
+    const pick = tiles[Math.floor(Math.random() * tiles.length)];
+    const r = Math.random();
+    const kind = r < 0.24 ? "ghost" : r < 0.48 ? "crown" : "gem";
+    pick.dataset.kind = kind;
+    pick.textContent = kind === "ghost" ? "💤" : kind === "crown" ? "👑" : "✨";
+    pick.classList.add("lit");
+  }, speed);
 
-    if (finished) {
-      const prevBest = Number(localStorage.getItem(getBestKey(currentMode)) || 0);
-      const isNewBest = score > prevBest;
-      if (isNewBest) localStorage.setItem(getBestKey(currentMode), String(score));
-      updateBestDisplay();
-
-      document.getElementById("overlayTitle").textContent = isNewBest
-        ? `🎉 New ${MODES[currentMode].label} Best: ${score} pts!`
-        : `⏱️ Time's Up! Score: ${score} pts`;
-      document.getElementById("overlaySub").textContent = `Played on ${MODES[currentMode].label} Mode. Tap below to play again or switch difficulties!`;
-      overlay.style.display = "flex";
-    }
-  }
-
-  document.getElementById("startGameBtn").onclick = startGame;
-  document.getElementById("overlayStartBtn").onclick = startGame;
-  updateBestDisplay();
-
-  /* Web Audio Synth Tone */
-  function playTone(freq, type, dur) {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + dur);
-    } catch (e) {}
-  }
-
-  /* Talk to Owners Form */
-  document.getElementById("ownerMsgForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const to = document.getElementById("msgRecipient").value;
-    const from = document.getElementById("msgSender").value.trim();
-    const body = document.getElementById("msgBody").value.trim();
-    const status = document.getElementById("msgStatus");
-
-    if (activeConfig.ownerWebhookUrl) {
-      try {
-        await fetch(activeConfig.ownerWebhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            content: `💌 **New Message for ${to}**
-**From:** ${from}
-**Message:** ${body}`
-          })
-        });
-        status.textContent = "✅ Sent directly to @Cozy & @GJ's Discord inbox!";
-        e.target.reset();
-        return;
-      } catch (err) {}
-    }
-    status.textContent = "✅ Message saved! You can also ping @Cozy or @GJ directly in Discord anytime.";
-    e.target.reset();
+  tiles.forEach(t => {
+    t.onpointerdown = (e) => {
+      e.preventDefault();
+      const k = t.dataset.kind;
+      if (!k) return;
+      t.dataset.kind = ""; t.textContent = ""; t.classList.remove("lit");
+      if (k === "gem") { refScore += 1; playTone(523, 0.1); }
+      else if (k === "crown") { refScore += 3; playTone(784, 0.16); }
+      else { refScore = Math.max(0, refScore - 2); playTone(160, 0.2); }
+      document.getElementById("refScore").textContent = String(refScore);
+    };
   });
 
-  /* Secret Owner Footer Doorway */
-  document.getElementById("secretOwnerTrigger").onclick = () => {
-    document.getElementById("ownerDoorModal").classList.add("open");
-  };
-  document.getElementById("closeDoorModal").onclick = () => {
-    document.getElementById("ownerDoorModal").classList.remove("open");
-  };
+  refTimer = setInterval(() => {
+    refTimeLeft--;
+    document.getElementById("refTime").textContent = String(refTimeLeft);
+    if (refTimeLeft <= 0) {
+      clearInterval(refTimer);
+      clearInterval(refStep);
+      tiles.forEach(t => { t.textContent = ""; t.classList.remove("lit"); t.dataset.kind = ""; });
+      const key = "wcp_ref_best_" + currentDiff;
+      const prev = parseInt(localStorage.getItem(key) || "0", 10);
+      if (refScore > prev) localStorage.setItem(key, String(refScore));
+      updateBestLabels();
+    }
+  }, 1000);
+};
 
-  initSite();
+// Web Audio helper
+function playTone(freq, dur) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+// Direct Talk to Owners
+document.getElementById("talkForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const to = document.getElementById("talkTo").value;
+  const from = document.getElementById("talkFrom").value.trim();
+  const msg = document.getElementById("talkMsg").value.trim();
+  const status = document.getElementById("talkStatus");
+  if (siteCfg.ownerWebhookUrl) {
+    try {
+      await fetch(siteCfg.ownerWebhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: `💌 **New Website Message** (${to})\n**From:** ${from}\n**Message:** ${msg}` })
+      });
+      status.textContent = "✅ Sent directly to @Cozy & @GJ!";
+      e.target.reset();
+      return;
+    } catch (err) {}
+  }
+  status.textContent = "✅ Message saved! You can also DM @Cozy or @GJ directly on Discord.";
+  e.target.reset();
+};
+
+// Hidden Footer Doorway
+document.getElementById("footerOwnerTrigger").onclick = () => {
+  document.getElementById("ownerModal").style.display = "flex";
+};
+document.getElementById("closeOwnerModal").onclick = () => {
+  document.getElementById("ownerModal").style.display = "none";
+};
+
+updateBestLabels();
+initMemory();
+loadConfig();
 </script>
 </body>
 </html>
