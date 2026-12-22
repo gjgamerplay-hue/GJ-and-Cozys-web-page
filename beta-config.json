@@ -1,33 +1,53 @@
 {
   "heroTitle": "Welcome to The Webster Chill Place.",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
-  "theme": {
-    "name": "Custom",
-    "bg": "#0f1018",
-    "card": "#171926",
-    "text": "#f3f4fa",
-    "muted": "#9aa1c2",
-    "accent": "#a78bfa",
-    "accent2": "#5eead4"
-  },
+  "theme": "ocean-breeze",
   "liveStream": {
     "isLive": false,
-    "platform": "Discord",
+    "platform": "",
     "title": "",
     "url": "https://discord.gg/FnWvE38GE"
   },
   "featuredYoutube": "",
   "countdown": {
-    "title": "Next Community Stream",
-    "targetDate": ""
+    "label": "Next Community Stream",
+    "target": ""
   },
-  "calendarEvents": [],
+  "calendarEvents": [
+    {
+      "id": "ev-1797705261966",
+      "title": "DISCORD STREAM",
+      "category": "special",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "host": "@Cozy",
+      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
+    },
+    {
+      "id": "ev_1797901625385",
+      "title": "SPECIAL",
+      "category": "event",
+      "host": "@Cozy",
+      "date": "2026-12-24",
+      "time": "06:00",
+      "notes": ""
+    }
+  ],
   "hallOfFame": [
     {
       "name": "@addi",
       "badge": "🏆🥳NEW MEMBER🥳🏆",
       "note": "Welcome to the discord",
-      "avatar": "./avatars/hof-1797729841941-Screenshot_2026-12-19_at_8.22.07_PM.png"
+      "avatar": "./shit.png",
+      "role": "NEWEST PERSON",
+      "image": "./shit.png"
+    },
+    {
+      "name": "@🐈‍⬛🐈‍⬛",
+      "role": "FIRST MEMBER",
+      "avatar": "./ajshit.png",
+      "note": "Awesome community member!",
+      "image": "./ajshit.png"
     }
   ],
   "owners": {
@@ -68,7 +88,7 @@
           "title": "Stay Chill",
           "text": "Have fun and help welcome new members to the crew.",
           "btnText": "Join Discord",
-          "btnUrl": "https://discord.gg/p6SDuPZN5Q"
+          "btnUrl": "https://discord.gg/FnWvE38GE"
         }
       ]
     },
@@ -186,21 +206,56 @@
   "lastPublishedAt": 1797901687499,
   "featuredVideoUrl": "",
   "clips": [],
-  "advents": [],
+  "advents": [
+    {
+      "day": "Day 1",
+      "unlockDate": "2026-12-22",
+      "title": "Mystery Drop",
+      "message": "Special community surprise! (try our new beta version)",
+      "url": "https://gjgamerplay-hue.github.io/GJ-and-Cozys-web-page/beta.html"
+    }
+  ],
   "isLive": false,
   "liveTitle": "",
   "liveUrl": "https://discord.gg/FnWvE38GE",
   "nextEventTitle": "Next Community Game Night",
   "nextEventDate": "",
-  "events": [],
+  "events": [
+    {
+      "id": "ev-1797705261966",
+      "title": "DISCORD STREAM",
+      "category": "special",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "host": "@Cozy",
+      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
+    },
+    {
+      "id": "ev_1797901625385",
+      "title": "SPECIAL",
+      "category": "event",
+      "host": "@Cozy",
+      "date": "2026-12-24",
+      "time": "06:00",
+      "notes": ""
+    }
+  ],
   "discordServerId": "1553186222128635994",
   "discordInviteUrl": "https://discord.gg/p6SDuPZN5Q",
   "poll": {
-    "enabled": true,
+    "enabled": false,
     "question": "What game should we play next stream?",
-    "options": []
+    "options": [
+      "Roblox",
+      "Minecraft",
+      "Goose Goose Duck"
+    ]
   },
-  "announcement": "[object Object]",
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "url": ""
+  },
   "colors": {
     "bg": "",
     "card": "",
@@ -209,24 +264,8 @@
     "text": "",
     "muted": ""
   },
-  "updatedAt": "2026-12-22T02:00:12.240Z",
+  "updatedAt": "2026-12-22T21:28:35.190Z",
   "countdownLabel": "Next Community Stream",
   "countdownTarget": "",
-  "discordGuildId": "1553186222128635994",
-  "shoutouts": [
-    {
-      "author": "@addi",
-      "badge": "OG Member",
-      "text": "Best chill server to hang out and play Roblox & Minecraft!"
-    }
-  ],
-  "ownerWebhookUrl": "",
-  "goal": {
-    "title": "Discord Community Goal: 100 Members",
-    "current": 68,
-    "target": 100,
-    "reward": "24-Hour Roblox & Minecraft Stream!"
-  },
-  "minigameEnabled": true,
-  "radioEnabled": true
+  "discordGuildId": "1553186222128635994"
 }
