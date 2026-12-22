@@ -1,15 +1,7 @@
 {
   "heroTitle": "Welcome to The Webster Chill Place.",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
-  "theme": {
-    "name": "Custom",
-    "bg": "#0f1018",
-    "card": "#171926",
-    "text": "#f3f4fa",
-    "muted": "#9aa1c2",
-    "accent": "#a78bfa",
-    "accent2": "#5eead4"
-  },
+  "theme": "ocean-breeze",
   "liveStream": {
     "active": false,
     "platform": "discord",
@@ -259,5 +251,5 @@
     "text": "",
     "muted": ""
   },
-  "updatedAt": "2026-12-22T21:17:32.792Z"
+  "updatedAt": "2026-12-22T21:17:39.878Z"
 }
