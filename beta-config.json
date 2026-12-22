@@ -1,24 +1,30 @@
 {
-  "theme": "ocean-breeze",
   "heroTitle": "Welcome to The Webster Chill Place.",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
-  "discordInvite": "https://discord.gg/FnWvE38GE",
-  "youtubeUrl": "https://www.youtube.com/@gjgamerplay7287",
+  "theme": {
+    "name": "Custom",
+    "bg": "#0f1018",
+    "card": "#171926",
+    "text": "#f3f4fa",
+    "muted": "#9aa1c2",
+    "accent": "#a78bfa",
+    "accent2": "#5eead4"
+  },
   "liveStream": {
     "active": false,
     "platform": "discord",
     "streamer": "@Cozy & @GJ",
     "title": "",
     "url": "https://discord.gg/FnWvE38GE",
-    "embedPlayer": false
+    "embed": false
   },
+  "featuredYoutube": "",
   "countdown": {
+    "title": "Weekend Chill Stream & Game Night",
     "mode": "weekly",
-    "eventTitle": "Weekend Chill Stream & Game Night",
-    "weeklyDay": 6,
-    "weeklyTime": "18:00",
-    "specificDate": "",
-    "specificTime": "18:00"
+    "dayOfWeek": 6,
+    "time": "19:00",
+    "targetIso": ""
   },
   "calendarEvents": [
     {
@@ -29,6 +35,15 @@
       "time": "19:00",
       "host": "@Cozy",
       "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
+    },
+    {
+      "id": "ev_1797901625385",
+      "title": "SPECIAL",
+      "category": "event",
+      "host": "@Cozy",
+      "date": "2026-12-24",
+      "time": "06:00",
+      "notes": ""
     }
   ],
   "hallOfFame": [
@@ -49,26 +64,6 @@
       "bio": "Co-owner & YouTube creator (@gjgamerplay7287)."
     }
   },
-  "downloads": [
-    {
-      "title": "Server Welcome Guide",
-      "desc": "Starter info, rules, and channel overview for new members.",
-      "fileName": "Webster-Guide.txt",
-      "href": "data:text/plain;charset=utf-8,Welcome%20to%20The%20Webster%20Chill%20Place!%0AOwned%20by%20%40Cozy%20and%20%40GJ%0ADiscord%3A%20https%3A%2F%2Fdiscord.gg%2FFnWvE38GE"
-    },
-    {
-      "title": "Cozy Jukebox",
-      "desc": "message cozy to get a tutorial video",
-      "fileName": "Tetris.hta",
-      "href": "./downloads/1797204348231-Tetris.hta"
-    },
-    {
-      "title": "Theme for COZY Jukebox",
-      "desc": "put this in the same folder with it",
-      "fileName": "WEBSTER.theme",
-      "href": "./downloads/1797219156307-WEBSTER.theme"
-    }
-  ],
   "customSections": [
     {
       "id": "sec-rules",
@@ -159,6 +154,28 @@
       ]
     }
   ],
+  "downloads": [
+    {
+      "title": "Server Welcome Guide",
+      "desc": "Starter info, rules, and channel overview for new members.",
+      "fileName": "Webster-Guide.txt",
+      "href": "data:text/plain;charset=utf-8,Welcome%20to%20The%20Webster%20Chill%20Place!%0AOwned%20by%20%40Cozy%20and%20%40GJ%0ADiscord%3A%20https%3A%2F%2Fdiscord.gg%2FFnWvE38GE"
+    },
+    {
+      "title": "Cozy Jukebox",
+      "desc": "message cozy to get a tutorial video",
+      "fileName": "Tetris.hta",
+      "href": "./downloads/1797204348231-Tetris.hta"
+    },
+    {
+      "title": "Theme for COZY Jukebox",
+      "desc": "put this in the same folder with it",
+      "fileName": "WEBSTER.theme",
+      "href": "./downloads/1797219156307-WEBSTER.theme"
+    }
+  ],
+  "discordInvite": "https://discord.gg/FnWvE38GE",
+  "youtubeUrl": "https://www.youtube.com/@gjgamerplay7287",
   "customColors": {
     "bg": "#1baada",
     "panel": "#88a9dd",
@@ -188,6 +205,6 @@
     "url": "",
     "embed": false
   },
-  "lastPublishedAt": 1797897101053,
+  "lastPublishedAt": 1797901687499,
   "featuredVideoUrl": ""
 }
