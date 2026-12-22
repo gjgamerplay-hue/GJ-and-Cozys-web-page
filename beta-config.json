@@ -13,10 +13,10 @@
   "liveStream": {
     "active": false,
     "platform": "discord",
-    "streamer": "@Cozy & @GJ",
+    "host": "@Cozy & @GJ",
+    "embed": false,
     "title": "",
-    "url": "https://discord.gg/FnWvE38GE",
-    "embed": false
+    "url": "https://discord.gg/FnWvE38GE"
   },
   "featuredYoutube": "",
   "countdown": {
@@ -56,12 +56,12 @@
   ],
   "owners": {
     "cozy": {
-      "avatar": "",
-      "bio": "Co-owner & chill community host."
+      "bio": "Co-owner & chill community host.",
+      "avatar": "./avatars/cozy-avatar-1797203309250.png"
     },
     "gj": {
-      "avatar": "",
-      "bio": "Co-owner & YouTube creator (@gjgamerplay7287)."
+      "bio": "Co-owner & YouTube creator (@gjgamerplay7287).",
+      "avatar": "./avatars/gj-avatar-1797203724745.png"
     }
   },
   "customSections": [
@@ -193,8 +193,8 @@
   "gameNightMinute": 0,
   "specificDate": "",
   "specificTime": "19:00",
-  "cozyBio": "Whats up! I'm the main person who runs this website and codes it. I will usually be on stream. contact me at @web7899_hi.",
-  "gjBio": "Bleh @gj06539",
+  "cozyBio": "Co-owner & chill community host.",
+  "gjBio": "Co-owner & YouTube creator (@gjgamerplay7287).",
   "cozyAvatar": "./avatars/cozy-avatar-1797203309250.png",
   "gjAvatar": "./avatars/gj-avatar-1797203724745.png",
   "discordLive": {
@@ -206,5 +206,57 @@
     "embed": false
   },
   "lastPublishedAt": 1797901687499,
-  "featuredVideoUrl": ""
+  "featuredVideoUrl": "",
+  "clips": [],
+  "advents": [],
+  "isLive": false,
+  "liveTitle": "",
+  "liveUrl": "https://discord.gg/FnWvE38GE",
+  "nextEventTitle": "Next Community Game Night",
+  "nextEventDate": "",
+  "events": [
+    {
+      "id": "ev-1797705261966",
+      "title": "DISCORD STREAM",
+      "category": "special",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "host": "@Cozy",
+      "notes": "EVERYONE GET ON NEW YEARS YIPPEEE"
+    },
+    {
+      "id": "ev_1797901625385",
+      "title": "SPECIAL",
+      "category": "event",
+      "host": "@Cozy",
+      "date": "2026-12-24",
+      "time": "06:00",
+      "notes": ""
+    }
+  ],
+  "discordServerId": "1553186222128635994",
+  "discordInviteUrl": "https://discord.gg/p6SDuPZN5Q",
+  "poll": {
+    "enabled": false,
+    "question": "What game should we play next stream?",
+    "options": [
+      "Roblox",
+      "Minecraft",
+      "Goose Goose Duck"
+    ]
+  },
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "url": ""
+  },
+  "colors": {
+    "bg": "",
+    "card": "",
+    "accent": "",
+    "accent2": "",
+    "text": "",
+    "muted": ""
+  },
+  "updatedAt": "2026-12-22T02:16:30.823Z"
 }
