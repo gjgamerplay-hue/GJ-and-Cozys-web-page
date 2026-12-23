@@ -4,9 +4,7 @@
   "theme": "ocean-breeze",
   "liveStream": {
     "active": false,
-    "platform": "discord",
-    "host": "@Cozy & @GJ",
-    "embed": false,
+    "platform": "",
     "title": "",
     "url": "https://discord.gg/FnWvE38GE"
   },
@@ -214,7 +212,7 @@
       "day": "Day 1",
       "unlockDate": "2026-12-22",
       "title": "Mystery Drop",
-      "message": "Special community surprise! (try our new beta version)",
+      "message": "Special community surprise! (try our new beta version) ENDED",
       "url": "https://gjgamerplay-hue.github.io/GJ-and-Cozys-web-page/beta.html"
     }
   ],
@@ -254,11 +252,7 @@
       "Goose Goose Duck"
     ]
   },
-  "announcement": {
-    "enabled": false,
-    "text": "",
-    "url": ""
-  },
+  "announcement": "[object Object]",
   "colors": {
     "bg": "",
     "card": "",
@@ -267,5 +261,10 @@
     "text": "",
     "muted": ""
   },
-  "updatedAt": "2026-12-22T21:28:35.190Z"
+  "updatedAt": "2026-12-22T21:28:35.190Z",
+  "merch": [],
+  "promoCodes": [],
+  "launchVideoUrl": "./release.mp4",
+  "countdownTitle": "Next Community Stream",
+  "countdownDate": ""
 }
