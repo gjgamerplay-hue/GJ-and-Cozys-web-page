@@ -207,7 +207,15 @@
   "lastPublishedAt": 1797901687499,
   "featuredVideoUrl": "",
   "clips": [],
-  "advents": [],
+  "advents": [
+    {
+      "title": "If you are on here ",
+      "unlockDate": "2026-12-26",
+      "message": "Thanks for visiting ",
+      "btnText": "Click here",
+      "btnUrl": "https://forms.gle/UqbF3N5iqvvekvgm9"
+    }
+  ],
   "isLive": false,
   "liveTitle": "",
   "liveUrl": "https://discord.gg/FnWvE38GE",
@@ -255,7 +263,18 @@
   },
   "updatedAt": "2026-12-22T21:28:35.190Z",
   "merch": [],
-  "promoCodes": [],
+  "promoCodes": [
+    {
+      "code": "COZY2026",
+      "reward": "Free Sticker / VIP Role",
+      "instructions": "Screenshot your Claim ID and send it in Discord!"
+    },
+    {
+      "code": "GJ2026",
+      "reward": "Naaa you thought wrong no guessing codes :( -cozy",
+      "instructions": "Screenshot your Claim ID and send it in Discord!"
+    }
+  ],
   "launchVideoUrl": "./release.mp4",
   "countdownTitle": "Next Community Stream",
   "countdownDate": ""
