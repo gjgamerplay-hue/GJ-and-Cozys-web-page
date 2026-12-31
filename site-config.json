@@ -1,7 +1,7 @@
 {
   "heroTitle": "Welcome to The Webster Chill Place.",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
-  "theme": "mint-matcha",
+  "theme": "ocean-breeze",
   "liveStream": {
     "active": false,
     "platform": "YouTube",
@@ -41,14 +41,14 @@
       "name": "@addi",
       "badge": "🏆🥳NEW MEMBER🥳🏆",
       "note": "Welcome to the discord",
-      "avatar": "./avatar:shit.png",
+      "avatar": "./shit.png",
       "role": "NEWEST PERSON",
       "image": "./shit.png"
     },
     {
       "name": "@🐈‍⬛🐈‍⬛",
       "role": "FIRST MEMBER",
-      "avatar": "./avatar/ajshit.png",
+      "avatar": "./ajshit.png",
       "note": "Awesome community member!",
       "image": "./ajshit.png"
     }
@@ -263,7 +263,18 @@
   },
   "updatedAt": "2026-12-22T21:28:35.190Z",
   "merch": [],
-  "promoCodes": [],
+  "promoCodes": [
+    {
+      "code": "COZY2026",
+      "reward": "Free Sticker / VIP Role",
+      "instructions": "Screenshot your Claim ID and send it in Discord!"
+    },
+    {
+      "code": "GJ2026",
+      "reward": "Naaa you thought wrong no guessing codes :( -cozy",
+      "instructions": "Screenshot your Claim ID and send it in Discord!"
+    }
+  ],
   "launchVideoUrl": "./release.mp4",
   "countdownTitle": "Next Community Stream",
   "countdownDate": ""
