@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Webster Chill Place — Beta 2.0</title>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --card: #151821;
+    --card2: #1c202c;
+    --accent: #a78bfa;
+    --accent2: #4ade80;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --border: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+  .beta-bar {
+    background: linear-gradient(90deg, #4f46e5, #9333ea);
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .beta-bar button {
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
+  nav {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+  .nav-links a:hover { color: var(--text); }
+  .btn-discord {
+    background: #5865F2;
+    color: #fff !important;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0f14;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.86rem;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .launch-banner {
+    display: none;
+    background: linear-gradient(135deg, #1e1b4b, #311042);
+    border: 2px solid var(--accent);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(167,139,250,0.2);
+  }
+  .launch-timer {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    margin: 8px 0;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 10px; }
+  .hero h1 .hl { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .discord-box {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .online-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(74,222,128,0.12);
+    color: var(--accent2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ch-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ch-pill {
+    background: rgba(255,255,255,0.05);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-title { font-size: 1.2rem; font-weight: 800; }
+  .card-sub { color: var(--muted); font-size: 0.86rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .sub-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: rgba(167,139,250,0.18);
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .badge-green { background: rgba(74,222,128,0.16); color: var(--accent2); }
+  input, select, textarea {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .arcade-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tab-btn {
+    background: var(--card2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.86rem;
+  }
+  .tab-btn.active { background: var(--accent); color: #0d0f14; border-color: var(--accent); }
+  .rules-box {
+    background: rgba(167,139,250,0.08);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+  .game-arena {
+    position: relative;
+    height: 260px;
+    background: #090b10;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .falling-item {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 6px;
+    line-height: 1;
+  }
+  .mem-grid { display: grid; gap: 8px; max-width: 420px; margin: 0 auto; }
+  .mem-tile {
+    aspect-ratio: 1;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 800;
+  }
+  .mem-tile.flipped, .mem-tile.matched { background: rgba(167,139,250,0.22); border-color: var(--accent); }
+  .reflex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 320px; margin: 0 auto; }
+  .reflex-cell {
+    aspect-ratio: 1;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .wheel-box {
+    text-align: center;
+    padding: 16px;
+    background: var(--card2);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .wheel-display {
+    font-size: 1.35rem;
+    font-weight: 800;
+    padding: 18px;
+    margin: 12px auto;
+    max-width: 340px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    color: var(--accent2);
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal-day {
+    padding: 8px 4px;
+    background: var(--card2);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    position: relative;
+  }
+  .cal-day.has-ev { border: 1px solid var(--accent2); font-weight: 700; }
+  .cal-day.selected { background: var(--accent); color: #0d0f14; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.86);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-card {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 18px;
+    max-width: 560px;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .secret-trigger { cursor: pointer; color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="beta-bar">
+  <span>🧪 BETA 2.0 PREVIEW — The Webster Chill Place</span>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <button onclick="triggerLaunchModal(true)">🎬 Test 12/24 Launch Video</button>
+    <button onclick="location.href='./index.html'">Exit Beta</button>
+  </div>
+</div>
+
+<div class="container">
+  <nav>
+    <div class="brand">🌙 The Webster Chill Place <span class="badge" style="margin:0;">v2.0</span></div>
+    <div class="nav-links">
+      <a href="#merch">Merch &amp; Promos</a>
+      <a href="#arcade">Arcade</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#owners">Owners</a>
+      <a href="https://discord.gg/p6SDuPZN5Q" target="_blank" class="btn-discord" id="navDiscordBtn">Join Discord ↗</a>
+    </div>
+  </nav>
+
+  <!-- 12/24/2026 6 AM -> 6 PM LAUNCH COUNTDOWN -->
+  <div class="launch-banner" id="launchBanner">
+    <span class="badge badge-green">🎄 DECEMBER 24, 2026 SPECIAL RELEASE EVENT</span>
+    <h2 style="margin-top:4px;">Version 2.0 Live Release Countdown (6:00 PM EST)</h2>
+    <div class="launch-timer" id="launchCountdownText">12:00:00</div>
+    <p class="card-sub">When the timer hits zero, @Cozy &amp; @GJ's Release Video will play automatically and update everyone's browser!</p>
+  </div>
+
+  <!-- HERO + DISCORD -->
+  <div class="hero">
+    <div>
+      <span class="badge" id="nowPlayingBadge">🎮 Now Playing: Roblox &amp; Minecraft — Squad Open!</span>
+      <h1>Welcome to <span class="hl">The Webster Chill Place.</span></h1>
+      <p id="heroSub">Hang out with @Cozy &amp; @GJ, catch live streams, unlock Discord merch promos, and play mini-games with the crew.</p>
+      <div class="hero-actions">
+        <a href="https://discord.gg/p6SDuPZN5Q" target="_blank" class="btn-discord" id="heroDiscordBtn">💬 Join Discord Server</a>
+        <button class="btn-secondary" onclick="copyInvite()">📋 Copy Invite</button>
+        <a href="#merch" class="btn-primary">🎁 Redeem Promo</a>
+      </div>
+    </div>
+    <div class="discord-box">
+      <div class="online-pill" id="discordOnlinePill">● Checking Discord Online...</div>
+      <div style="font-weight:700;margin-bottom:4px;">Inside Our Discord Server</div>
+      <div class="card-sub">Server ID: 1553186222128635994</div>
+      <div class="ch-pills">
+        <span class="ch-pill"># general-chat</span>
+        <span class="ch-pill"># announcements</span>
+        <span class="ch-pill"># stream-alerts</span>
+        <span class="ch-pill"># clips-and-highlights</span>
+        <span class="ch-pill"># cat-photos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERCH + DISCORD PROMO VAULT + DAILY SPIN WHEEL -->
+  <div class="card" id="merch">
+    <div class="card-header">
+      <div>
+        <div class="card-title">👕 Official Merch, Discord Promos &amp; Daily Spin Wheel</div>
+        <div class="card-sub">Redeem secret promo codes dropped in Discord or spin once a day for rewards!</div>
+      </div>
+    </div>
+
+    <div class="grid-3" id="merchGrid" style="margin-bottom:16px;"></div>
+
+    <div class="grid-2">
+      <!-- DISCORD PROMO CODE VAULT -->
+      <div class="sub-card">
+        <span class="badge badge-green">🎁 DISCORD PROMO VAULT</span>
+        <h3 style="margin-bottom:6px;">Redeem a Discord Code</h3>
+        <p class="card-sub" style="margin-bottom:10px;">Enter a secret promo code posted by @Cozy or @GJ in Discord to claim free merch vouchers or perks.</p>
+        <input type="text" id="promoInput" placeholder="Enter code (e.g. COZYFREE)">
+        <button class="btn-primary" style="width:100%;" onclick="redeemPromo()">Unlock Reward</button>
+        <div id="promoResult" style="margin-top:10px;font-size:0.88rem;"></div>
+      </div>
+
+      <!-- DAILY STREAM SPIN WHEEL -->
+      <div class="wheel-box">
+        <span class="badge">🎰 1 FREE SPIN PER DAY</span>
+        <h3>Daily Stream Prize Wheel</h3>
+        <div class="wheel-display" id="wheelDisplay">Ready to Spin!</div>
+        <button class="btn-primary" id="spinBtn" onclick="spinDailyWheel()">🎡 Spin the Wheel</button>
+        <div id="wheelReceipt" class="card-sub" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COZY ARCADE (3 GAMES + EASY/MEDIUM/HARD + LEADERBOARD) -->
+  <div class="card" id="arcade">
+    <div class="card-header">
+      <div>
+        <div class="card-title">🎮 Cozy Arcade &amp; Chill Streak</div>
+        <div class="card-sub">Play all 3 mini-games across Easy, Medium &amp; Hard modes!</div>
+      </div>
+      <div class="online-pill" id="streakBadge">🔥 Daily Chill Streak: 1 Day</div>
+    </div>
+
+    <div class="arcade-tabs">
+      <button class="tab-btn active" id="tabStar" onclick="switchGame('star')">⭐ Star Catcher</button>
+      <button class="tab-btn" id="tabMem" onclick="switchGame('mem')">🧠 Emoji Memory</button>
+      <button class="tab-btn" id="tabRef" onclick="switchGame('ref')">⚡ Reflex Tapper</button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+      <span class="card-sub">Difficulty:</span>
+      <button class="btn-secondary" id="diffEasy" onclick="setDiff('easy')">🌱 Easy</button>
+      <button class="btn-secondary" id="diffMed" onclick="setDiff('medium')">⚡ Medium</button>
+      <button class="btn-secondary" id="diffHard" onclick="setDiff('hard')">🔥 Hard</button>
+      <span class="badge" style="margin:0 0 0 auto;" id="bestScoreBadge">Best: 0</span>
+    </div>
+
+    <div class="rules-box" id="gameRulesBox">
+      <strong>How to Play Star Catcher:</strong> Tap falling stars before time runs out (20s)! <strong>⭐ Gold Star = +1 pt</strong> • <strong>🌟 Super Shiny Star = +3 pts</strong> • <strong>💣 Bomb = -3 pts</strong>.
+    </div>
+
+    <!-- GAME 1: STAR CATCHER -->
+    <div id="panelStar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>Score: <span id="starScore">0</span> | Time: <span id="starTime">20</span>s</strong>
+        <button class="btn-primary" onclick="startStarGame()">▶ Start Game</button>
+      </div>
+      <div class="game-arena" id="starArena"></div>
+    </div>
+
+    <!-- GAME 2: EMOJI MEMORY -->
+    <div id="panelMem" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>Moves: <span id="memMoves">0</span> | Pairs: <span id="memPairs">0</span></strong>
+        <button class="btn-primary" onclick="startMemGame()">🔄 New Board</button>
+      </div>
+      <div class="mem-grid" id="memGrid"></div>
+    </div>
+
+    <!-- GAME 3: REFLEX TAPPER -->
+    <div id="panelRef" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>Score: <span id="refScore">0</span> | Time: <span id="refTime">20</span>s</strong>
+        <button class="btn-primary" onclick="startRefGame()">▶ Start Reflex</button>
+      </div>
+      <div class="reflex-grid" id="reflexGrid"></div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="sub-card" style="margin-top:14px;">
+      <strong>🏆 Community High Scores</strong>
+      <div id="leaderboardList" class="card-sub" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- PHOTO SCRAPBOOK & CUSTOM SECTIONS -->
+  <div id="customSectionsWrap"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">📸 Stream &amp; Community Scrapbook</div>
+        <div class="card-sub">Favorite moments, builds &amp; #cat-photos from the server</div>
+      </div>
+    </div>
+    <div class="grid-3" id="scrapbookGrid"></div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="card" id="calendar">
+    <div class="card-header">
+      <div>
+        <div class="card-title">📅 Stream &amp; Events Calendar</div>
+        <div class="card-sub" id="calMonthLabel">December 2026</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-secondary" onclick="changeMonth(-1)">‹ Prev</button>
+        <button class="btn-secondary" onclick="selectedDate=null;renderCalendar()">All</button>
+        <button class="btn-secondary" onclick="changeMonth(1)">Next ›</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="cal-grid" id="calGrid"></div>
+      <div id="calEventsList"></div>
+    </div>
+  </div>
+
+  <!-- OWNERS + TALK TO OWNERS -->
+  <div class="card" id="owners">
+    <div class="card-header">
+      <div>
+        <div class="card-title">👑 Meet the Owners &amp; Direct Inbox</div>
+        <div class="card-sub">Message @Cozy &amp; @GJ directly from the site!</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="sub-card" style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+          <img src="avatars/cozy-avatar-1797203309250.png" id="cozyImg" class="avatar" onerror="this.style.display='none'">
+          <div>
+            <strong>@Cozy</strong> <span class="badge" style="margin:0;">Co-Owner</span>
+            <p class="card-sub" id="cozyBio">Co-founder of The Webster Chill Place. Chilling, gaming, and hanging with the community!</p>
+          </div>
+        </div>
+        <div class="sub-card" style="display:flex;gap:12px;align-items:center;">
+          <img src="avatars/gj-avatar-1797203724745.png" id="gjImg" class="avatar" onerror="this.style.display='none'">
+          <div>
+            <strong>@GJ</strong> <span class="badge" style="margin:0;">Co-Owner</span>
+            <p class="card-sub" id="gjBio">Co-founder &amp; streamer. Always down for Roblox, Minecraft, and community events!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <h3 style="margin-bottom:8px;">💌 Talk to @Cozy &amp; @GJ</h3>
+        <select id="msgRecipient">
+          <option value="Both Owners (@Cozy & @GJ)">Send to Both Owners</option>
+          <option value="@Cozy">Send to @Cozy</option>
+          <option value="@GJ">Send to @GJ</option>
+        </select>
+        <input type="text" id="msgSender" placeholder="Your Discord Username (e.g. Player#1234)">
+        <textarea id="msgBody" rows="3" placeholder="Write your message, game idea, or promo claim ID..."></textarea>
+        <button class="btn-primary" style="width:100%;" onclick="sendOwnerMsg()">Send Message</button>
+        <div id="msgStatus" class="card-sub" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Made with 💜 by <span class="secret-trigger" onclick="openOwnerDoorway()">@GJ &amp; @Cozy</span> • The Webster Chill Place
+  </footer>
+</div>
+
+<!-- 12/24/2026 RELEASE VIDEO MODAL -->
+<div class="modal-backdrop" id="launchModal">
+  <div class="modal-card">
+    <span class="badge badge-green">🎉 VERSION 2.0 IS OFFICIALLY RELEASED!</span>
+    <h2 style="margin:8px 0;">@Cozy &amp; @GJ — Official Release Reveal</h2>
+    <div id="videoContainer" style="margin:12px 0;border-radius:12px;overflow:hidden;background:#000;"></div>
+    <p class="card-sub" style="margin-bottom:12px;">Your browser will automatically reset into the brand-new Version 2.0 update when the video finishes!</p>
+    <button class="btn-primary" style="width:100%;" onclick="finishReleaseReset()">🚀 Enter Version 2.0 Now</button>
+  </div>
+</div>
+
+<!-- SECRET FOOTER OWNER DOORWAY -->
+<div class="modal-backdrop" id="ownerModal">
+  <div class="modal-card" style="max-width:380px;">
+    <h3 style="margin-bottom:8px;">🔐 Owner Control Doorway</h3>
+    <p class="card-sub" style="margin-bottom:14px;">Quick access for @GJ &amp; @Cozy</p>
+    <div style="display:grid;gap:8px;">
+      <a href="./beta-admin.html" class="btn-primary">🧪 Open Beta 2.0 Admin</a>
+      <a href="./admin.html" class="btn-secondary">🛠️ Open Live Admin Panel</a>
+      <button class="btn-secondary" onclick="document.getElementById('ownerModal').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_CONFIG = {
+  discordInvite: "https://discord.gg/p6SDuPZN5Q",
+  discordServerId: "1553186222128635994",
+  releaseVideoUrl: "./release.mp4",
+  ownerWebhook: "",
+  nowPlaying: "🎮 Now Playing: Roblox & Minecraft — Squad Open!",
+  merch: [
+    { badge: "⏳ COMING SOON", title: "Webster Chill Hoodie", price: "$34.99", desc: "Super soft lavender & midnight hoodie.", url: "https://discord.gg/p6SDuPZN5Q" },
+    { badge: "🎮 ROBLOX UGC", title: "Cozy Star Crown", price: "50 Robux", desc: "Official community accessory in Roblox.", url: "https://discord.gg/p6SDuPZN5Q" },
+    { badge: "🔥 PROMO DROP", title: "Webster Sticker Pack", price: "FREE w/ Code", desc: "Win a free pack using Discord promo codes!", url: "https://discord.gg/p6SDuPZN5Q" }
+  ],
+  promoCodes: [
+    { code: "COZYFREE", reward: "100% Free Webster Sticker Pack Voucher!", note: "Screenshot your Receipt ID and send it to @Cozy & @GJ below!" },
+    { code: "WEBSTER2026", reward: "VIP Chill Role + +100 Bonus Arcade Points!", note: "Claimed! Mention your Receipt ID in Discord." }
+  ],
+  spinPrizes: ["+50 Arcade Pts ⭐", "Free Sticker Entry 👕", "Pick Next Stream Game 🎮", "VIP Discord Shoutout 📣", "+100 Bonus Pts 🌟", "Spin Again Tomorrow 🌙"],
+  scrapbook: [
+    { title: "Late Night Roblox Lobby", tag: "@Cozy & @GJ", caption: "Full server squad night!" },
+    { title: "Server Mascot", tag: "#cat-photos", caption: "Chilling while we stream." },
+    { title: "Minecraft Base Build", tag: "Community World", caption: "Built by the Webster crew." }
+  ],
+  customSections: [
+    {
+      title: "Server Rules & Info",
+      subtitle: "Keep the community welcoming for everyone.",
+      cards: [
+        { icon: "🤝", title: "Be Kind", text: "Respect all members and avoid drama or harassment." },
+        { icon: "🚫", title: "No Spam", text: "Keep channels clean and use designated promo threads." },
+        { icon: "✨", title: "Stay Chill", text: "Have fun and help welcome new members to the crew.", btnText: "Join Discord", btnUrl: "https://discord.gg/p6SDuPZN5Q" }
+      ]
+    },
+    {
+      title: "REMEMBER THESE",
+      subtitle: "things to remember",
+      cards: [
+        { icon: "📌", title: "DONT ASK TO JOIN", text: "We only join people when we say it." },
+        { icon: "📌", title: "DONT SHARE YOUR INFO", text: "We will never ask for your real name only your game name" },
+        { icon: "📌", title: "IDK", text: "Dont be mean ok" }
+      ]
+    },
+    {
+      title: "Media Platforms",
+      subtitle: "Just youtube so far",
+      cards: [
+        { icon: "✨", title: "Youtube", text: "Watch the youtube channel!", btnText: "Youtube", btnUrl: "https://www.youtube.com/@gjgamerplay7287" }
+      ]
+    },
+    {
+      title: "Forms",
+      subtitle: "Just forms",
+      cards: [
+        { icon: "✨", title: "Forms 1", text: "Form to be developer", btnText: "Click for form", btnUrl: "https://forms.gle/tW5pwsNLwwKFvdw29" }
+      ]
+    }
+  ],
+  calendarEvents: [
+    { date: "2026-12-24", title: "🎄 Version 2.0 Live Video Release (6:00 PM EST)", desc: "Watch @Cozy & @GJ say Release live!" }
+  ],
+  leaderboard: [
+    { name: "@Cozy", game: "Star Catcher", score: 42 },
+    { name: "@GJ", game: "Reflex Tapper", score: 38 },
+    { name: "@addi", game: "Emoji Memory", score: 14 }
+  ]
+};
+
+let cfg = structuredClone(DEFAULT_CONFIG);
+let currentGame = "star";
+let currentDiff = "easy";
+let calDate = new Date(2026, 11, 1);
+let selectedDate = null;
+let launchTriggered = false;
+
+async function init() {
+  try {
+    let r = await fetch("./beta-config.json?t=" + Date.now());
+    if (!r.ok) r = await fetch("./site-config.json?t=" + Date.now());
+    if (r.ok) {
+      const loaded = await r.json();
+      cfg = { ...cfg, ...loaded };
+      if (!cfg.calendarEvents?.length && loaded.events?.length) cfg.calendarEvents = loaded.events;
+    }
+  } catch (e) {}
+
+  document.getElementById("nowPlayingBadge").textContent = cfg.nowPlaying || DEFAULT_CONFIG.nowPlaying;
+  if (cfg.discordInvite) {
+    document.getElementById("navDiscordBtn").href = cfg.discordInvite;
+    document.getElementById("heroDiscordBtn").href = cfg.discordInvite;
+  }
+  if (cfg.cozyAvatar) document.getElementById("cozyImg").src = cfg.cozyAvatar;
+  if (cfg.gjAvatar) document.getElementById("gjImg").src = cfg.gjAvatar;
+  if (cfg.cozyBio) document.getElementById("cozyBio").textContent = cfg.cozyBio;
+  if (cfg.gjBio) document.getElementById("gjBio").textContent = cfg.gjBio;
+
+  renderMerch();
+  renderScrapbook();
+  renderCustomSections();
+  renderLeaderboard();
+  renderCalendar();
+  updateStreak();
+  checkDiscordWidget();
+  setDiff("easy");
+  startLaunchWatcher();
+}
+
+function checkDiscordWidget() {
+  const id = cfg.discordServerId || "1553186222128635994";
+  fetch(`https://discord.com/api/guilds/${id}/widget.json`)
+    .then(r => r.json())
+    .then(d => {
+      document.getElementById("discordOnlinePill").textContent = `● ${d.presence_count || 0} Online Now`;
+    })
+    .catch(() => {
+      document.getElementById("discordOnlinePill").textContent = "● Discord Community Active";
+    });
+}
+
+function copyInvite() {
+  navigator.clipboard?.writeText(cfg.discordInvite || "https://discord.gg/p6SDuPZN5Q");
+  alert("Copied Discord invite link!");
+}
+
+function renderMerch() {
+  const items = cfg.merch || DEFAULT_CONFIG.merch;
+  document.getElementById("merchGrid").innerHTML = items.map(m => `
+    <div class="sub-card">
+      <span class="badge">${m.badge || "MERCH"}</span>
+      <h3>${m.title}</h3>
+      <div style="font-weight:800;color:var(--accent2);margin:4px 0;">${m.price}</div>
+      <p class="card-sub" style="margin-bottom:10px;">${m.desc}</p>
+      <a href="${m.url || cfg.discordInvite}" target="_blank" class="btn-secondary">View Drop ↗</a>
+    </div>
+  `).join("");
+}
+
+function redeemPromo() {
+  const val = document.getElementById("promoInput").value.trim().toUpperCase();
+  const box = document.getElementById("promoResult");
+  if (!val) return;
+  const found = (cfg.promoCodes || DEFAULT_CONFIG.promoCodes).find(p => p.code.toUpperCase() === val);
+  if (!found) {
+    box.innerHTML = `<span style="color:#f87171;">❌ Invalid or expired promo code. Check Discord #announcements!</span>`;
+    return;
+  }
+  const receipt = "WCP-" + Math.floor(1000 + Math.random() * 9000) + "-" + val;
+  box.innerHTML = `
+    <div style="background:rgba(74,222,128,0.12);border:1px solid var(--accent2);padding:10px;border-radius:10px;">
+      <strong>🎉 Unlocked: ${found.reward}</strong><br>
+      <span>Receipt ID: <code>${receipt}</code></span><br>
+      <span class="card-sub">${found.note || ""}</span>
+    </div>
+  `;
+}
+
+function spinDailyWheel() {
+  const today = new Date().toDateString();
+  if (localStorage.getItem("wcp_last_spin") === today) {
+    document.getElementById("wheelReceipt").textContent = "You already used today's free spin! Come back tomorrow.";
+    return;
+  }
+  const prizes = cfg.spinPrizes || DEFAULT_CONFIG.spinPrizes;
+  const disp = document.getElementById("wheelDisplay");
+  let ticks = 0;
+  const iv = setInterval(() => {
+    disp.textContent = prizes[ticks % prizes.length];
+    ticks++;
+    if (ticks > 16) {
+      clearInterval(iv);
+      const win = prizes[Math.floor(Math.random() * prizes.length)];
+      const code = "SPIN-" + Math.floor(1000 + Math.random() * 9000);
+      disp.textContent = "🎉 " + win;
+      localStorage.setItem("wcp_last_spin", today);
+      document.getElementById("wheelReceipt").textContent = `Won today! Claim ID: ${code}`;
+    }
+  }, 80);
+}
+
+/* ARCADE LOGIC */
+function switchGame(g) {
+  currentGame = g;
+  ["star", "mem", "ref"].forEach(k => {
+    document.getElementById("panel" + k[0].toUpperCase() + k.slice(1)).style.display = k === g ? "block" : "none";
+    document.getElementById("tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === g);
+  });
+  const rules = {
+    star: "<strong>How to Play Star Catcher:</strong> Tap falling stars in 20s! <strong>⭐ Gold Star = +1 pt</strong> • <strong>🌟 Super Shiny Star = +3 pts</strong> • <strong>💣 Bomb = -3 pts</strong>.",
+    mem: "<strong>How to Play Emoji Memory:</strong> Tap two cards to find matching pairs in as few moves as possible!",
+    ref: "<strong>How to Play Reflex Tapper:</strong> Tap glowing tiles in 20s! <strong>✨ Cozy Gem = +1 pt</strong> • <strong>👑 Crown Gem = +3 pts</strong> • <strong>💤 Sleepy Ghost = -2 pts</strong>."
+  };
+  document.getElementById("gameRulesBox").innerHTML = rules[g];
+  updateBestBadge();
+  if (g === "mem") startMemGame();
+}
+
+function setDiff(d) {
+  currentDiff = d;
+  document.getElementById("diffEasy").style.borderColor = d === "easy" ? "var(--accent2)" : "var(--border)";
+  document.getElementById("diffMed").style.borderColor = d === "medium" ? "var(--accent2)" : "var(--border)";
+  document.getElementById("diffHard").style.borderColor = d === "hard" ? "var(--accent2)" : "var(--border)";
+  updateBestBadge();
+  if (currentGame === "mem") startMemGame();
+}
+
+function updateBestBadge() {
+  const key = `wcp_best_${currentGame}_${currentDiff}`;
+  const val = localStorage.getItem(key) || 0;
+  document.getElementById("bestScoreBadge").textContent = currentGame === "mem" ? `Best Moves: ${val || "-"}` : `Best: ${val}`;
+}
+
+function saveBest(val) {
+  const key = `wcp_best_${currentGame}_${currentDiff}`;
+  const prev = Number(localStorage.getItem(key) || 0);
+  if (currentGame === "mem") {
+    if (!prev || val < prev) localStorage.setItem(key, val);
+  } else if (val > prev) {
+    localStorage.setItem(key, val);
+  }
+  updateBestBadge();
+}
+
+let starTimer, starSpawner, starScore = 0;
+function startStarGame() {
+  clearInterval(starTimer);
+  clearInterval(starSpawner);
+  starScore = 0;
+  let timeLeft = 20;
+  const arena = document.getElementById("starArena");
+  arena.innerHTML = "";
+  document.getElementById("starScore").textContent = 0;
+  document.getElementById("starTime").textContent = 20;
+
+  const rate = currentDiff === "easy" ? 750 : currentDiff === "medium" ? 520 : 360;
+  const fallMs = currentDiff === "easy" ? 2600 : currentDiff === "medium" ? 1900 : 1350;
+
+  starSpawner = setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "falling-item";
+    const r = Math.random();
+    let type = "gold", emoji = "⭐", pts = 1;
+    if (r > 0.78) { type = "bomb"; emoji = "💣"; pts = -3; }
+    else if (r > 0.58) { type = "super"; emoji = "🌟"; pts = 3; }
+    el.textContent = emoji;
+    el.style.left = Math.floor(Math.random() * 82 + 4) + "%";
+    el.style.top = "-36px";
+    el.style.transition = `top ${fallMs}ms linear`;
+    el.onpointerdown = () => {
+      starScore = Math.max(0, starScore + pts);
+      document.getElementById("starScore").textContent = starScore;
+      el.remove();
+    };
+    arena.appendChild(el);
+    requestAnimationFrame(() => { el.style.top = "270px"; });
+    setTimeout(() => el.remove(), fallMs + 100);
+  }, rate);
+
+  starTimer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("starTime").textContent = timeLeft;
+    if (timeLeft <= 0) {
+      clearInterval(starTimer);
+      clearInterval(starSpawner);
+      saveBest(starScore);
+    }
+  }, 1000);
+}
+
+let memCards = [], memFlipped = [], memMoves = 0, memMatched = 0;
+function startMemGame() {
+  const icons = ["🎮", "🎧", "🐱", "🚀", "🍕", "⭐", "💎", "🔥"];
+  const pairsCount = currentDiff === "easy" ? 3 : currentDiff === "medium" ? 6 : 8;
+  const cols = currentDiff === "easy" ? 3 : 4;
+  const deck = [...icons.slice(0, pairsCount), ...icons.slice(0, pairsCount)].sort(() => Math.random() - 0.5);
+  memFlipped = [];
+  memMoves = 0;
+  memMatched = 0;
+  document.getElementById("memMoves").textContent = 0;
+  document.getElementById("memPairs").textContent = `0/${pairsCount}`;
+  const grid = document.getElementById("memGrid");
+  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  grid.innerHTML = deck.map((em, i) => `<div class="mem-tile" data-i="${i}" data-em="${em}" onclick="flipTile(this)">?</div>`).join("");
+}
+
+function flipTile(el) {
+  if (el.classList.contains("flipped") || el.classList.contains("matched") || memFlipped.length >= 2) return;
+  el.classList.add("flipped");
+  el.textContent = el.dataset.em;
+  memFlipped.push(el);
+  if (memFlipped.length === 2) {
+    memMoves++;
+    document.getElementById("memMoves").textContent = memMoves;
+    const [a, b] = memFlipped;
+    const totalPairs = currentDiff === "easy" ? 3 : currentDiff === "medium" ? 6 : 8;
+    if (a.dataset.em === b.dataset.em) {
+      a.classList.add("matched");
+      b.classList.add("matched");
+      memFlipped = [];
+      memMatched++;
+      document.getElementById("memPairs").textContent = `${memMatched}/${totalPairs}`;
+      if (memMatched === totalPairs) saveBest(memMoves);
+    } else {
+      setTimeout(() => {
+        a.classList.remove("flipped"); a.textContent = "?";
+        b.classList.remove("flipped"); b.textContent = "?";
+        memFlipped = [];
+      }, 650);
+    }
+  }
+}
+
+let refTimer, refHop, refScore = 0;
+function startRefGame() {
+  clearInterval(refTimer);
+  clearInterval(refHop);
+  refScore = 0;
+  let timeLeft = 20;
+  document.getElementById("refScore").textContent = 0;
+  document.getElementById("refTime").textContent = 20;
+  const grid = document.getElementById("reflexGrid");
+  grid.innerHTML = Array.from({length: 9}, (_, i) => `<div class="reflex-cell" id="rc${i}"></div>`).join("");
+  const speed = currentDiff === "easy" ? 950 : currentDiff === "medium" ? 700 : 480;
+
+  refHop = setInterval(() => {
+    for (let i = 0; i < 9; i++) {
+      const c = document.getElementById("rc" + i);
+      c.textContent = "";
+      c.onclick = null;
+    }
+    const idx = Math.floor(Math.random() * 9);
+    const cell = document.getElementById("rc" + idx);
+    const r = Math.random();
+    let em = "✨", pts = 1;
+    if (r > 0.78) { em = "💤"; pts = -2; }
+    else if (r > 0.55) { em = "👑"; pts = 3; }
+    cell.textContent = em;
+    cell.onclick = () => {
+      refScore = Math.max(0, refScore + pts);
+      document.getElementById("refScore").textContent = refScore;
+      cell.textContent = "";
+      cell.onclick = null;
+    };
+  }, speed);
+
+  refTimer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("refTime").textContent = timeLeft;
+    if (timeLeft <= 0) {
+      clearInterval(refTimer);
+      clearInterval(refHop);
+      saveBest(refScore);
+    }
+  }, 1000);
+}
+
+function updateStreak() {
+  const today = new Date().toDateString();
+  const last = localStorage.getItem("wcp_visit_day");
+  let streak = Number(localStorage.getItem("wcp_streak") || 1);
+  if (last && last !== today) streak++;
+  localStorage.setItem("wcp_visit_day", today);
+  localStorage.setItem("wcp_streak", streak);
+  document.getElementById("streakBadge").textContent = `🔥 Daily Chill Streak: ${streak} Day${streak > 1 ? "s" : ""}`;
+}
+
+function renderLeaderboard() {
+  const list = cfg.leaderboard || DEFAULT_CONFIG.leaderboard;
+  document.getElementById("leaderboardList").innerHTML = list.map((x, i) => `#${i+1} <strong>${x.name}</strong> — ${x.game}: <strong>${x.score}</strong>`).join(" &nbsp;•&nbsp; ");
+}
+
+function renderScrapbook() {
+  const items = cfg.scrapbook || DEFAULT_CONFIG.scrapbook;
+  document.getElementById("scrapbookGrid").innerHTML = items.map(s => `
+    <div class="sub-card">
+      <span class="badge">${s.tag || "Moment"}</span>
+      <h4>${s.title}</h4>
+      <p class="card-sub">${s.caption}</p>
+    </div>
+  `).join("");
+}
+
+function renderCustomSections() {
+  const secs = cfg.customSections || cfg.sections || DEFAULT_CONFIG.customSections;
+  document.getElementById("customSectionsWrap").innerHTML = secs.map(sec => `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${sec.title}</div>
+          <div class="card-sub">${sec.subtitle || ""}</div>
+        </div>
+      </div>
+      <div class="grid-3">
+        ${(sec.cards || []).map(c => `
+          <div class="sub-card">
+            <div style="font-size:1.3rem;margin-bottom:4px;">${c.icon || "✨"}</div>
+            <h4>${c.title}</h4>
+            <p class="card-sub" style="margin:6px 0 10px;">${c.text || ""}</p>
+            ${c.btnUrl ? `<a href="${c.btnUrl}" target="_blank" class="btn-secondary">${c.btnText || "Open"} ↗</a>` : ""}
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function changeMonth(delta) {
+  calDate.setMonth(calDate.getMonth() + delta);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById("calMonthLabel").textContent = `${monthNames[m]} ${y}`;
+  const firstDay = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const events = cfg.calendarEvents || cfg.events || [];
+
+  let cells = ["S","M","T","W","T","F","S"].map(d => `<div style="font-size:0.75rem;color:var(--muted);">${d}</div>`).join("");
+  for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const hasEv = events.some(e => e.date === iso);
+    cells += `<div class="cal-day ${hasEv ? "has-ev" : ""} ${selectedDate === iso ? "selected" : ""}" onclick="selectedDate='${iso}';renderCalendar()">${d}</div>`;
+  }
+  document.getElementById("calGrid").innerHTML = cells;
+
+  const shown = selectedDate ? events.filter(e => e.date === selectedDate) : events;
+  document.getElementById("calEventsList").innerHTML = shown.length
+    ? shown.map(e => `<div class="sub-card" style="margin-bottom:8px;"><span class="badge badge-green">${e.date}</span><h4>${e.title}</h4><p class="card-sub">${e.desc || ""}</p></div>`).join("")
+    : `<div class="sub-card card-sub">No streams scheduled for this selection yet.</div>`;
+}
+
+function sendOwnerMsg() {
+  const to = document.getElementById("msgRecipient").value;
+  const sender = document.getElementById("msgSender").value.trim() || "Anonymous Member";
+  const body = document.getElementById("msgBody").value.trim();
+  const status = document.getElementById("msgStatus");
+  if (!body) { status.textContent = "Please write a message first!"; return; }
+
+  if (cfg.ownerWebhook) {
+    fetch(cfg.ownerWebhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content: `💌 **New Website Message to ${to}**\n**From:** ${sender}\n**Message:** ${body}` })
+    }).catch(() => {});
+  }
+  document.getElementById("msgBody").value = "";
+  status.innerHTML = `<span style="color:var(--accent2);">✅ Sent to ${to}!</span>`;
+}
+
+function openOwnerDoorway() {
+  document.getElementById("ownerModal").style.display = "flex";
+}
+
+/* 12/24/2026 6:00 AM -> 6:00 PM EST LAUNCH SYSTEM */
+function startLaunchWatcher() {
+  const startMs = new Date("2026-12-24T06:00:00-05:00").getTime();
+  const endMs = new Date("2026-12-24T18:00:00-05:00").getTime();
+
+  setInterval(() => {
+    const now = Date.now();
+    const banner = document.getElementById("launchBanner");
+    if (now >= startMs && now < endMs) {
+      banner.style.display = "block";
+      const diff = endMs - now;
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      document.getElementById("launchCountdownText").textContent = `${h}:${m}:${s}`;
+    } else if (now >= endMs && !launchTriggered && !localStorage.getItem("wcp_v2_released_2026")) {
+      triggerLaunchModal(false);
+    }
+  }, 1000);
+}
+
+function triggerLaunchModal(isTest) {
+  launchTriggered = true;
+  if (!isTest) localStorage.setItem("wcp_v2_released_2026", "1");
+  const modal = document.getElementById("launchModal");
+  const box = document.getElementById("videoContainer");
+  const url = cfg.releaseVideoUrl || "./release.mp4";
+  if (url.includes("youtube.com") || url.includes("youtu.be")) {
+    const vid = url.split("v=")[1]?.split("&")[0] || url.split("/").pop();
+    box.innerHTML = `<iframe width="100%" height="280" src="https://www.youtube.com/embed/${vid}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  } else {
+    box.innerHTML = `<video id="releaseVid" width="100%" controls autoplay playsinline src="${url}"></video>`;
+    setTimeout(() => {
+      const v = document.getElementById("releaseVid");
+      if (v) v.onended = () => finishReleaseReset();
+    }, 100);
+  }
+  modal.style.display = "flex";
+}
+
+function finishReleaseReset() {
+  localStorage.setItem("wcp_v2_released_2026", "1");
+  location.replace("./index.html?v=2.0&t=" + Date.now());
+}
+
+init();
+</script>
+</body>
+</html>
