@@ -207,7 +207,15 @@
   "lastPublishedAt": 1797901687499,
   "featuredVideoUrl": "",
   "clips": [],
-  "advents": [],
+  "advents": [
+    {
+      "title": "If you are on here ",
+      "unlockDate": "2026-12-31",
+      "message": "Thanks for visiting ",
+      "btnText": "Click here",
+      "btnUrl": "https://forms.gle/UqbF3N5iqvvekvgm9"
+    }
+  ],
   "isLive": false,
   "liveTitle": "",
   "liveUrl": "https://discord.gg/FnWvE38GE",
