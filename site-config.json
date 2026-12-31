@@ -1,7 +1,7 @@
 {
   "heroTitle": "Welcome to The Webster Chill Place.",
   "heroSubtitle": "A relaxed space to hang out, share art, play games, and meet new friends.",
-  "theme": "ocean-breeze",
+  "theme": "mint-matcha",
   "liveStream": {
     "active": false,
     "platform": "YouTube",
@@ -41,14 +41,14 @@
       "name": "@addi",
       "badge": "🏆🥳NEW MEMBER🥳🏆",
       "note": "Welcome to the discord",
-      "avatar": "./shit.png",
+      "avatar": "./avatar:shit.png",
       "role": "NEWEST PERSON",
       "image": "./shit.png"
     },
     {
       "name": "@🐈‍⬛🐈‍⬛",
       "role": "FIRST MEMBER",
-      "avatar": "./ajshit.png",
+      "avatar": "./avatar/ajshit.png",
       "note": "Awesome community member!",
       "image": "./ajshit.png"
     }
